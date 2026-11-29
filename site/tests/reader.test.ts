@@ -38,8 +38,8 @@ test('voice and image tariffs use the documented meters with no rounding before 
 })
 
 test('editorial selection expires and future stories cannot lead', () => {
-  const note = marketNotes.find((n) => n.featureUntil)!
-  const weekly = marketNotes.find((n) => n.kind === 'weekly')!
+  const note = { ...marketNotes.find((n) => n.featureUntil)!, date: '2026-11-24', featureUntil: '2026-11-25' }
+  const weekly = { ...marketNotes.find((n) => n.kind === 'weekly')!, date: '2026-11-23', periodEnd: '2026-11-22' }
   assert.equal(
     frontPageStories([weekly, note], new Date(note.date + 'T12:00:00Z')).lead?.slug,
     note.slug,
@@ -48,4 +48,5 @@ test('editorial selection expires and future stories cannot lead', () => {
     frontPageStories([weekly, note], new Date('2026-11-23T12:00:00Z')).lead?.slug,
     weekly.slug,
   )
+  assert.equal(frontPageStories([weekly, note], new Date('2026-11-26T12:00:00Z')).lead?.slug, weekly.slug)
 })

@@ -1,5 +1,201 @@
 [
   {
+    "kind": "weekly",
+    "slug": "ai-model-releases-2026-11-23",
+    "title": "AI model releases, 23–29 November 2026",
+    "date": "2026-11-29",
+    "checked": "2026-11-29",
+    "author": "Thordur Arnason",
+    "periodStart": "2026-11-23",
+    "periodEnd": "2026-11-29",
+    "editionStatus": "week-so-far",
+    "cutoff": "2026-11-29T08:30:02.738281+00:00",
+    "summary": "DeepL measures a shorter wait for speech translation, Sber releases two streaming recognizers, and the two sizes of GigaChat 4 come with different commercial rights.",
+    "paragraphs": [
+      "DeepL measured half the median speech-translation delay of the original Aure across six languages. For someone on a bilingual call, the question is how long they wait between a speaker finishing and the translation beginning. For the team paying for that call, a different clock can matter. Qwen Audio 3.1 Live bills connected seconds, including the silence while people listen."
+    ],
+    "modelKeys": [
+      "qwen/qwen4-max"
+    ],
+    "releases": [
+      {
+        "date": "2026-11-23",
+        "name": "ERNIE 5.5 Flash Preview",
+        "access": "Downloadable weights",
+        "terms": "Baidu released ERNIE 5.5 Flash Preview weights under Apache 2.0.",
+        "implication": "The default, FP8 and BF16 downloads total about 166, 302 and 600 GB respectively. Budget additional memory for serving.",
+        "links": [
+          {
+            "label": "Weight sizes",
+            "href": "https://marginaltoken.com/notes/ernie-55-flash-preview-weight-sizes/"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-25",
+        "name": "Amazon Transcribe Turbo",
+        "access": "Hosted speech recognition",
+        "terms": "Amazon Transcribe Turbo entered preview in Ohio, with streaming support for six languages.",
+        "implication": "English streaming adds turn detection and vocabulary hints during the call at no additional charge. English batch transcription is already generally available in most AWS regions.",
+        "links": [
+          {
+            "label": "AWS release",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/11/transcribe-turbo-preview/"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-26",
+        "name": "Patram 1.5",
+        "access": "Gated download",
+        "terms": "BharatGen released Patram 1.5 for document reading, with Apache-2.0 weights behind an automatic access form.",
+        "implication": "Test a page with a missing field alongside a completed form. Returning an empty value can save a reviewer from correcting a plausible invention.",
+        "links": [
+          {
+            "label": "Model card",
+            "href": "https://huggingface.co/bharatgenai/Patram1.5-7B"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-26",
+        "name": "GigaChat 4 and GigaChat 3.5 Omni",
+        "access": "Downloadable weights",
+        "terms": "Sber released GigaChat 4 in 37B and 708B sizes, followed by GigaChat 3.5 Omni for text, images and audio.",
+        "implication": "The 37B checkpoint carries a noncommercial license for individuals. The 708B and Omni checkpoints carry MIT licenses. Check the exact variant before budgeting a commercial deployment.",
+        "links": [
+          {
+            "label": "37B",
+            "href": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B"
+          },
+          {
+            "label": "708B",
+            "href": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
+          },
+          {
+            "label": "Omni",
+            "href": "https://huggingface.co/ai-sage/GigaChat3.5-Omni-432B-A28B"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-27",
+        "name": "GigaAM-v4 and GigaAM-Multilingual-v2",
+        "access": "Streaming speech recognition",
+        "terms": "Sber published MIT-licensed streaming recognizers GigaAM-v4 and GigaAM-Multilingual-v2.",
+        "implication": "The first handles Russian and English. The second covers 21 languages. Both can be evaluated on a team's own call recordings and infrastructure.",
+        "links": [
+          {
+            "label": "Bilingual model",
+            "href": "https://huggingface.co/ai-sage/GigaAM-v4"
+          },
+          {
+            "label": "Multilingual model",
+            "href": "https://huggingface.co/ai-sage/GigaAM-Multilingual-v2"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-29",
+        "name": "Canary for Highland Puebla Nahuatl",
+        "access": "Community speech recognition weights",
+        "terms": "Two community Canary fine-tunes became available for Highland Puebla Nahuatl speech recognition under CC BY-NC-SA 4.0.",
+        "implication": "The publisher measured roughly 18% word error for both on recordings with speakers on separate channels. On a smaller mixed-voice test, the adapter-trained version scored 21.78% against 25.97% for the full fine-tune.",
+        "links": [
+          {
+            "label": "Results and checkpoints",
+            "href": "https://huggingface.co/l52mas/canary-1b-flash-nahuatl-azz-full"
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      {
+        "title": "Budget the whole call",
+        "text": "A ten-minute Qwen Audio 3.1 Live connection costs about $0.43 in Singapore or $0.28 in Beijing before backend model charges. The invoice follows connected time even when the conversation pauses.",
+        "links": [
+          {
+            "label": "Voice rates",
+            "href": "https://marginaltoken.com/notes/qwen-audio-31-live-session-billing/"
+          },
+          {
+            "label": "DeepL Aure v2",
+            "href": "https://marginaltoken.com/notes/deepl-aure-v2-live-speech-translation/"
+          }
+        ]
+      },
+      {
+        "title": "Count approved images",
+        "text": "For Ming-Image-0.2-Design, count the renders it takes to deliver one banner with the lettering right. On the hosted route, add the cost of every attempt. For the downloadable MIT-licensed weights, count GPU time across those same attempts. Divide each total by the number of banners the reviewer accepts.",
+        "links": [
+          {
+            "label": "Ming-Image note",
+            "href": "https://marginaltoken.com/notes/ming-image-02-design-cost-per-accepted-image/"
+          },
+          {
+            "label": "Rent vs Run",
+            "href": "https://marginaltoken.com/infrastructure/?mode=custom"
+          }
+        ]
+      }
+    ],
+    "updates": [
+      {
+        "title": "Qwen4-Max preview traffic in Beijing",
+        "text": "Alibaba’s Beijing preview ID for Qwen4-Max began routing to the standard-priced model on 25 November.",
+        "links": [
+          {
+            "label": "Preview migration",
+            "href": "https://marginaltoken.com/notes/qwen4-max-preview-token-plan/"
+          }
+        ]
+      }
+    ],
+    "watching": [
+      {
+        "title": "GLM-5.4",
+        "text": "Z.ai offers GLM-5.4 through its Coding Plan. A direct token tariff and downloadable weights were still unverified at the cutoff.",
+        "links": [
+          {
+            "label": "GLM-5.4 access",
+            "href": "https://marginaltoken.com/notes/glm-5-4-coding-plan-access/"
+          }
+        ]
+      },
+      {
+        "title": "Sakana Namazu Small",
+        "text": "Sakana announced Namazu Small on 25 November and expects to detail on-premises availability in early to mid-December.",
+        "links": [
+          {
+            "label": "Sakana",
+            "href": "https://sakana.ai/namazu-small/"
+          }
+        ]
+      },
+      {
+        "title": "Claude Opus",
+        "text": "Anthropic’s release notes still list Opus 5.5 as its latest official Opus release.",
+        "links": [
+          {
+            "label": "Anthropic",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview"
+          }
+        ]
+      }
+    ],
+    "coverage": "Sunday edition. The Canary upload dates use Central European Time. Error rates and translation delay are publisher measurements.",
+    "sources": [
+      {
+        "label": "DeepL Aure v2",
+        "href": "https://marginaltoken.com/notes/deepl-aure-v2-live-speech-translation/"
+      },
+      {
+        "label": "Qwen Audio billing",
+        "href": "https://marginaltoken.com/notes/qwen-audio-31-live-session-billing/"
+      }
+    ]
+  },
+  {
     "kind": "standalone",
     "slug": "deepl-aure-v2-live-speech-translation",
     "title": "DeepL Aure v2 brings faster speech translation to six languages",

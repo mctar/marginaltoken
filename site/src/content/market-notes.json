@@ -4,15 +4,16 @@
     "slug": "ai-model-releases-2026-11-23",
     "title": "AI model releases, 23–29 November 2026",
     "date": "2026-11-29",
-    "checked": "2026-11-29",
+    "checked": "2026-11-30",
     "author": "Thordur Arnason",
     "periodStart": "2026-11-23",
     "periodEnd": "2026-11-29",
-    "editionStatus": "week-so-far",
-    "cutoff": "2026-11-29T08:30:02.738281+00:00",
-    "summary": "DeepL measures a shorter wait for speech translation, Sber releases two streaming recognizers, and the two sizes of GigaChat 4 come with different commercial rights.",
+    "editionStatus": "complete",
+    "cutoff": "2026-11-30T07:40:24.141542+00:00",
+    "summary": "Two routed prices put the same Kimi extraction workload at $642.40 or $4,200 a month. A late Sunday release brings GigaAM transcription to Apple silicon.",
     "paragraphs": [
-      "DeepL measured half the median speech-translation delay of the original Aure across six languages. For someone on a bilingual call, the question is how long they wait between a speaker finishing and the translation beginning. For the team paying for that call, a different clock can matter. Qwen Audio 3.1 Live bills connected seconds, including the silence while people listen."
+      "For 100,000 documents a month, Kimi K3.1 Pro would cost $642.40 on Wafer US or $4,200 on Moonshot AI Highspeed. Each request uses 8,000 uncached input tokens and returns 500 tokens. Both OpenRouter endpoints list MXFP4 precision and the same context limit.",
+      "On Monday, Wafer quoted $0.253 per million input tokens and $8.80 per million output tokens. Highspeed quoted $4 and $20. Before paying the extra $3,557.60, time both routes on your own documents and check the extracted fields. We did not measure speed or accuracy on either endpoint."
     ],
     "modelKeys": [
       "qwen/qwen4-max"
@@ -41,6 +42,19 @@
           {
             "label": "AWS release",
             "href": "https://aws.amazon.com/about-aws/whats-new/2026/11/transcribe-turbo-preview/"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-26",
+        "name": "DeepL Aure v2",
+        "access": "Live speech translation",
+        "terms": "DeepL rolled out Aure v2 for six languages.",
+        "implication": "DeepL measured half the median translation delay of its original model. For a bilingual call, that means less time waiting for the translation to begin.",
+        "links": [
+          {
+            "label": "DeepL Aure v2",
+            "href": "https://marginaltoken.com/notes/deepl-aure-v2-live-speech-translation/"
           }
         ]
       },
@@ -107,9 +121,36 @@
             "href": "https://huggingface.co/l52mas/canary-1b-flash-nahuatl-azz-full"
           }
         ]
+      },
+      {
+        "date": "2026-11-29",
+        "name": "GigaAM-Multilingual-v2 for Swift/MLX",
+        "access": "Community download for Apple silicon",
+        "terms": "A community contributor uploaded a 1.56 GB Swift/MLX package for offline transcription at 23:39 CET on Sunday.",
+        "implication": "The original Sber model covers 21 languages. The Mac package fixes the language hint to Russian and English, which matters when choosing it for multilingual calls.",
+        "links": [
+          {
+            "label": "Swift/MLX package",
+            "href": "https://huggingface.co/spryka/gigaam-multilingual-v2-mlx-swift"
+          },
+          {
+            "label": "Original checkpoint",
+            "href": "https://huggingface.co/ai-sage/GigaAM-Multilingual-v2"
+          }
+        ]
       }
     ],
     "takeaways": [
+      {
+        "title": "Count accepted invoices",
+        "text": "On one NVIDIA GB10, Qwen3.5 4B correctly extracted all required fields on 10 of 12 synthetic invoices in 14 attempts. The 9B model succeeded on all 12 in 13 attempts. Assuming $1 per active compute hour and 15 seconds of review per submitted invoice at $30 an hour, the modeled costs were about $0.15 and $0.13 per accepted invoice, respectively.",
+        "links": [
+          {
+            "label": "Successful-task calculator",
+            "href": "https://marginaltoken.com/compare/?outcomes=1"
+          }
+        ]
+      },
       {
         "title": "Budget the whole call",
         "text": "A ten-minute Qwen Audio 3.1 Live connection costs about $0.43 in Singapore or $0.28 in Beijing before backend model charges. The invoice follows connected time even when the conversation pauses.",
@@ -183,7 +224,7 @@
         ]
       }
     ],
-    "coverage": "Sunday edition. The Canary upload dates use Central European Time. Error rates and translation delay are publisher measurements.",
+    "coverage": "Release dates use Central European Time. Kimi endpoint quotes and the local invoice benchmark were checked Monday. Speech error rates and translation delay are publisher measurements.",
     "sources": [
       {
         "label": "DeepL Aure v2",
@@ -193,7 +234,21 @@
         "label": "Qwen Audio billing",
         "href": "https://marginaltoken.com/notes/qwen-audio-31-live-session-billing/"
       }
-    ]
+    ],
+    "chart": {
+      "src": "/charts/kimi-k31-pro-extraction-cost.svg",
+      "alt": "Estimated monthly bill for 100,000 Kimi extractions: Wafer US $642.40, Moonshot AI Highspeed $4,200.",
+      "links": [
+        {
+          "label": "Compare Kimi routes",
+          "href": "https://marginaltoken.com/model/moonshotai/kimi-k3.1-pro/#cfg-e28063be3ff66b41"
+        },
+        {
+          "label": "OpenRouter endpoint rates",
+          "href": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro-20261023/endpoints"
+        }
+      ]
+    }
   },
   {
     "kind": "standalone",

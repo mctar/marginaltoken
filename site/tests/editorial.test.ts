@@ -9,7 +9,7 @@ const weekly: WeeklyReview = { ...marketNotes.find((note): note is WeeklyReview 
 const model = marketNotes.find((note) => note.kind !== 'weekly' && note.kind !== 'standalone')!
 
 test('a current weekly edition leads ahead of daily notes without repeating a story', () => {
-  const newer = { ...model, date: '2026-10-20' }
+  const newer = { ...model, date: '2026-10-20', featureUntil: undefined }
   const { lead, recent } = frontPageStories([newer, weekly], new Date('2026-10-20T08:00:00Z'))
   assert.equal(lead?.slug, weekly.slug)
   assert.deepEqual(recent.map((note) => note.slug), [newer.slug])

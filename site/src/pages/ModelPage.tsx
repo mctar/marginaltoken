@@ -13,7 +13,7 @@ import { contextSize, longDate, price, providerName } from '../lib/format'
 import { capabilityTags, modalityList, modelPath } from '../lib/models'
 import { createModelShareImage } from '../lib/share-image'
 import { shareImageFilename } from '../lib/share'
-import type { DecisionModel, OfferModel, PriceModel, HistoryFeed, ChangesFeed } from '../lib/types'
+import type { BillingPlan, DecisionModel, OfferModel, PriceModel, HistoryFeed, ChangesFeed } from '../lib/types'
 
 async function copyText(value: string): Promise<void> {
   if (navigator.clipboard?.writeText) {
@@ -40,6 +40,14 @@ function modelSource(model: PriceModel): { href: string; label: string } {
   return { href: model.sourceUrl ?? `https://openrouter.ai/${model.routedId ?? model.key}`, label: 'OpenRouter listing' }
 }
 
+const directTables: Record<string, { provider: string; detail: string; writes: [keyof BillingPlan, string][] }> = {
+  'qwen/qwen4-max': { provider: 'Alibaba Cloud', detail: 'Output includes reasoning tokens.',
+    writes: [['cache_write_mtok', '5-minute write'], ['cacheWriteHour_mtok', '1-hour write']] },
+  'amazon/ergo-1.0': { provider: 'Amazon Bedrock', detail: 'Choose the inference profile used by your application.',
+    writes: [['cacheWrite30Minute_mtok', '30-minute write']] },
+  'z-ai/glm-5.4': { provider: 'Z.ai', detail: '', writes: [] },
+}
+
 export default function ModelPage({
   model,
   models,
@@ -64,7 +72,8 @@ export default function ModelPage({
   const path = modelPath(model.key)
   const alternatives = cheaperMatches(model, models)
   const accessEvents = serviceAccessEvents(model.key)
-  const regionalBilling = model.key === 'qwen/qwen4-max' && decision?.billing && currentVerification(decision.billing)
+  const table = directTables[model.key]
+  const regionalBilling = table && decision?.billing && currentVerification(decision.billing)
     ? decision.billing : undefined
 
   const shareLink = async () => {
@@ -137,23 +146,24 @@ export default function ModelPage({
           </div>
         </section>
 
-        {regionalBilling && <section className="plan-panel" aria-label="Regional direct pricing">
-          <h2>Regional direct pricing</h2>
-          <p>USD per million tokens. Output includes reasoning tokens.</p>
+        {regionalBilling && <section className="plan-panel" aria-label="Direct API pricing">
+          <h2>{regionalBilling.plans.length > 1 ? 'Regional direct pricing' : 'Direct API pricing'}</h2>
+          <p>USD per million tokens. {table.detail}</p>
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead><tr>
-                {['Direct plan', 'Input', 'Output', 'Cache read', '5-minute write', '1-hour write'].map(label =>
+                {['Direct plan', 'Input', 'Output', 'Cache read', ...table.writes.map(([, label]) => label)].map(label =>
                   <th className="p-2" scope="col" key={label}>{label}</th>)}
               </tr></thead>
               <tbody>{regionalBilling.plans.map(plan => <tr key={plan.id}>
                 <th className="p-2" scope="row">{plan.label}</th>
-                {[plan.input_mtok, plan.output_mtok, plan.cached_input_mtok, plan.cache_write_mtok, plan.cacheWriteHour_mtok].map((rate, i) =>
-                  <td className="p-2" key={i}>{rate === undefined ? 'Unlisted' : price(rate)}</td>)}
+                {[plan.input_mtok, plan.output_mtok, plan.cached_input_mtok, ...table.writes.map(([field]) => plan[field])].map((rate, i) =>
+                  <td className="p-2" key={i}>{typeof rate === 'number' ? price(rate) : 'Unlisted'}</td>)}
               </tr>)}</tbody>
             </table>
           </div>
-          <p><a href={regionalBilling.sourceUrl}>Alibaba Cloud pricing</a> · {regionalBilling.status === 'last_good' ? 'Last successful check' : 'Verified'} {longDate(regionalBilling.verifiedAt.slice(0, 10))}</p>
+          {model.key === 'z-ai/glm-5.4' && <p>{regionalBilling.plans[0]?.notes}</p>}
+          <p><a href={regionalBilling.sourceUrl}>{table.provider} pricing</a> · {regionalBilling.status === 'last_good' ? 'Last successful check' : 'Verified'} {longDate(regionalBilling.verifiedAt.slice(0, 10))}</p>
         </section>}
 
         {accessEvents.length > 0 && <section className="plan-panel" aria-label="First-party service access">

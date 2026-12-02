@@ -457,6 +457,54 @@ def openai_billing_plans(source, models):
     return result
 
 
+ERGO_URL = 'https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html'
+GLM54_URL = 'https://docs.z.ai/guides/overview/pricing.md'
+
+
+def direct_usd(cell):
+    match = re.fullmatch(r'\$([0-9]+(?:\.[0-9]+)?)', cell.removeprefix(chr(92)))
+    if not match:
+        raise ValueError(f'Expected a single USD price: {cell}')
+    return float(match[1])
+
+
+def ergo_plans(source):
+    header = ['Inference option', 'Input', 'Output', 'Cache read', 'Cache write (TTL 30 mins)']
+    if 'on-demand prices per 1 million tokens' not in source or 'amazon.ergo-1.0' not in source:
+        raise ValueError('Missing Ergo model or pricing unit')
+    tables = [qwen_table_rows(t) for t in re.findall(r'<table\b[^>]*>(.*?)</table>', source, re.I | re.S)]
+    matches = [rows for rows in tables if rows and rows[0] == header]
+    if len(matches) != 1:
+        raise ValueError('Missing or ambiguous Bedrock pricing table')
+    plans = []
+    for region, plan_id, prefix in [('Global', 'standard', 'global'), ('US', 'us-standard', 'us')]:
+        rows = [r for r in matches[0][1:] if r and r[0] == f'{region} CRIS (Standard tier)']
+        if len(rows) != 1 or len(rows[0]) != len(header):
+            raise ValueError(f'Missing or ambiguous {region} Bedrock rates')
+        inp, out, hit, write = map(direct_usd, rows[0][1:])
+        plans.append({'id': plan_id, 'label': f'Bedrock {region} cross-region Standard', 'input_mtok': inp,
+                      'output_mtok': out, 'cached_input_mtok': hit, 'cacheWrite30Minute_mtok': write,
+                      'notes': f'Inference profile {prefix}.amazon.ergo-1.0. Cache writes have a 30-minute lifetime.'})
+    return plans
+
+
+def glm54_plans(source):
+    if 'All prices are in USD' not in source:
+        raise ValueError('Missing Z.ai currency')
+    section = source.partition('### Latest Models')[2].split('### ', 1)[0]
+    header = ['Model', 'Input', 'Cached Input', 'Cached Input Storage', 'Output']
+    rows = [[c.strip() for c in line.strip().strip('|').split('|')]
+            for line in section.splitlines() if line.startswith('|')]
+    matches = [r for r in rows if r[0] == 'GLM-5.4']
+    if ('Prices per 1M tokens' not in section or not rows or rows[0] != header or len(matches) != 1
+            or len(matches[0]) != len(header) or matches[0][3] != 'Limited-time Free'):
+        raise ValueError('GLM-5.4 pricing table or cache terms changed')
+    _, inp, hit, _, out = matches[0]
+    return [{'id': 'standard', 'label': 'Z.ai Standard', 'input_mtok': direct_usd(inp),
+             'cached_input_mtok': direct_usd(hit), 'output_mtok': direct_usd(out),
+             'cache_storage_mtok_hour': 0, 'notes': 'Z.ai lists cache storage as free for a limited time.'}]
+
+
 def parse_billing(provider, source, models):
     result = {}
     if provider == 'meta':
@@ -685,24 +733,28 @@ def collect(root=ROOT, now=None):
                     entries[key] = {**entries[key], 'status': 'stale' if age(entries[key]) > timedelta(days=7) else 'last_good'}
         cache['billing']['moonshotai'] = {'parserSchema': MOONSHOT_BILLING_SCHEMA, 'models': entries}
         billing.update({m['key']: entries[m['key']] for m in wanted if m['key'] in entries})
-    # Direct Particle billing is separate from OpenRouter's Tape/venue quote.
-    particle_key = 'particle-ai/particle-1'
-    if any(m['key'] == particle_key for m in models):
-        previous = cache['billing'].get('particle-ai')
-        if (previous and previous.get('parserSchema') == PARTICLE_BILLING_SCHEMA
-                and age(previous) < timedelta(hours=24)):
-            entry = previous
-        else:
+    model_keys = {model['key'] for model in models}
+    for key, url, accept, parser, schema in (
+        ('amazon/ergo-1.0', ERGO_URL, 'text/html', ergo_plans, 1),
+        ('z-ai/glm-5.4', GLM54_URL, 'text/markdown', glm54_plans, 1),
+        ('particle-ai/particle-1', PARTICLE_BILLING_URL, None, particle_plans, PARTICLE_BILLING_SCHEMA),
+    ):
+        if key not in model_keys:
+            continue
+        provider = key.split('/', 1)[0]
+        previous = cache['billing'].get(provider)
+        entry = previous
+        if not previous or previous.get('parserSchema') != schema or age(previous) >= timedelta(hours=24):
             try:
-                parsed = parse_billing('particle-ai', fetch_source(PARTICLE_BILLING_URL).text or '',
-                                       [{'key': particle_key}])
-                entry = {'plans': parsed[particle_key], 'sourceUrl': PARTICLE_BILLING_URL,
-                         'verifiedAt': stamp, 'status': 'fresh', 'parserSchema': PARTICLE_BILLING_SCHEMA}
+                response = fetch_source(url, accept=accept) if accept else fetch_source(url)
+                entry = {'plans': parser(response.text or ''), 'sourceUrl': url, 'verifiedAt': stamp,
+                         'status': 'fresh', 'parserSchema': schema}
             except Exception:
-                entry = {**previous, 'status': 'stale' if age(previous) > timedelta(days=7) else 'last_good'} if previous else None
+                if previous:
+                    entry = {**previous, 'status': 'stale' if age(previous) > timedelta(days=7) else 'last_good'}
         if entry:
-            cache['billing']['particle-ai'] = entry
-            billing[particle_key] = {k:v for k,v in entry.items() if k != 'parserSchema'}
+            cache['billing'][provider] = entry
+            billing[key] = {k: v for k, v in entry.items() if k != 'parserSchema'}
     if any(m['key'] == META_EMBER_KEY for m in models):
         previous = cache['billing'].get('meta')
         if previous and previous.get('parserSchema') == META_BILLING_SCHEMA and age(previous) < timedelta(hours=24):

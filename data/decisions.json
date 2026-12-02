@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T12:02:42Z",
+  "generatedAt": "2026-12-02T13:19:31Z",
   "asOf": "2026-12-02",
   "models": [
     {
@@ -33,6 +33,31 @@
         "status": "fresh",
         "weightsAvailable": true,
         "metadataSchema": 2
+      },
+      "billing": {
+        "plans": [
+          {
+            "id": "standard",
+            "label": "Bedrock Global cross-region Standard",
+            "input_mtok": 1.0,
+            "output_mtok": 3.0,
+            "cached_input_mtok": 0.03,
+            "cacheWrite30Minute_mtok": 1.25,
+            "notes": "Inference profile global.amazon.ergo-1.0. Cache writes have a 30-minute lifetime."
+          },
+          {
+            "id": "us-standard",
+            "label": "Bedrock US cross-region Standard",
+            "input_mtok": 1.1,
+            "output_mtok": 3.3,
+            "cached_input_mtok": 0.033,
+            "cacheWrite30Minute_mtok": 1.375,
+            "notes": "Inference profile us.amazon.ergo-1.0. Cache writes have a 30-minute lifetime."
+          }
+        ],
+        "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+        "verifiedAt": "2026-12-02T13:19:31Z",
+        "status": "fresh"
       }
     },
     {
@@ -4134,6 +4159,25 @@
         "status": "fresh",
         "weightsAvailable": true,
         "metadataSchema": 2
+      }
+    },
+    {
+      "key": "z-ai/glm-5.4",
+      "billing": {
+        "plans": [
+          {
+            "id": "standard",
+            "label": "Z.ai Standard",
+            "input_mtok": 1.4,
+            "cached_input_mtok": 0.26,
+            "output_mtok": 4.4,
+            "cache_storage_mtok_hour": 0,
+            "notes": "Z.ai lists cache storage as free for a limited time."
+          }
+        ],
+        "sourceUrl": "https://docs.z.ai/guides/overview/pricing.md",
+        "verifiedAt": "2026-12-02T13:19:31Z",
+        "status": "fresh"
       }
     }
   ]

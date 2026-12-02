@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T07:01:35Z",
+  "generatedAt": "2026-12-02T08:01:36Z",
   "asOf": "2026-12-02",
   "source": "multi-source",
   "sources": [
@@ -8,7 +8,7 @@
       "label": "OpenRouter endpoints",
       "sourceUrl": "https://openrouter.ai/api/v1/models",
       "modelCount": 331,
-      "offerCount": 1254
+      "offerCount": 1256
     },
     {
       "key": "together-catalog",
@@ -33,11 +33,11 @@
   ],
   "targetModelCount": 331,
   "modelCount": 331,
-  "offerCount": 1268,
+  "offerCount": 1270,
   "venueCount": 82,
   "comparableModelCount": 140,
-  "comparableGroupCount": 222,
-  "declaredComparableGroupCount": 107,
+  "comparableGroupCount": 223,
+  "declaredComparableGroupCount": 108,
   "nominalComparableGroupCount": 115,
   "comparisonPolicy": {
     "version": 1,
@@ -467,9 +467,32 @@
           "sourceUrl": "https://openrouter.ai/api/v1/models/amazon/ergo-1.0-20261201/endpoints"
         }
       ],
-      "configurationCount": 3,
-      "comparableGroupCount": 2,
+      "configurationCount": 4,
+      "comparableGroupCount": 3,
       "comparisonGroups": [
+        {
+          "key": "cfg-456753370b5348e3",
+          "confidence": "declared",
+          "comparable": true,
+          "offerCount": 2,
+          "venueCount": 1,
+          "quantization": "mxfp4",
+          "context": 1048576,
+          "supportsReasoning": true,
+          "supportsTools": true,
+          "supportsStructuredOutput": true,
+          "input_mtok": {
+            "min": 0.9,
+            "max": 0.9,
+            "spreadPct": 0.0
+          },
+          "output_mtok": {
+            "min": 2.7,
+            "max": 2.7,
+            "spreadPct": 0.0
+          },
+          "maxOutputTokens": 131072
+        },
         {
           "key": "cfg-45de5bee46164ba1",
           "confidence": "declared",
@@ -541,6 +564,74 @@
         }
       ],
       "offers": [
+        {
+          "venue": "InferenceNet",
+          "tag": "inference-net/mxfp4",
+          "source": "openrouter-endpoints",
+          "sourceUrl": "https://openrouter.ai/api/v1/models/amazon/ergo-1.0-20261201/endpoints",
+          "input_mtok": 0.9,
+          "output_mtok": 2.7,
+          "context": 1048576,
+          "supportedParameters": [
+            "frequency_penalty",
+            "include_reasoning",
+            "logit_bias",
+            "max_tokens",
+            "min_p",
+            "presence_penalty",
+            "reasoning",
+            "repetition_penalty",
+            "response_format",
+            "seed",
+            "stop",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_k",
+            "top_p"
+          ],
+          "supportsReasoning": true,
+          "supportsTools": true,
+          "supportsStructuredOutput": true,
+          "cached_input_mtok": 0.027,
+          "quantization": "mxfp4",
+          "maxOutputTokens": 131072,
+          "configurationKey": "cfg-456753370b5348e3"
+        },
+        {
+          "venue": "InferenceNet",
+          "tag": "inference-net/mxfp4/us",
+          "source": "openrouter-endpoints",
+          "sourceUrl": "https://openrouter.ai/api/v1/models/amazon/ergo-1.0-20261201/endpoints",
+          "input_mtok": 0.9,
+          "output_mtok": 2.7,
+          "context": 1048576,
+          "supportedParameters": [
+            "frequency_penalty",
+            "include_reasoning",
+            "logit_bias",
+            "max_tokens",
+            "min_p",
+            "presence_penalty",
+            "reasoning",
+            "repetition_penalty",
+            "response_format",
+            "seed",
+            "stop",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_k",
+            "top_p"
+          ],
+          "supportsReasoning": true,
+          "supportsTools": true,
+          "supportsStructuredOutput": true,
+          "cached_input_mtok": 0.027,
+          "quantization": "mxfp4",
+          "maxOutputTokens": 131072,
+          "configurationKey": "cfg-456753370b5348e3"
+        },
         {
           "venue": "Amazon Bedrock",
           "tag": "amazon-bedrock/global",
@@ -620,6 +711,7 @@
             "stop",
             "structured_outputs",
             "temperature",
+            "tool_choice",
             "tools",
             "top_k",
             "top_logprobs",
@@ -6028,13 +6120,13 @@
           "supportsTools": true,
           "supportsStructuredOutput": true,
           "input_mtok": {
-            "min": 0.025,
-            "max": 0.025,
+            "min": 0.07,
+            "max": 0.07,
             "spreadPct": 0.0
           },
           "output_mtok": {
-            "min": 0.225,
-            "max": 0.225,
+            "min": 0.5,
+            "max": 0.5,
             "spreadPct": 0.0
           },
           "maxOutputTokens": 943718
@@ -6046,8 +6138,8 @@
           "tag": "relace/fp4",
           "source": "openrouter-endpoints",
           "sourceUrl": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4-flash-20260423/endpoints",
-          "input_mtok": 0.025,
-          "output_mtok": 0.225,
+          "input_mtok": 0.07,
+          "output_mtok": 0.5,
           "context": 1048576,
           "supportedParameters": [
             "frequency_penalty",
@@ -6070,7 +6162,7 @@
           "supportsReasoning": true,
           "supportsTools": true,
           "supportsStructuredOutput": true,
-          "cached_input_mtok": 0.025,
+          "cached_input_mtok": 0.04,
           "quantization": "fp4",
           "maxOutputTokens": 943718,
           "configurationKey": "cfg-ff4e5468c32258e9"
@@ -11096,13 +11188,13 @@
           "supportsTools": true,
           "supportsStructuredOutput": true,
           "input_mtok": {
-            "min": 0.12,
-            "max": 0.12,
+            "min": 0.105,
+            "max": 0.105,
             "spreadPct": 0.0
           },
           "output_mtok": {
-            "min": 0.48,
-            "max": 0.48,
+            "min": 0.42,
+            "max": 0.42,
             "spreadPct": 0.0
           },
           "maxOutputTokens": 384000
@@ -11877,6 +11969,37 @@
           "configurationKey": "cfg-c737c20d13daa8e6"
         },
         {
+          "venue": "StreamLake",
+          "tag": "streamlake/fp8",
+          "source": "openrouter-endpoints",
+          "sourceUrl": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-20261017/endpoints",
+          "input_mtok": 0.105,
+          "output_mtok": 0.42,
+          "context": 1024000,
+          "supportedParameters": [
+            "include_reasoning",
+            "logprobs",
+            "max_tokens",
+            "reasoning",
+            "reasoning_effort",
+            "response_format",
+            "stop",
+            "structured_outputs",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_logprobs",
+            "top_p"
+          ],
+          "supportsReasoning": true,
+          "supportsTools": true,
+          "supportsStructuredOutput": true,
+          "cached_input_mtok": 0.0021,
+          "quantization": "fp8",
+          "maxOutputTokens": 384000,
+          "configurationKey": "cfg-7cfcf2a4b2375ad6"
+        },
+        {
           "venue": "Cohere",
           "tag": "cohere/fp8",
           "source": "openrouter-endpoints",
@@ -11945,37 +12068,6 @@
           "quantization": "unknown",
           "maxOutputTokens": 393216,
           "configurationKey": "cfg-c737c20d13daa8e6"
-        },
-        {
-          "venue": "StreamLake",
-          "tag": "streamlake/fp8",
-          "source": "openrouter-endpoints",
-          "sourceUrl": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-20261017/endpoints",
-          "input_mtok": 0.12,
-          "output_mtok": 0.48,
-          "context": 1024000,
-          "supportedParameters": [
-            "include_reasoning",
-            "logprobs",
-            "max_tokens",
-            "reasoning",
-            "reasoning_effort",
-            "response_format",
-            "stop",
-            "structured_outputs",
-            "temperature",
-            "tool_choice",
-            "tools",
-            "top_logprobs",
-            "top_p"
-          ],
-          "supportsReasoning": true,
-          "supportsTools": true,
-          "supportsStructuredOutput": true,
-          "cached_input_mtok": 0.0024,
-          "quantization": "fp8",
-          "maxOutputTokens": 384000,
-          "configurationKey": "cfg-7cfcf2a4b2375ad6"
         },
         {
           "venue": "Relace",
@@ -18903,14 +18995,14 @@
           "supportsTools": true,
           "supportsStructuredOutput": true,
           "input_mtok": {
-            "min": 0.195,
+            "min": 0.191,
             "max": 0.2,
-            "spreadPct": 2.56
+            "spreadPct": 4.71
           },
           "output_mtok": {
-            "min": 0.327,
+            "min": 0.32,
             "max": 0.4,
-            "spreadPct": 22.32
+            "spreadPct": 25.0
           },
           "maxOutputTokens": 16384
         },
@@ -19415,7 +19507,7 @@
         },
         {
           "venue": "Friendli",
-          "tag": "friendli",
+          "tag": "friendli/zdr",
           "source": "openrouter-endpoints",
           "sourceUrl": "https://openrouter.ai/api/v1/models/google/gemma-4-31b-it-20260402/endpoints",
           "input_mtok": 0.14,
@@ -19519,8 +19611,8 @@
           "tag": "primeintellect/fp8",
           "source": "openrouter-endpoints",
           "sourceUrl": "https://openrouter.ai/api/v1/models/google/gemma-4-31b-it-20260402/endpoints",
-          "input_mtok": 0.195,
-          "output_mtok": 0.327,
+          "input_mtok": 0.191,
+          "output_mtok": 0.32,
           "context": 262144,
           "supportedParameters": [
             "frequency_penalty",
@@ -19544,7 +19636,7 @@
           "supportsReasoning": true,
           "supportsTools": true,
           "supportsStructuredOutput": true,
-          "cached_input_mtok": 0.098,
+          "cached_input_mtok": 0.096,
           "quantization": "fp8",
           "maxOutputTokens": 16384,
           "configurationKey": "cfg-29974b33c15443b3"
@@ -28824,13 +28916,13 @@
           "supportsTools": true,
           "supportsStructuredOutput": true,
           "input_mtok": {
-            "min": 1.306,
-            "max": 1.306,
+            "min": 1.375,
+            "max": 1.375,
             "spreadPct": 0.0
           },
           "output_mtok": {
-            "min": 8.55,
-            "max": 8.55,
+            "min": 9.0,
+            "max": 9.0,
             "spreadPct": 0.0
           },
           "maxOutputTokens": 943718
@@ -29105,44 +29197,6 @@
           "configurationKey": "cfg-e28063be3ff66b41"
         },
         {
-          "venue": "Morph",
-          "tag": "morph/fp8",
-          "source": "openrouter-endpoints",
-          "sourceUrl": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro-20261023/endpoints",
-          "input_mtok": 1.306,
-          "output_mtok": 8.55,
-          "context": 1048576,
-          "supportedParameters": [
-            "frequency_penalty",
-            "include_reasoning",
-            "logit_bias",
-            "logprobs",
-            "max_tokens",
-            "min_p",
-            "presence_penalty",
-            "reasoning",
-            "reasoning_effort",
-            "repetition_penalty",
-            "response_format",
-            "seed",
-            "stop",
-            "structured_outputs",
-            "temperature",
-            "tool_choice",
-            "tools",
-            "top_k",
-            "top_logprobs",
-            "top_p"
-          ],
-          "supportsReasoning": true,
-          "supportsTools": true,
-          "supportsStructuredOutput": true,
-          "cached_input_mtok": 0.163,
-          "quantization": "fp8",
-          "maxOutputTokens": 943718,
-          "configurationKey": "cfg-a02d15f908e4affa"
-        },
-        {
           "venue": "Doubleword",
           "tag": "doubleword/mxfp4",
           "source": "openrouter-endpoints",
@@ -29175,6 +29229,44 @@
           "quantization": "mxfp4",
           "maxOutputTokens": 943718,
           "configurationKey": "cfg-e61e267819c4d898"
+        },
+        {
+          "venue": "Morph",
+          "tag": "morph/fp8",
+          "source": "openrouter-endpoints",
+          "sourceUrl": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro-20261023/endpoints",
+          "input_mtok": 1.375,
+          "output_mtok": 9.0,
+          "context": 1048576,
+          "supportedParameters": [
+            "frequency_penalty",
+            "include_reasoning",
+            "logit_bias",
+            "logprobs",
+            "max_tokens",
+            "min_p",
+            "presence_penalty",
+            "reasoning",
+            "reasoning_effort",
+            "repetition_penalty",
+            "response_format",
+            "seed",
+            "stop",
+            "structured_outputs",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_k",
+            "top_logprobs",
+            "top_p"
+          ],
+          "supportsReasoning": true,
+          "supportsTools": true,
+          "supportsStructuredOutput": true,
+          "cached_input_mtok": 0.172,
+          "quantization": "fp8",
+          "maxOutputTokens": 943718,
+          "configurationKey": "cfg-a02d15f908e4affa"
         },
         {
           "venue": "Pareto Inference",
@@ -31682,13 +31774,13 @@
           "supportsTools": true,
           "supportsStructuredOutput": false,
           "input_mtok": {
-            "min": 0.33,
-            "max": 0.33,
+            "min": 1.2,
+            "max": 1.2,
             "spreadPct": 0.0
           },
           "output_mtok": {
-            "min": 0.89,
-            "max": 0.89,
+            "min": 1.3,
+            "max": 1.3,
             "spreadPct": 0.0
           },
           "maxOutputTokens": 131072
@@ -32057,8 +32149,8 @@
           "tag": "io-net/nvfp4",
           "source": "openrouter-endpoints",
           "sourceUrl": "https://openrouter.ai/api/v1/models/nvidia/nemotron-3.5-super-vl-20261015/endpoints",
-          "input_mtok": 0.33,
-          "output_mtok": 0.89,
+          "input_mtok": 1.2,
+          "output_mtok": 1.3,
           "context": 262144,
           "supportedParameters": [
             "frequency_penalty",
@@ -32080,7 +32172,7 @@
           "supportsReasoning": true,
           "supportsTools": true,
           "supportsStructuredOutput": false,
-          "cached_input_mtok": 0.097,
+          "cached_input_mtok": 0.24,
           "quantization": "nvfp4",
           "maxOutputTokens": 131072,
           "configurationKey": "cfg-d27e0c1af49a4b31"
@@ -40428,13 +40520,13 @@
           "supportsTools": true,
           "supportsStructuredOutput": true,
           "input_mtok": {
-            "min": 0.198,
-            "max": 0.198,
+            "min": 0.192,
+            "max": 0.192,
             "spreadPct": 0.0
           },
           "output_mtok": {
-            "min": 0.297,
-            "max": 0.297,
+            "min": 0.288,
+            "max": 0.288,
             "spreadPct": 0.0
           },
           "maxOutputTokens": 32768
@@ -40774,8 +40866,8 @@
           "tag": "primeintellect/fp4",
           "source": "openrouter-endpoints",
           "sourceUrl": "https://openrouter.ai/api/v1/models/openai/gpt-oss-20b/endpoints",
-          "input_mtok": 0.198,
-          "output_mtok": 0.297,
+          "input_mtok": 0.192,
+          "output_mtok": 0.288,
           "context": 131072,
           "supportedParameters": [
             "frequency_penalty",
@@ -40800,7 +40892,7 @@
           "supportsReasoning": true,
           "supportsTools": true,
           "supportsStructuredOutput": true,
-          "cached_input_mtok": 0.178,
+          "cached_input_mtok": 0.173,
           "quantization": "fp4",
           "maxOutputTokens": 32768,
           "configurationKey": "cfg-c3bf10abf5ab9b7f"
@@ -45275,14 +45367,14 @@
           "supportsTools": false,
           "supportsStructuredOutput": true,
           "input_mtok": {
-            "min": 0.039,
+            "min": 0.038,
             "max": 0.17,
-            "spreadPct": 335.9
+            "spreadPct": 347.37
           },
           "output_mtok": {
-            "min": 0.058,
+            "min": 0.056,
             "max": 0.25,
-            "spreadPct": 331.03
+            "spreadPct": 346.43
           },
           "maxOutputTokens": 40960
         },
@@ -45344,13 +45436,13 @@
           "supportsTools": true,
           "supportsStructuredOutput": true,
           "input_mtok": {
-            "min": 0.084,
-            "max": 0.084,
+            "min": 0.083,
+            "max": 0.083,
             "spreadPct": 0.0
           },
           "output_mtok": {
-            "min": 0.124,
-            "max": 0.124,
+            "min": 0.122,
+            "max": 0.122,
             "spreadPct": 0.0
           },
           "maxOutputTokens": 40960
@@ -45385,8 +45477,8 @@
           "tag": "primeintellect/flex",
           "source": "openrouter-endpoints",
           "sourceUrl": "https://openrouter.ai/api/v1/models/qwen/qwen3.5-9b-20260310/endpoints",
-          "input_mtok": 0.039,
-          "output_mtok": 0.058,
+          "input_mtok": 0.038,
+          "output_mtok": 0.056,
           "context": 262144,
           "supportedParameters": [
             "include_reasoning",
@@ -45408,7 +45500,7 @@
           "supportsReasoning": true,
           "supportsTools": false,
           "supportsStructuredOutput": true,
-          "cached_input_mtok": 0.035,
+          "cached_input_mtok": 0.034,
           "quantization": "bf16",
           "maxOutputTokens": 40960,
           "configurationKey": "cfg-315aad4dffa293b1"
@@ -45487,8 +45579,8 @@
           "tag": "primeintellect/bf16",
           "source": "openrouter-endpoints",
           "sourceUrl": "https://openrouter.ai/api/v1/models/qwen/qwen3.5-9b-20260310/endpoints",
-          "input_mtok": 0.084,
-          "output_mtok": 0.124,
+          "input_mtok": 0.083,
+          "output_mtok": 0.122,
           "context": 262144,
           "supportedParameters": [
             "include_reasoning",
@@ -45512,7 +45604,7 @@
           "supportsReasoning": true,
           "supportsTools": true,
           "supportsStructuredOutput": true,
-          "cached_input_mtok": 0.076,
+          "cached_input_mtok": 0.075,
           "quantization": "bf16",
           "maxOutputTokens": 40960,
           "configurationKey": "cfg-de527d4848d7a3d9"
@@ -48146,7 +48238,7 @@
           "source": "openrouter-endpoints",
           "sourceUrl": "https://openrouter.ai/api/v1/models/qwen/qwen3.8-27b-20260814/endpoints",
           "input_mtok": 0.06,
-          "output_mtok": 1.948,
+          "output_mtok": 1.95,
           "context": 262144,
           "supportedParameters": [
             "include_reasoning",
@@ -57790,7 +57882,7 @@
         },
         {
           "venue": "Friendli",
-          "tag": "friendli",
+          "tag": "friendli/zdr",
           "source": "openrouter-endpoints",
           "sourceUrl": "https://openrouter.ai/api/v1/models/z-ai/glm-5.2-20260616/endpoints",
           "input_mtok": 1.4,
@@ -58946,6 +59038,41 @@
           "configurationKey": "cfg-541d8e965ea20a60"
         },
         {
+          "venue": "Decart",
+          "tag": "decart/fp4",
+          "source": "openrouter-endpoints",
+          "sourceUrl": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-20260816/endpoints",
+          "input_mtok": 0.56,
+          "output_mtok": 1.82,
+          "context": 1048576,
+          "supportedParameters": [
+            "frequency_penalty",
+            "include_reasoning",
+            "max_tokens",
+            "min_p",
+            "presence_penalty",
+            "reasoning",
+            "reasoning_effort",
+            "repetition_penalty",
+            "response_format",
+            "seed",
+            "stop",
+            "structured_outputs",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_k",
+            "top_p"
+          ],
+          "supportsReasoning": true,
+          "supportsTools": true,
+          "supportsStructuredOutput": true,
+          "cached_input_mtok": 0.1,
+          "quantization": "fp4",
+          "maxOutputTokens": 943718,
+          "configurationKey": "cfg-4f5ec6a9fb523316"
+        },
+        {
           "venue": "DeepInfra",
           "tag": "deepinfra/fp4",
           "source": "openrouter-endpoints",
@@ -58980,41 +59107,6 @@
           "quantization": "fp4",
           "maxOutputTokens": 131072,
           "configurationKey": "cfg-58e490ee9a461f60"
-        },
-        {
-          "venue": "Decart",
-          "tag": "decart/fp4",
-          "source": "openrouter-endpoints",
-          "sourceUrl": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-20260816/endpoints",
-          "input_mtok": 0.58,
-          "output_mtok": 1.88,
-          "context": 1048576,
-          "supportedParameters": [
-            "frequency_penalty",
-            "include_reasoning",
-            "max_tokens",
-            "min_p",
-            "presence_penalty",
-            "reasoning",
-            "reasoning_effort",
-            "repetition_penalty",
-            "response_format",
-            "seed",
-            "stop",
-            "structured_outputs",
-            "temperature",
-            "tool_choice",
-            "tools",
-            "top_k",
-            "top_p"
-          ],
-          "supportsReasoning": true,
-          "supportsTools": true,
-          "supportsStructuredOutput": true,
-          "cached_input_mtok": 0.1,
-          "quantization": "fp4",
-          "maxOutputTokens": 943718,
-          "configurationKey": "cfg-4f5ec6a9fb523316"
         },
         {
           "venue": "Doubleword",
@@ -59526,7 +59618,7 @@
         },
         {
           "venue": "Friendli",
-          "tag": "friendli",
+          "tag": "friendli/zdr",
           "source": "openrouter-endpoints",
           "sourceUrl": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-20260816/endpoints",
           "input_mtok": 1.26,
@@ -61448,7 +61540,7 @@
         },
         {
           "venue": "Friendli",
-          "tag": "friendli",
+          "tag": "friendli/zdr",
           "source": "openrouter-endpoints",
           "sourceUrl": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash-20260826/endpoints",
           "input_mtok": 0.15,
@@ -62241,6 +62333,29 @@
           "maxOutputTokens": 943718
         },
         {
+          "key": "cfg-a493a15e3843f2ba",
+          "confidence": "declared",
+          "comparable": false,
+          "offerCount": 1,
+          "venueCount": 1,
+          "quantization": "mxfp8",
+          "context": 1048576,
+          "supportsReasoning": true,
+          "supportsTools": true,
+          "supportsStructuredOutput": true,
+          "input_mtok": {
+            "min": 1.4,
+            "max": 1.4,
+            "spreadPct": 0.0
+          },
+          "output_mtok": {
+            "min": 4.4,
+            "max": 4.4,
+            "spreadPct": 0.0
+          },
+          "maxOutputTokens": 943718
+        },
+        {
           "key": "cfg-a49edcd20dbbd07a",
           "confidence": "declared",
           "comparable": false,
@@ -62285,29 +62400,6 @@
             "spreadPct": 0.0
           },
           "maxOutputTokens": 943718
-        },
-        {
-          "key": "cfg-c182a8e5f8b556d5",
-          "confidence": "declared",
-          "comparable": false,
-          "offerCount": 1,
-          "venueCount": 1,
-          "quantization": "mxfp8",
-          "context": 1048576,
-          "supportsReasoning": true,
-          "supportsTools": true,
-          "supportsStructuredOutput": true,
-          "input_mtok": {
-            "min": 1.4,
-            "max": 1.4,
-            "spreadPct": 0.0
-          },
-          "output_mtok": {
-            "min": 4.4,
-            "max": 4.4,
-            "spreadPct": 0.0
-          },
-          "maxOutputTokens": 131072
         },
         {
           "key": "cfg-c66c8a48ad3b7539",
@@ -62499,8 +62591,8 @@
           "supportsStructuredOutput": true,
           "cached_input_mtok": 0.26,
           "quantization": "mxfp8",
-          "maxOutputTokens": 131072,
-          "configurationKey": "cfg-c182a8e5f8b556d5"
+          "maxOutputTokens": 943718,
+          "configurationKey": "cfg-a493a15e3843f2ba"
         },
         {
           "venue": "Modal",

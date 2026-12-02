@@ -4,6 +4,29 @@ from unittest.mock import patch
 from collector.decisions import weights_record, parse_billing, license_file, qwen4_max_plan
 
 class DecisionsTests(unittest.TestCase):
+    def test_ergo_prices_stay_with_the_named_profile_and_cache_duration(self):
+        from collector.decisions import ergo_plans
+        from pathlib import Path
+        source = (Path(__file__).parent/'fixtures/ergo-pricing.html').read_text()
+        global_plan, us_plan = ergo_plans(source)
+        fields = ['input_mtok', 'output_mtok', 'cached_input_mtok', 'cacheWrite30Minute_mtok']
+        self.assertEqual([global_plan[f] for f in fields], [1, 3, .03, 1.25])
+        self.assertEqual([us_plan[f] for f in fields], [1.1, 3.3, .033, 1.375])
+        with self.assertRaises(ValueError):
+            ergo_plans(source.replace('US CRIS', 'Global CRIS'))
+        with self.assertRaises(ValueError):
+            ergo_plans(source.replace('TTL 30 mins', 'TTL 5 mins'))
+
+    def test_glm54_requires_exact_model_and_named_cache_terms(self):
+        from collector.decisions import glm54_plans
+        from pathlib import Path
+        source = (Path(__file__).parent/'fixtures/glm54-pricing.md').read_text()
+        plan, = glm54_plans(source)
+        self.assertEqual((plan['input_mtok'], plan['cached_input_mtok'], plan['output_mtok']), (1.4, .26, 4.4))
+        for old, new in [('GLM-5.4', 'GLM-5.4-Flash'), ('Limited-time Free', 'See pricing')]:
+            with self.assertRaises(ValueError):
+                glm54_plans(source.replace(old, new))
+
     def test_muse_ember_exact_direct_context_tiers(self):
         from pathlib import Path
         source = (Path(__file__).parent / 'fixtures/meta-ember-billing-20261110.html').read_text()

@@ -1,5 +1,43 @@
 [
   {
+    "kind": "model",
+    "slug": "amazon-ergo-bedrock-rent-vs-run",
+    "modelKey": "amazon/ergo-1.0",
+    "date": "2026-12-02",
+    "checked": "2026-12-02",
+    "featureUntil": "2026-12-06",
+    "author": "Thordur Arnason",
+    "title": "Amazon Ergo on Bedrock or your own GPUs: what would 100,000 coding runs cost?",
+    "summary": "The same example costs $1,400 on Bedrock’s Global profile and $1,540 on its US profile. Amazon also offers two weight packages for teams that want to run Ergo themselves.",
+    "paragraphs": [
+      "Suppose a team sends Amazon Ergo 100,000 coding requests a month. Each uses 8,000 uncached input tokens and returns 2,000 output tokens. At Bedrock’s Global Standard rates of $1 per million input tokens and $3 per million output tokens, that adds up to $800 for input and $600 for output. Choosing the US cross-region profile raises the total to $1,540. If prompts share a prefix, price the initial cache write and subsequent hits using the profile you actually call.",
+      "Amazon released Ergo on 1 December. The downloadable MXFP4 package is about 626 GB and the MXFP8 package about 1.17 TB. Those are file sizes. A serving system also needs working memory for the runtime, context and concurrent requests. Under Amazon’s license, a model-as-a-service business whose aggregate gross revenue with its affiliates exceeds $20 million in any consecutive 12 months needs a separate written agreement before offering Ergo through that business.",
+      "For a break-even test, replay a representative batch on the hardware you intend to use. Record GPU-hours, including idle time, and count accepted fixes after retries. Add hosting and operating costs, then divide by accepted fixes. Compare that figure with the Bedrock bill for the same jobs. A busy hour can give a misleading estimate for a cluster that stays on overnight."
+    ],
+    "calculatorKind": "infrastructure",
+    "calculatorQuote": "lab:standard",
+    "calculatorTitle": "Compare your Ergo cluster with Bedrock",
+    "calculatorGuidance": "Start with Bedrock Global or choose the US profile. Enter your hardware costs, measured throughput and expected utilization.",
+    "sources": [
+      {
+        "label": "AWS Bedrock model card and regional prices",
+        "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+      },
+      {
+        "label": "Amazon MXFP4 package",
+        "href": "https://huggingface.co/Amazon-FMR/Ergo/tree/main"
+      },
+      {
+        "label": "Amazon MXFP8 package",
+        "href": "https://huggingface.co/Amazon-FMR/Ergo-mxfp8/tree/main"
+      },
+      {
+        "label": "Amazon Ergo license",
+        "href": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md"
+      }
+    ]
+  },
+  {
     "kind": "weekly",
     "slug": "ai-model-releases-2026-11-23",
     "title": "AI model releases, 23–29 November 2026",
@@ -403,17 +441,17 @@
     ]
   },
   {
-    "kind": "standalone",
+    "kind": "model",
     "slug": "glm-5-4-coding-plan-access",
-    "title": "GLM-5.4 brings coding and vision to Z.ai’s Coding Plan ahead of API pricing",
-    "summary": "Z.ai lists three ways to try GLM-5.4. Teams can measure time and plan usage per accepted fix while they wait for metered API rates and downloadable weights.",
+    "title": "GLM-5.4 direct API pricing and coding-plan access",
+    "summary": "Z.ai now posts metered rates for GLM-5.4. One million uncached input tokens and 100,000 output tokens cost $1.84. Downloadable publisher weights are still unverified.",
     "date": "2026-11-23",
-    "checked": "2026-11-23",
+    "checked": "2026-12-02",
     "author": "Thordur Arnason",
     "paragraphs": [
-      "GLM-5.4 runs a block of 28 layers twice. For a coding team, the practical question is whether that extra reasoning gets a visual task right in fewer attempts. Z.ai reports improved coding and vision, and also describes cases where the model spends too long thinking.",
-      "Its 23 November announcement lists the Coding Plan, ZCode and Z.ai Chat as ways to try it. The metered API is still listed as coming soon, and Z.ai plans to release weights after safety work.",
-      "For now, a team can measure elapsed time and plan usage per accepted change. A direct API bill or self-hosting estimate will have to wait."
+      "Z.ai introduced GLM-5.4 on 23 November through its Coding Plan, ZCode and Z.ai Chat. The release pairs coding with visual input. Z.ai reported better coding and vision results and described cases where the model spent too long reasoning.",
+      "Update, 2 December. Z.ai now lists glm-5.4 on its direct API at $1.40 per million uncached input tokens, $0.26 per million cached input tokens and $4.40 per million output tokens. It lists cache storage as temporarily free. GLM-5.3 has the same posted token rates. For one million uncached input tokens and 100,000 output tokens, either model costs $1.84.",
+      "Try the same set of coding tasks on both versions and total the tokens consumed through the last retry. The cost per accepted fix will show whether a change in output length or success rate matters to your bill. Z.ai has announced plans to release weights. As of the 2 December check, we could not verify a downloadable GLM-5.4 checkpoint from the publisher."
     ],
     "sources": [
       {
@@ -427,8 +465,20 @@
       {
         "label": "Z.ai API pricing",
         "href": "https://docs.z.ai/guides/overview/pricing"
+      },
+      {
+        "label": "Z.ai Chat Completions API",
+        "href": "https://docs.z.ai/api-reference/llm/chat-completion"
+      },
+      {
+        "label": "Z.ai publisher model repositories",
+        "href": "https://huggingface.co/zai-org/models"
       }
-    ]
+    ],
+    "modelKey": "z-ai/glm-5.4",
+    "calculatorQuote": "lab:standard",
+    "calculatorTitle": "Estimate a GLM-5.4 direct API bill",
+    "calculatorGuidance": "Use the Z.ai Standard plan and enter measured input, cached input and output per task."
   },
   {
     "kind": "weekly",

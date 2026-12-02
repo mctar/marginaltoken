@@ -1,3 +1,4 @@
+import { infrastructurePath, type InfrastructureAssumptions } from './infrastructure.ts'
 import reviewedNotes from '../content/market-notes.json' with { type: 'json' }
 
 export type EditorialLink = { label: string; href: string }
@@ -22,6 +23,7 @@ export type ModelNote = NoteBase & {
   comparisonModelKey?: string
   comparisonQuote?: string
   calculatorKind?: 'infrastructure'
+  calculatorScenario?: InfrastructureAssumptions
   calculatorQuote: string
   calculatorTitle: string
   calculatorGuidance: string
@@ -82,8 +84,13 @@ export function marketNotePath(note: Pick<MarketNote, 'slug'>): string {
   return `/notes/${encodeURIComponent(note.slug)}/`
 }
 
-export function marketNoteCalculatorPath(note: Pick<ModelNote, 'modelKey' | 'comparisonModelKey' | 'comparisonQuote' | 'calculatorQuote' | 'calculatorKind'>): string {
+export function marketNoteCalculatorPath(note: Pick<ModelNote, 'modelKey' | 'comparisonModelKey' | 'comparisonQuote' | 'calculatorQuote' | 'calculatorKind' | 'calculatorScenario'>): string {
   if (note.calculatorKind === 'infrastructure') {
+    if (note.calculatorScenario) {
+      const path = infrastructurePath(note.modelKey, 'tape', note.calculatorScenario)
+      const options = new URLSearchParams({ mode: 'custom', runtime: 'custom', quote: note.calculatorQuote })
+      return `${path}&${options}`
+    }
     return `/infrastructure/?${new URLSearchParams({ mode: 'custom', model: note.modelKey, quote: note.calculatorQuote })}`
   }
   const params = new URLSearchParams()

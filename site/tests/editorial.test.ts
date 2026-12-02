@@ -67,3 +67,21 @@ test('weekly release dates stay inside the stated window and links have explicit
     }
   }
 })
+
+test('Ergo’s worked example opens both sides of the same monthly workload', () => {
+  const note = marketNotes.find(n => n.slug === 'amazon-ergo-bedrock-rent-vs-run')!
+  assert.equal(note.kind, 'model')
+  const url = new URL(marketNoteCalculatorPath(note), 'https://marginaltoken.com')
+  const p = url.searchParams
+  assert.equal(url.pathname, '/infrastructure/')
+  assert.equal(p.get('mode'), 'custom')
+  assert.equal(p.get('model'), 'amazon/ergo-1.0')
+  assert.equal(p.get('quote'), 'lab:standard')
+  const input = Number(p.get('input')), output = Number(p.get('output'))
+  assert.equal(input, 100_000 * 8_000 / 1e6)
+  assert.equal(output, 100_000 * 2_000 / 1e6)
+  assert.equal(input + output * 3, 1400)
+  assert.equal(input * 1.1 + output * 3.3, 1540)
+  assert.equal(Number(p.get('gpu')) * Number(p.get('count')) * 730, 17520)
+  assert.equal(Number(p.get('weightsGB')), 626)
+})

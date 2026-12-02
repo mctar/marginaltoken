@@ -12,12 +12,13 @@
     "paragraphs": [
       "Suppose a team sends Amazon Ergo 100,000 coding requests a month. Each uses 8,000 uncached input tokens and returns 2,000 output tokens. At Bedrock’s Global Standard rates of $1 per million input tokens and $3 per million output tokens, that adds up to $800 for input and $600 for output. Choosing the US cross-region profile raises the total to $1,540. If prompts share a prefix, price the initial cache write and subsequent hits using the profile you actually call.",
       "Amazon released Ergo on 1 December. The downloadable MXFP4 package is about 626 GB and the MXFP8 package about 1.17 TB. Those are file sizes. A serving system also needs working memory for the runtime, context and concurrent requests. Under Amazon’s license, a model-as-a-service business whose aggregate gross revenue with its affiliates exceeds $20 million in any consecutive 12 months needs a separate written agreement before offering Ergo through that business.",
-      "For a break-even test, replay a representative batch on the hardware you intend to use. Record GPU-hours, including idle time, and count accepted fixes after retries. Add hosting and operating costs, then divide by accepted fixes. Compare that figure with the Bedrock bill for the same jobs. A busy hour can give a misleading estimate for a cluster that stays on overnight."
+      "For a break-even test, replay a representative batch on the hardware you intend to use. Record GPU-hours, including idle time, and count accepted fixes after retries. Add hosting and operating costs, then divide by accepted fixes. Compare that figure with the Bedrock bill for the same jobs. A busy hour can give a misleading estimate for a cluster that stays on overnight.",
+      "For a worked self-hosting example, suppose you rent eight 141 GB GPUs at $3 per GPU-hour. Assume the deployment delivers 200 output tokens per second in aggregate while busy and spends half the month serving requests. At that pace one deployment covers the example workload. Keeping it rented for 730 hours costs $17,520 before staffing, storage and other operating costs. The calculator starts with the 626 GB MXFP4 package, a 64 GB cache allowance and 20% memory overhead. The rental price, throughput and memory allowances are illustrative. Replace them with your quote and measurements."
     ],
     "calculatorKind": "infrastructure",
     "calculatorQuote": "lab:standard",
-    "calculatorTitle": "Compare your Ergo cluster with Bedrock",
-    "calculatorGuidance": "Start with Bedrock Global or choose the US profile. Enter your hardware costs, measured throughput and expected utilization.",
+    "calculatorTitle": "Try the 100,000-request example",
+    "calculatorGuidance": "Start with 800 million input tokens and 200 million output tokens per month. That is $800 for input plus $600 for output on Bedrock Global. Switch the hosted quote to Bedrock US to see the same traffic cost $1,540. Then change the GPU rental price or throughput to see what it would take to run Ergo yourself.",
     "sources": [
       {
         "label": "AWS Bedrock model card and regional prices",
@@ -35,7 +36,21 @@
         "label": "Amazon Ergo license",
         "href": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md"
       }
-    ]
+    ],
+    "calculatorScenario": {
+      "inputMillions": 800,
+      "outputMillions": 200,
+      "gpuHourly": 3,
+      "gpusPerReplica": 8,
+      "outputTokensPerSecond": 200,
+      "utilizationPct": 50,
+      "licensePerGpuYear": 0,
+      "costMode": "rent",
+      "gpuMemoryGB": 141,
+      "weightsGB": 626,
+      "kvGB": 64,
+      "overheadPct": 20
+    }
   },
   {
     "kind": "weekly",

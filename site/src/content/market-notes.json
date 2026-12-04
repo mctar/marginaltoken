@@ -1,6 +1,66 @@
 [
   {
     "kind": "standalone",
+    "slug": "minimax-m4-api-cache-pricing",
+    "date": "2026-12-04",
+    "checked": "2026-12-04",
+    "author": "Thordur Arnason",
+    "title": "MiniMax M4 costs $1.11 for a million fresh input tokens and 100,000 output tokens",
+    "summary": "Reusing 80% of that input at the published cache-read rate brings the same workload to $0.51 before cache writes and other fees.",
+    "paragraphs": [
+      "MiniMax announced M4 on 4 December with international API rates of $0.80 per million uncached input tokens, $0.05 per million cached input tokens and $3.10 per million output tokens. Customers can also use M4 through MiniMax Code or an M Plan subscription, which has its own quotas.",
+      "Consider a coding assistant that sends the same project context across many requests. A million fresh input tokens cost $0.80 and 100,000 output tokens cost $0.31. If the usage report instead shows 800,000 cached input tokens and 200,000 fresh ones, input costs fall to $0.04 plus $0.16. Output still costs $0.31. Use the cache hits recorded on the bill and add any cache writes, storage or tools separately.",
+      "For teams considering self-hosting, MiniMax says it plans to release the weights after safety evaluations. The hosted API is available now. The company has yet to confirm a download date or license."
+    ],
+    "sources": [
+      {
+        "label": "MiniMax M4 launch and API tariff",
+        "href": "https://www.minimax.io/blog/m4"
+      },
+      {
+        "label": "MiniMax access, cache pricing and weight-release plans",
+        "href": "https://code.minimax.io/tools/minimax-m4"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "qwen4-35b-a3b-download-size",
+    "date": "2026-12-04",
+    "checked": "2026-12-04",
+    "author": "Thordur Arnason",
+    "title": "Qwen4-35B-A3B weighs 114 GB on disk, or 60 GB in FP8",
+    "summary": "Qwen’s downloadable vision-language model activates about three billion parameters per token. The full checkpoint is substantially larger.",
+    "paragraphs": [
+      "On 4 December, Hugging Face announced availability of Qwen4-35B-A3B for text, images and video. Qwen publishes the model under Apache 2.0 and offers a separate FP8 download. Its model card also identifies qwen4-35b-a3b as the name to use on Qwen Cloud.",
+      "Adding up the 33 weight files in each official repository gives 113.65 GB for the standard checkpoint and 60.17 GB for FP8, in decimal gigabytes. The smaller package saves about 53.5 GB on disk. Qwen lists 35 billion language-model parameters, three billion active per token, plus a 20-billion-parameter embedding table and two billion parameters for multi-token prediction.",
+      "To size a deployment, measure peak memory with the runtime, input length and concurrent requests you expect to serve. For a video workload, use the same clips and frame sampling for both packages. Record throughput and check the answers before using GPU rental hours to estimate the cost per usable result."
+    ],
+    "sources": [
+      {
+        "label": "Qwen model card and architecture",
+        "href": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      },
+      {
+        "label": "Official standard weight files",
+        "href": "https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/main"
+      },
+      {
+        "label": "Official FP8 weight files",
+        "href": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/tree/main"
+      },
+      {
+        "label": "Hugging Face release announcement",
+        "href": "https://huggingface.co/blog/qwen4"
+      },
+      {
+        "label": "Compare hosting costs in Rent vs Run",
+        "href": "https://marginaltoken.com/infrastructure/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "gemini-4-live-translate-audio-pricing",
     "title": "What a call costs on Gemini 4 Live and Gemini 4 Live Translate",
     "date": "2026-12-04",

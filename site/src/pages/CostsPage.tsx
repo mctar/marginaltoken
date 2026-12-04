@@ -2,7 +2,7 @@ import LocalCostExample from '../components/LocalCostExample'
 import { useState } from 'react'
 import { calculateCost, comparisonPath } from '../lib/compare'
 import { longDate, price, billAmount } from '../lib/format'
-import { examples, meteredTotal, readQuantity } from '../lib/worked-examples'
+import { examples, isMeteredExample, meteredTotal, readQuantity } from '../lib/worked-examples'
 import type { PricesFeed } from '../lib/types'
 
 function MeterExample({ kind }: { kind: keyof typeof examples }) {
@@ -26,7 +26,7 @@ function MeterExample({ kind }: { kind: keyof typeof examples }) {
             />
             <small>
               {price(meter.usd)} per {meter.per.toLocaleString('en-US')}{' '}
-              {kind === 'voice' ? 'seconds' : 'tokens'}
+              {example.unit}
             </small>
           </label>
         ))}
@@ -122,7 +122,7 @@ function TextExample({ prices, error }: { prices?: PricesFeed; error?: string })
 export default function CostsPage({ prices, error }: { prices?: PricesFeed; error?: string }) {
   const requested = new URLSearchParams(location.search).get('example')
   const kind =
-    requested === 'voice' || requested === 'images' || requested === 'ocr' ? requested : 'text'
+    isMeteredExample(requested) || requested === 'ocr' ? requested : 'text'
   return (
     <main id="main" className="reader-page">
       <header className="reader-heading">
@@ -132,7 +132,9 @@ export default function CostsPage({ prices, error }: { prices?: PricesFeed; erro
       <nav className="reader-tabs" aria-label="Worked examples">
         {[
           ['text', 'Summarise documents'],
-          ['voice', 'Run a voice session'],
+          ['gemini-live', 'Gemini Live'],
+          ['gemini-translate', 'Live Translate'],
+          ['voice', 'GPT-Live session'],
           ['images', 'Edit an image'],
           ['ocr', 'Run OCR locally'],
         ].map(([id, label]) => (

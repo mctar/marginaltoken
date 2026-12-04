@@ -1,3 +1,4 @@
+import { examples } from '../lib/worked-examples'
 import { useState } from 'react'
 import { profiles, tasks } from '../lib/field-guide'
 import { longDate } from '../lib/format'
@@ -80,7 +81,9 @@ export default function NotesPage({ pathname }: { pathname: string }) {
             <a className="text-link" href={modelPath(note.modelKey)}>Model card →</a>
           </div>
         </aside>}</>}
-        <div className="reader-links">{profile && <a href={'/explore/?task='+profile.tasks[0]}>Explore models for this task →</a>}
+        <div className="reader-links">{Object.entries(examples).filter(([, example]) => example.source === marketNotePath(note)).map(([key, example]) => (
+          <a key={key} href={'/costs/?example=' + key}>Calculate the {example.title} →</a>
+        ))}{profile && <a href={'/explore/?task='+profile.tasks[0]}>Explore models for this task →</a>}
           <a href="/understand/#cost">How to read model costs →</a></div>
         <footer className="market-note-sources">
           <p className="section-kicker">Sources · Checked {longDate(note.checked)}</p>

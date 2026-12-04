@@ -1,6 +1,6 @@
 import { frontPageStories, marketNotes, marketNotePath, noteKindLabel } from '../lib/market-notes'
 import { tasks } from '../lib/field-guide'
-import { examples, meteredTotal } from '../lib/worked-examples'
+import { examples, featuredExample, meteredTotal } from '../lib/worked-examples'
 import { longDate } from '../lib/format'
 import type { FeedData } from '../lib/types'
 
@@ -11,7 +11,7 @@ export default function FrontPage({ data, feedError }: { data?: FeedData; feedEr
   const weekly = marketNotes.find(
     (n) => n.kind === 'weekly' && n.date <= new Date().toISOString().slice(0, 10),
   )
-  const sample = examples.voice
+  const sample = examples[featuredExample]
   const total = meteredTotal(
     sample.meters,
     sample.meters.map((m) => String(m.quantity)),
@@ -44,24 +44,24 @@ export default function FrontPage({ data, feedError }: { data?: FeedData; feedEr
         )}
         <aside className="front-example">
           <p className="reader-meta">Worked example</p>
-          <h2>What does a voice session cost?</h2>
-          <p>GPT-Live 1.1 charges different rates for talking and standby.</p>
+          <h2>{sample.title}</h2>
+          <p>{sample.detail}</p>
           <dl>
             {sample.meters.map((m) => (
               <div key={m.label}>
                 <dt>
-                  {m.quantity / 60} {m.label.toLowerCase().replace('seconds', 'minutes')}
+                  {m.quantity} {m.label.toLowerCase()}
                 </dt>
                 <dd>{dollars.format((m.quantity * m.usd) / m.per)}</dd>
               </div>
             ))}
             <div className="total">
-              <dt>Session charge</dt>
+              <dt>Estimated cost</dt>
               <dd>{dollars.format(total)}</dd>
             </div>
           </dl>
-          <small>Backend models and tools are additional.</small>
-          <a href="/costs/?example=voice">Calculate a voice session →</a>
+          <small>{sample.boundary}</small>
+          <a href={'/costs/?example=' + featuredExample}>Edit this example →</a>
         </aside>
       </div>
       <section className="reader-section">

@@ -1,5 +1,6 @@
 type Meter = { label: string; quantity: number; per: number; usd: number }
 type MeteredExample = {
+  unit: string
   title: string
   source: string
   checked: string
@@ -9,8 +10,36 @@ type MeteredExample = {
 }
 
 // Dated illustrations of specific tariffs, independent of the live text ledger.
-export const examples: Record<'voice' | 'images', MeteredExample> = {
+export const featuredExample = 'gemini-live'
+const geminiNote = '/notes/gemini-4-live-translate-audio-pricing/'
+
+export const examples = {
+  'gemini-live': {
+    title: 'Gemini 4 Live audio call',
+    unit: 'minutes',
+    checked: '2026-12-04',
+    source: geminiNote,
+    detail: 'The caller sends ten minutes of audio and Gemini speaks for five.',
+    boundary: 'Audio-only estimate using Google’s per-minute equivalents. Screen sharing, text, thinking and paid searches can add to the bill.',
+    meters: [
+      { label: 'Incoming audio minutes', quantity: 10, per: 1, usd: 0.005 },
+      { label: 'Generated speech minutes', quantity: 5, per: 1, usd: 0.018 },
+    ],
+  },
+  'gemini-translate': {
+    title: 'Gemini 4 Live Translate call',
+    unit: 'minutes',
+    checked: '2026-12-04',
+    source: geminiNote,
+    detail: 'Ten minutes of source audio and five minutes of translated speech.',
+    boundary: 'Estimated from Google’s rounded per-minute equivalents. Google bills the audio tokens consumed.',
+    meters: [
+      { label: 'Incoming audio minutes', quantity: 10, per: 1, usd: 0.0053 },
+      { label: 'Translated speech minutes', quantity: 5, per: 1, usd: 0.0315 },
+    ],
+  },
   voice: {
+    unit: 'seconds',
     title: 'GPT-Live 1.1 session',
     checked: '2026-11-20',
     source: '/notes/gpt-live-11-active-standby-backend-costs/',
@@ -23,6 +52,7 @@ export const examples: Record<'voice' | 'images', MeteredExample> = {
     ],
   },
   images: {
+    unit: 'tokens',
     title: 'MiniMax H3-Image Standard',
     checked: '2026-11-11',
     source: '/notes/minimax-h3-image-api-pricing-weights-license/',
@@ -36,6 +66,10 @@ export const examples: Record<'voice' | 'images', MeteredExample> = {
       { label: 'Image output tokens', quantity: 8000, per: 1000000, usd: 3.8 },
     ],
   },
+} satisfies Record<string, MeteredExample>
+
+export function isMeteredExample(key: string | null): key is keyof typeof examples {
+  return key !== null && Object.hasOwn(examples, key)
 }
 
 export function readQuantity(text: string) {

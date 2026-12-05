@@ -1,6 +1,66 @@
 [
   {
     "kind": "standalone",
+    "slug": "mai-transcribe-25-fish-transcribe-2-pro-recorded-audio",
+    "date": "2026-12-05",
+    "checked": "2026-12-05",
+    "author": "Thordur Arnason",
+    "title": "MAI Transcribe 2.5 and Fish Transcribe 2 Pro price 1,000 hours of recorded audio",
+    "summary": "At December’s direct rates, a 1,000-hour archive costs $100 to transcribe with Microsoft or $60 with Fish. Fish has also posted its January rate.",
+    "paragraphs": [
+      "Take a backlog of 1,000 hours of recorded interviews. Microsoft launched MAI Transcribe 2.5 on 3 December at a promotional $0.10 per audio hour through year-end. Fish launched Transcribe 2 Pro on 2 December at $0.06 per audio hour through 31 December. From 1 January at midnight Pacific time, Fish charges $0.16, bringing the same backlog to $160. Microsoft’s launch price alone gives no basis for a January estimate.",
+      "For live conversations, Fish sells a different service, Transcribe Stream 2. It meters elapsed session time by the second and includes speaker diarization. A 60-minute connected session costs $0.12 in December and $0.26 from January, even if part of the call is silent. The file API meters the duration of uploaded audio.",
+      "Before sending the whole archive, try a few interviews with overlapping speakers and names your team needs to spell correctly. Record how many minutes an editor spends fixing each transcript. Just $40 of extra editing across the archive would erase the December difference in API charges."
+    ],
+    "sources": [
+      {
+        "label": "Microsoft launch, features and rate",
+        "href": "https://microsoft.ai/news/mai-transcribe-2-5/"
+      },
+      {
+        "label": "Microsoft availability and promotional terms",
+        "href": "https://microsoft.ai/models/mai-transcribe-2-5/"
+      },
+      {
+        "label": "Fish Audio file and session rates, including January pricing",
+        "href": "https://fish.audio/blog/fish-audio-transcribe-2/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "openeurollm-prelude-flung-8b-deployment",
+    "date": "2026-12-05",
+    "checked": "2026-12-05",
+    "author": "Thordur Arnason",
+    "title": "OpenEuroLLM Prelude and FLUNG 8B come with different rights for local deployment",
+    "summary": "Prelude offers an Apache 2.0 base for teams building their own text model. Black Forest Labs publishes its chat-trained FLUNG 8B weights for noncommercial research.",
+    "paragraphs": [
+      "OpenEuroLLM released Prelude on 4 December. The 9B base model has downloadable weights under Apache 2.0, a published training configuration and a documented training-data mix. The final weight file is about 18.2 GB on disk. A team adapting it for a paid product also needs to budget for tuning and evaluation. The project still lists its instruction-tuned edition as work in progress.",
+      "Black Forest Labs has also published FLUNG 8B, a text model already trained for chat. Its weights carry a Creative Commons Attribution–NonCommercial 4.0 license. The publisher describes the release as a research artifact and places production deployment outside its intended use.",
+      "For a lab evaluating FLUNG, its unusual decoder changes what to measure. It drafts blocks of 128 tokens and refines them over several passes. Time complete responses on the GPU you plan to rent, check how many pass your evaluation, then divide the rental bill by that count. The block size alone cannot tell you the cost of a usable answer."
+    ],
+    "sources": [
+      {
+        "label": "OpenEuroLLM release and instruction-tuning status",
+        "href": "https://openeurollm.eu/blog/prelude-announcement"
+      },
+      {
+        "label": "Prelude checkpoint files",
+        "href": "https://huggingface.co/openeurollm/prelude-base/tree/main"
+      },
+      {
+        "label": "Black Forest Labs model card, decoding method and license",
+        "href": "https://huggingface.co/black-forest-labs/flung-8b"
+      },
+      {
+        "label": "Rent vs Run calculator",
+        "href": "/infrastructure/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "minimax-m4-api-cache-pricing",
     "date": "2026-12-04",
     "checked": "2026-12-04",

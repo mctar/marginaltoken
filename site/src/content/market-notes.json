@@ -1,6 +1,51 @@
 [
   {
     "kind": "standalone",
+    "slug": "haru-122b-preview-local-voice-deployment",
+    "date": "2026-12-06",
+    "checked": "2026-12-06",
+    "author": "Thordur Arnason",
+    "title": "Haru-122B Preview brings full-duplex voice to local GPUs",
+    "summary": "Higurashi publishes three packages for a voice model that can listen while it speaks. The BF16 release takes about 247 GB on disk. A commercial API is planned for mid-December.",
+    "paragraphs": [
+      "Higurashi released Haru-122B-A10B-Preview on 3 December with downloadable weights and a web demo. A caller can interrupt while the model is speaking. Its 122 billion parameters include about 10 billion active per token. The full set of expert weights still needs a place in memory.",
+      "The publisher’s BF16 checkpoint is about 247 GB on disk. Its example serving configuration uses four GPUs with at least 80 GB each. Higurashi also publishes an NVFP4 package for a single supported Blackwell GPU, and GGUF builds that can keep experts in host memory. Test whether your chosen setup keeps up with live audio while both speakers are active.",
+      "To price a trial, count rented time and the conversation minutes it actually serves. Suppose you rent four GPUs for one hour at an assumed $2 per GPU-hour and complete 40 minutes of conversation. That is $8 for the hour, or $0.20 per completed conversation minute before storage and operating costs. If two simultaneous calls double the usable minutes on the same hardware, the unit cost halves. Measure interruptions and delays before budgeting for that concurrency.",
+      "The preview checkpoint carries Apache 2.0, with a separate MIT notice for the acoustic tokenizer. Higurashi plans a version 1 release and a commercial API around mid-December. At the 6 December check, the publisher offered the demo and weights but had yet to post an API tariff."
+    ],
+    "sources": [
+      {
+        "label": "Higurashi announcement, demo and API plans",
+        "href": "https://www.higurashi.ai/haru122b/"
+      },
+      {
+        "label": "Dated release and serving code",
+        "href": "https://github.com/higurashi-ai/Haru"
+      },
+      {
+        "label": "BF16 model card, license notices and reference hardware",
+        "href": "https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview"
+      },
+      {
+        "label": "NVFP4 package",
+        "href": "https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview-NVFP4"
+      },
+      {
+        "label": "GGUF packages",
+        "href": "https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview-GGUF"
+      },
+      {
+        "label": "Rent vs Run calculator",
+        "href": "/infrastructure/"
+      },
+      {
+        "label": "Earlier Haru-4B latency measurements",
+        "href": "/notes/haru-4b-local-speech-latency-costs/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "molmo-3-spatial-vision-weight-sizes",
     "date": "2026-12-06",
     "checked": "2026-12-06",

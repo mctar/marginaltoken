@@ -1,6 +1,38 @@
 [
   {
     "kind": "standalone",
+    "slug": "molmo-3-spatial-vision-weight-sizes",
+    "date": "2026-12-06",
+    "checked": "2026-12-06",
+    "author": "Thordur Arnason",
+    "title": "Molmo 3 local vision models have 19.5 GB and 34.8 GB of weights",
+    "summary": "Ai2’s 4B and 8B models can locate objects across views and estimate depth at a selected point. Their published weight files give teams a starting point for sizing a local trial.",
+    "paragraphs": [
+      "Ai2 released Molmo 3 on 3 December with two downloadable checkpoints under Apache 2.0. Both can take images, video or multiple views. A team inspecting warehouse shelves, for example, can ask for a point on a particular box and check whether the model finds the same box in a second photo.",
+      "The four safetensors files in Ai2’s 4B repository total 19.50 GB. The eight files in the 8B repository total 34.78 GB, measured in decimal gigabytes. Those are download sizes. Peak device memory also depends on the runtime, image resolution, frames and simultaneous requests.",
+      "To choose between them, try both on the same labeled shelf images at the resolution your cameras produce. Measure peak memory and rental time, then count how often the predicted point lands inside the correct box. If a trial costs $6 in GPU time and 80 inspections pass, that is 7.5 cents per accepted inspection before storage and review. Replace both assumed figures with your own measurements."
+    ],
+    "sources": [
+      {
+        "label": "Ai2 release and spatial tasks, 3 December",
+        "href": "https://allenai.org/blog/molmo3"
+      },
+      {
+        "label": "Ai2 Molmo3-4B files and license",
+        "href": "https://huggingface.co/allenai/Molmo3-4B/tree/main"
+      },
+      {
+        "label": "Ai2 Molmo3-8B files and license",
+        "href": "https://huggingface.co/allenai/Molmo3-8B/tree/main"
+      },
+      {
+        "label": "Rent vs Run calculator",
+        "href": "/infrastructure/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "mai-transcribe-25-fish-transcribe-2-pro-recorded-audio",
     "date": "2026-12-05",
     "checked": "2026-12-05",
@@ -607,15 +639,17 @@
   {
     "kind": "model",
     "slug": "glm-5-4-coding-plan-access",
-    "title": "GLM-5.4 direct API pricing and coding-plan access",
-    "summary": "Z.ai now posts metered rates for GLM-5.4. One million uncached input tokens and 100,000 output tokens cost $1.84. Downloadable publisher weights are still unverified.",
+    "title": "GLM-5.4 pricing on Z.ai and Amazon Bedrock",
+    "summary": "A workload with one million fresh input tokens and 100,000 output tokens costs $1.84 on Z.ai or Bedrock Global and $2.02 on Bedrock US. Bedrock also meters cache writes.",
     "date": "2026-11-23",
-    "checked": "2026-12-02",
+    "checked": "2026-12-06",
     "author": "Thordur Arnason",
     "paragraphs": [
       "Z.ai introduced GLM-5.4 on 23 November through its Coding Plan, ZCode and Z.ai Chat. The release pairs coding with visual input. Z.ai reported better coding and vision results and described cases where the model spent too long reasoning.",
       "Update, 2 December. Z.ai now lists glm-5.4 on its direct API at $1.40 per million uncached input tokens, $0.26 per million cached input tokens and $4.40 per million output tokens. It lists cache storage as temporarily free. GLM-5.3 has the same posted token rates. For one million uncached input tokens and 100,000 output tokens, either model costs $1.84.",
-      "Try the same set of coding tasks on both versions and total the tokens consumed through the last retry. The cost per accepted fix will show whether a change in output length or success rate matters to your bill. Z.ai has announced plans to release weights. As of the 2 December check, we could not verify a downloadable GLM-5.4 checkpoint from the publisher."
+      "Try the same set of coding tasks on both versions and total the tokens consumed through the last retry. The cost per accepted fix will show whether a change in output length or success rate matters to your bill. Z.ai has announced plans to release weights. As of the 2 December check, we could not verify a downloadable GLM-5.4 checkpoint from the publisher.",
+      "Update, 6 December. AWS opened GLM-5.4 to eligible enterprise customers on 4 December. Its global and US cross-region profiles both accept text. On Bedrock Standard, global.zai.glm-5.4 costs $1.40 per million fresh input tokens and $4.40 per million output tokens. For the US profile, us.zai.glm-5.4, those rates are $1.54 and $4.84. The example above comes to $1.84 globally or $2.024 in the US before rounding. Choose the profile that meets your data residency requirements.",
+      "A 30-minute cache write costs $1.75 per million tokens globally or $1.925 in the US. Reads cost $0.26 or $0.286 respectively. The linked calculator uses Z.ai’s own tariff. The Bedrock release adds a hosted option. As of 6 December, Z.ai’s publisher catalog still has no verified GLM-5.4 weight download."
     ],
     "sources": [
       {
@@ -637,6 +671,14 @@
       {
         "label": "Z.ai publisher model repositories",
         "href": "https://huggingface.co/zai-org/models"
+      },
+      {
+        "label": "AWS availability announcement, 4 December",
+        "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/"
+      },
+      {
+        "label": "AWS model card, Standard rates and routing options",
+        "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html"
       }
     ],
     "modelKey": "z-ai/glm-5.4",
@@ -3609,13 +3651,15 @@
     "kind": "standalone",
     "slug": "flint-local-coding-hardware-running-costs",
     "date": "2026-10-22",
-    "checked": "2026-10-22",
+    "checked": "2026-12-06",
     "author": "Thordur Arnason",
-    "title": "Flint: local coding, hardware requirements and running costs",
-    "summary": "Recursive’s coding model has downloadable Apache-2.0 weights. Its optimized Mac runtime requires specific chips and at least 48 GB of memory; running costs depend on hardware use and task success.",
+    "title": "Flint 1.1 on Vercel AI Gateway and local hardware",
+    "summary": "Vercel lists the Flint 1.1 coding route at $0 for input and output. Recursive also publishes weights for local inference, including an INT4 package for Apple Silicon.",
     "paragraphs": [
+      "Update, 6 December. Vercel replaced recursive/flint-v1 with recursive/flint-v1.1 on 2 December. Its AI Gateway lists both input and output as free. For a team trialling the hosted coding agent, that puts the current model-token bill at $0. Test runners, external tools and the time spent reviewing patches can still cost money. Check the route price again before budgeting a recurring workload.",
+      "For local inference, Recursive publishes Flint 1.1 and a separate MLX-format INT4 package for Apple Silicon. Compare the same changes on the hosted and local versions. Count a change once it passes the tests and review, and include every retry in the time and cost.",
       "Recursive released Flint on 21 October, with Apache-2.0 weights for a coding model containing 39.8 billion parameters, roughly 2.5 billion active per token. It is designed to investigate codebases, fix bugs and implement features.",
-      "Recursive’s optimized rec runtime requires an M4 Pro, M5 Pro or M5 Max Mac with at least 48 GB of unified memory. Other runtimes have separate requirements. NVIDIA deployments are available through vLLM and SGLang; NVIDIA RTX Spark support for rec is still described as coming soon.",
+      "At the October launch, Recursive’s optimized rec runtime required an M4 Pro, M5 Pro or M5 Max Mac with at least 48 GB of unified memory. Other runtimes have separate requirements. NVIDIA deployments are available through vLLM and SGLang; NVIDIA RTX Spark support for rec was listed as forthcoming.",
       "Local execution avoids API token charges, but hardware, electricity and setup still cost money. Recursive’s speed and coding scores are vendor claims. Test representative tasks on your intended runtime, including retries and review time. Compare cost per accepted code change, with realistic assumptions about how often the machine will be used."
     ],
     "sources": [
@@ -3634,6 +3678,22 @@
       {
         "label": "Flint on vLLM · 21 October 2026",
         "href": "https://vllm-project.github.io/2026/10/21/flint.html"
+      },
+      {
+        "label": "Vercel route replacement, 2 December",
+        "href": "https://vercel.com/changelog/flint-v1-1-now-available-on-ai-gateway-for-free"
+      },
+      {
+        "label": "Current AI Gateway input and output price",
+        "href": "https://vercel.com/ai-gateway/models/recursive/flint-v1.1"
+      },
+      {
+        "label": "Recursive’s Flint 1.1 checkpoint",
+        "href": "https://huggingface.co/RecursiveSI/flint-v1.1"
+      },
+      {
+        "label": "Recursive’s Apple Silicon package",
+        "href": "https://huggingface.co/RecursiveSI/flint-v1.1-int4"
       }
     ]
   },

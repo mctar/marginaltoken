@@ -1,5 +1,85 @@
 [
   {
+    "kind": "standalone",
+    "slug": "sana-video-25-downloads-deployment",
+    "title": "SANA-Video 2.5 releases two 34 GB video checkpoints",
+    "date": "2026-12-07",
+    "checked": "2026-12-07",
+    "author": "Thordur Arnason",
+    "summary": "The base and few-step downloads arrived on 7 December. Each needs almost 34 GB of disk space before the encoders and other runtime components.",
+    "paragraphs": [
+      "Teams evaluating local video generation can now download either SANA-Video 2.5 checkpoint. The base BF16 file is 33.84 GB and the few-step BF16 file is 33.88 GB, in decimal units. Keeping both takes 67.71 GB on disk before dependencies. GPU memory depends on how the pipeline serves the clip.",
+      "The few-step model offers four- and eight-step settings for clips of 5, 10 or 15 seconds. To compare them, use the same prompts and clip lengths, and include retries. For example, a $6 GPU rental that delivers 24 usable clips costs $0.25 per usable clip. Both figures are illustrative. Record the actual rental bill and the number of clips you can use.",
+      "The publisher lists Apache 2.0 for the SANA weights and identifies separate MiniMax H3 terms for the audio autoencoder and the teacher used to distill the few-step model. Check the component notice when choosing a deployment."
+    ],
+    "sources": [
+      {
+        "label": "Checkpoint upload, 7 December",
+        "href": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/commit/8181ea068dae975bf140944ece5d633d828a3bd8"
+      },
+      {
+        "label": "Publisher’s model card, components and licenses",
+        "href": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5"
+      },
+      {
+        "label": "Rent vs Run",
+        "href": "/infrastructure/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "seed-audio-15-cuddler-generated-seconds",
+    "title": "Seed Audio 1.5 costs $0.225 per generated minute on Cuddler",
+    "date": "2026-12-07",
+    "checked": "2026-12-07",
+    "author": "Thordur Arnason",
+    "summary": "Cuddler’s API meters the length of the finished audio. Its Studio uses credits and has a shorter limit per take.",
+    "paragraphs": [
+      "ByteDance introduced Seed Audio 1.5 on 30 November. A prompt can describe dialogue, music and sound effects for a single mixed track. On 6 December, Cuddler documented access through its own speech API under the model ID seed-audio-1.5.",
+      "Cuddler charges $0.00375 per generated second and supports up to six minutes per API take. One hundred 60-second takes cost $22.50. If twenty need a second full-length take, the bill comes to $27.00 for the same hundred finished tracks. Shorter retakes cost proportionally less.",
+      "The same model in Cuddler Studio costs 20 credits per take and stops at 60 seconds. Use the dollar calculation for API requests and the credit allowance for Studio work."
+    ],
+    "sources": [
+      {
+        "label": "Cuddler API and Studio billing, 6 December",
+        "href": "https://cuddler.ai/blog/seed-audio-1-5-whole-audio-scenes-from-one-prompt"
+      },
+      {
+        "label": "ByteDance release, 30 November",
+        "href": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "amazon-chronos-3-text-forecast-cost",
+    "title": "Amazon Chronos-3 puts a price on using text to steer forecasts",
+    "date": "2026-12-07",
+    "checked": "2026-12-07",
+    "author": "Thordur Arnason",
+    "summary": "Amazon compared two ways to use Claude Opus 5.5 for 1,000 forecasts. Translating event descriptions for Chronos cost about $27. Asking Claude to revise the forecasts cost about $1,120.",
+    "paragraphs": [
+      "Amazon released Chronos-3 on 4 December. Its Apache 2.0 weights let teams forecast time series locally. A retailer can forecast from past sales alone, or supply a note about an upcoming closure. In Amazon’s example pipeline, a separate language model translates such notes into statements the forecasting model can use.",
+      "Amazon priced the two approaches using December on-demand Bedrock rates. Its estimate works out to 2.7 cents per forecast for translation or $1.12 for revision. Those figures describe Amazon’s benchmark workload. For a deployment budget, measure the language-model calls on your own notes and add the compute used to run Chronos.",
+      "Start with the numerical forecast and test whether the text improves it on held-out dates. Amazon lists five checkpoint sizes, from a 49.5 MB Tiny download for a CPU to a 3.02 GB Large download for a GPU. Text steering also uses a separate 1.2 GB encoder."
+    ],
+    "sources": [
+      {
+        "label": "Amazon Science release and cost comparison, 4 December",
+        "href": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"
+      },
+      {
+        "label": "Amazon model sizes and text-steering example",
+        "href": "https://huggingface.co/amazon/chronos-3-base"
+      },
+      {
+        "label": "Rent vs Run",
+        "href": "/infrastructure/"
+      }
+    ]
+  },
+  {
     "kind": "weekly",
     "slug": "ai-model-releases-2026-11-30",
     "title": "AI model releases, 30 November–6 December 2026",

@@ -28,7 +28,7 @@ export function rss(title, href, items, generatedAt) {
   const unique = [...new Map(items.map((item) => [item.guid, item])).values()]
     .filter((i) => Number.isFinite(Date.parse(i.date)))
     .sort(
-      (a, b) => b.date.localeCompare(a.date) || a.guid.localeCompare(b.guid),
+      (a, b) => b.date.localeCompare(a.date) || (b.sameDayPriority ?? 0) - (a.sameDayPriority ?? 0) || a.guid.localeCompare(b.guid),
     )
     .slice(0, 200)
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${xml(title)}</title><link>https://marginaltoken.com/</link><description>Changes that affect the cost of buying and running AI.</description><language>en</language><lastBuildDate>${new Date(generatedAt).toUTCString()}</lastBuildDate><atom:link href="${xml(href)}" rel="self" type="application/rss+xml"/>${unique.map((i) => `<item><title>${xml(i.title)}</title><link>${xml(i.link)}</link><guid isPermaLink="false">${xml(i.guid)}</guid><pubDate>${new Date(i.date).toUTCString()}</pubDate><description>${xml(i.description)}</description></item>`).join('')}</channel></rss>\n`
@@ -43,6 +43,7 @@ export function feedItems(notes, changes, register) {
     keys: [...new Set((n.kind === 'weekly' ? n.modelKeys : [n.modelKey, n.comparisonModelKey]).filter(Boolean).map(canonical))],
     title: n.title,
     date: n.date,
+    sameDayPriority: n.sameDayPriority,
     link: `https://marginaltoken.com/notes/${n.slug}/`,
     guid: `urn:marginal-token:note:${n.slug}`,
     description: n.summary,

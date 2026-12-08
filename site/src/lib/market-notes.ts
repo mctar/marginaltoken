@@ -7,6 +7,7 @@ type NoteBase = {
   slug: string
   frontHeadline?: string
   frontSummary?: string
+  sameDayPriority?: number
   featureUntil?: string
   date: string
   checked: string
@@ -62,7 +63,7 @@ export type MarketNote = ModelNote | StandaloneNote | WeeklyReview
 
 // Reviewed editorial content has its own dates and survives price-feed revisions.
 export const marketNotes: readonly MarketNote[] = (reviewedNotes as MarketNote[]).slice().sort(
-  (a, b) => b.date.localeCompare(a.date) || Number(b.kind === 'weekly') - Number(a.kind === 'weekly') || a.slug.localeCompare(b.slug),
+  (a, b) => b.date.localeCompare(a.date) || Number(b.kind === 'weekly') - Number(a.kind === 'weekly') || (b.sameDayPriority ?? 0) - (a.sameDayPriority ?? 0) || a.slug.localeCompare(b.slug),
 )
 
 export function noteKindLabel(note: MarketNote): string {

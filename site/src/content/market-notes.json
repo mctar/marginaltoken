@@ -185,16 +185,15 @@
     "slug": "ai-model-releases-2026-11-30",
     "title": "AI model releases, 30 November–6 December 2026",
     "date": "2026-12-06",
-    "checked": "2026-12-06",
+    "checked": "2026-12-07",
     "author": "Thordur Arnason",
     "periodStart": "2026-11-30",
     "periodEnd": "2026-12-06",
-    "editionStatus": "week-so-far",
-    "cutoff": "2026-12-06T17:49:25.666534+00:00",
+    "editionStatus": "complete",
+    "cutoff": "2026-12-06T22:59:59.999999Z",
     "summary": "Gemini 4 Carbon’s December rates doubled a long-prompt coding bill. Haru-122B Preview, MiniCPM5 and MedGemma 2 give teams three very different ways to run models locally.",
     "paragraphs": [
-      "On 1 December, Gemini 4 Carbon’s standard rates rose from $2 to $4 per million input tokens and from $10 to $20 per million output tokens. For a team making 100,000 coding requests a month, each with 128,000 fresh input tokens and 2,000 output tokens, the estimated monthly bill went from $27,600 to $55,200. The input alone accounts for $51,200 at the new rate. Teams that reuse a codebase across requests can replace those fresh tokens with their measured cache hits in the calculator.",
-      "The most consequential downloads this week serve different jobs. Haru can listen and speak at the same time. MiniCPM5 runs a text agent locally. MedGemma 2 gives health-AI developers a choice between an edge model and a larger checkpoint. The hardware budget starts with which of those jobs you need to do."
+      "On 1 December, Gemini 4 Carbon doubled its standard input and output rates. At 100,000 coding requests a month, each with 128,000 fresh input and 2,000 output tokens, the same workload rose from $27,600 to $55,200. Fresh input alone now costs $51,200. If your team reuses a codebase, enter its measured cache hits in the calculator."
     ],
     "modelKeys": [
       "google/gemini-4-carbon",
@@ -206,8 +205,8 @@
         "date": "2026-11-30",
         "name": "MobileLLM-R2 2.5B",
         "access": "Local text agent",
-        "terms": "Meta released base, post-trained and GGUF weights under the FAIR Noncommercial Research License.",
-        "implication": "Meta reports 3.0 GiB for its 32K-context quantized example.",
+        "terms": "FAIR noncommercial research weights.",
+        "implication": "Meta reports 3.0 GiB for its quantized 32K-context example.",
         "links": [
           {
             "label": "Meta model card",
@@ -219,8 +218,8 @@
         "date": "2026-12-01",
         "name": "Amazon Ergo",
         "access": "Bedrock and downloadable weights",
-        "terms": "Global Standard costs $1 input / $3 output. The MXFP4 package is about 626 GB.",
-        "implication": "The US profile costs 10% more. Compare either route with the cost of keeping a replica available.",
+        "terms": "Bedrock Global Standard charges $1 input and $3 output per million tokens.",
+        "implication": "The US profile costs 10% more. Downloading MXFP4 requires about 626 GB.",
         "links": [
           {
             "label": "Ergo worked example",
@@ -232,8 +231,8 @@
         "date": "2026-12-02",
         "name": "Gemini 4 Live and Live Translate",
         "access": "Paid audio APIs",
-        "terms": "Ten minutes of incoming audio and five of generated speech cost about $0.14 on Live or $0.21 on Translate.",
-        "implication": "Price each direction separately.",
+        "terms": "Ten minutes of incoming audio and five of output cost about $0.14 on Live or $0.21 on Translate.",
+        "implication": "Count both directions.",
         "links": [
           {
             "label": "Editable call examples",
@@ -245,8 +244,8 @@
         "date": "2026-12-02",
         "name": "Fish Transcribe 2 Pro",
         "access": "File transcription API",
-        "terms": "$0.06 per recorded hour through December.",
-        "implication": "On 1 January the same 1,000-hour archive goes from $60 to $160.",
+        "terms": "December promotion, $0.06 per recorded hour.",
+        "implication": "A 1,000-hour archive costs $60 in December and $160 from January.",
         "links": [
           {
             "label": "Transcription rates",
@@ -258,8 +257,8 @@
         "date": "2026-12-03",
         "name": "MAI Transcribe 2.5",
         "access": "Microsoft hosted transcription",
-        "terms": "December promotion costs $0.10 per audio hour.",
-        "implication": "Budget $100 for that same archive at the promotional rate.",
+        "terms": "December promotion, $0.10 per recorded hour.",
+        "implication": "The same archive costs $100.",
         "links": [
           {
             "label": "Transcription rates",
@@ -271,8 +270,8 @@
         "date": "2026-12-03",
         "name": "Haru-122B-A10B-Preview",
         "access": "Full-duplex voice preview",
-        "terms": "Apache 2.0 weights in BF16, NVFP4 and GGUF packages.",
-        "implication": "BF16 takes about 247 GB on disk. Price a pilot by completed conversation minutes.",
+        "terms": "Apache 2.0 voice weights include BF16, NVFP4 and GGUF.",
+        "implication": "The BF16 download alone is about 247 GB.",
         "links": [
           {
             "label": "Haru deployment and cost per minute",
@@ -284,8 +283,8 @@
         "date": "2026-12-03",
         "name": "MiniCPM5-15B-A2.5B",
         "access": "Local text agent",
-        "terms": "OpenBMB released Apache 2.0 weights with 15B total parameters and 2.5B active per token.",
-        "implication": "Size memory for the full checkpoint and context when trialling a local agent.",
+        "terms": "Apache 2.0 text-agent weights.",
+        "implication": "Only 2.5B of 15B parameters are active per token. Size memory for the full checkpoint and context.",
         "links": [
           {
             "label": "OpenBMB release",
@@ -301,8 +300,8 @@
         "date": "2026-12-03",
         "name": "MedGemma 2",
         "access": "Gated health-AI weights",
-        "terms": "Google released E4B and 26B-A4B under its Health AI Developer Foundations terms.",
-        "implication": "Google documents a 24 GB GPU for 16-bit E4B. The larger model targets server deployments.",
+        "terms": "Gated E4B and 26B-A4B weights under Google’s Health AI Developer Foundations terms.",
+        "implication": "Google documents a 24 GB GPU for 16-bit E4B.",
         "links": [
           {
             "label": "Google release and hardware profiles",
@@ -322,8 +321,8 @@
         "date": "2026-12-03",
         "name": "Molmo 3",
         "access": "Local spatial vision",
-        "terms": "Apache 2.0 checkpoints total 19.5 GB for 4B and 34.8 GB for 8B.",
-        "implication": "Compare cost per correctly located object on the same images.",
+        "terms": "Apache 2.0 vision weights.",
+        "implication": "The 4B and 8B packages occupy 19.5 GB and 34.8 GB, respectively.",
         "links": [
           {
             "label": "Molmo weight sizes",
@@ -335,8 +334,8 @@
         "date": "2026-12-04",
         "name": "Qwen4-35B-A3B",
         "access": "Downloadable vision-language model",
-        "terms": "Standard and FP8 packages total about 114 GB and 60 GB.",
-        "implication": "Budget additional memory for video frames and concurrent requests.",
+        "terms": "Standard and FP8 downloads occupy about 114 GB and 60 GB.",
+        "implication": "Allow additional memory for video frames.",
         "links": [
           {
             "label": "Qwen package comparison",
@@ -348,8 +347,8 @@
         "date": "2026-12-04",
         "name": "MiniMax M4",
         "access": "Hosted coding model",
-        "terms": "A million fresh input tokens and 100,000 output tokens cost $1.11.",
-        "implication": "With 80% cache reads that falls to $0.51 before writes and other charges.",
+        "terms": "One million fresh input tokens plus 100,000 output tokens cost $1.11.",
+        "implication": "At 80% cache reads, that falls to $0.51 before writes.",
         "links": [
           {
             "label": "MiniMax cache calculation",
@@ -361,20 +360,33 @@
         "date": "2026-12-04",
         "name": "OpenEuroLLM Prelude 9B",
         "access": "Downloadable text base",
-        "terms": "Apache 2.0 weights occupy about 18.2 GB.",
-        "implication": "Allow time for instruction tuning before using the base as a chat model.",
+        "terms": "Apache 2.0 base weights occupy about 18.2 GB.",
+        "implication": "Budget for tuning before chat deployment.",
         "links": [
           {
             "label": "Prelude deployment terms",
             "href": "https://marginaltoken.com/notes/openeurollm-prelude-flung-8b-deployment/"
           }
         ]
+      },
+      {
+        "date": "2026-12-04",
+        "name": "Nemotron 3.5 Bolt E2B",
+        "access": "Local text assistant",
+        "terms": "OpenMDW 1.1 weights.",
+        "implication": "The Q4_K_M GGUF file is 4.09 GB on disk. Measure runtime memory separately.",
+        "links": [
+          {
+            "label": "NVIDIA files",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB/tree/main"
+          }
+        ]
       }
     ],
     "takeaways": [
       {
-        "title": "Measure the part of the voice bill you control",
-        "text": "For a hosted call, count billed input and output. For Haru on rented GPUs, divide the entire rental bill, including idle time, by the conversation minutes that met your latency target.",
+        "title": "Compare completed voice minutes",
+        "text": "For Haru, divide the GPU bill, including idle time, by minutes that meet your latency target. Compare that with the input and output bill for the same hosted conversations.",
         "links": [
           {
             "label": "Haru deployment and cost per minute",
@@ -383,8 +395,8 @@
         ]
       },
       {
-        "title": "Count accepted results",
-        "text": "On one NVIDIA GB10, Qwen3.5 4B extracted all required fields on 10 of 12 synthetic invoices in 14 attempts. The 9B model succeeded on all 12 in 13 attempts. At an assumed $1 per active compute hour and 15 seconds of review per invoice at $30 an hour, costs came to about $0.15 and $0.13 per accepted invoice respectively.",
+        "title": "Count accepted invoices",
+        "text": "On one GB10, Qwen3.5 4B passed 10 of 12 synthetic invoices and 9B passed all 12. At $1 per active compute hour and 15 seconds of review per invoice at $30 an hour, estimated costs were $0.15 and $0.13 per accepted invoice.",
         "links": [
           {
             "label": "Successful-task calculator",
@@ -413,12 +425,26 @@
             "href": "https://marginaltoken.com/notes/flint-local-coding-hardware-running-costs/"
           }
         ]
+      },
+      {
+        "title": "Seed Audio 1.5 on Cuddler",
+        "text": "ByteDance announced the model on 30 November. On 6 December, Cuddler documented an API rate of $0.00375 per generated second. One hundred one-minute renders cost $22.50 on that route.",
+        "links": [
+          {
+            "label": "ByteDance announcement",
+            "href": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+          },
+          {
+            "label": "Cuddler API terms",
+            "href": "https://cuddler.ai/blog/seed-audio-1-5-whole-audio-scenes-from-one-prompt"
+          }
+        ]
       }
     ],
     "watching": [
       {
-        "title": "Haru V1, MiniMax M4 and SANA-Video 2.5",
-        "text": "Higurashi targets mid-December for V1 and a commercial voice API. MiniMax plans weights after safety evaluations. The SANA-Video 2.5 repository still lists its base and few-step checkpoints as forthcoming.",
+        "title": "Pending at Sunday close",
+        "text": "Higurashi targeted mid-December for Haru V1 and a commercial API. MiniMax planned M4 weights after safety evaluations. SANA-Video 2.5 checkpoints were still pending.",
         "links": [
           {
             "label": "Haru roadmap",
@@ -433,9 +459,19 @@
             "href": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/tree/main"
           }
         ]
+      },
+      {
+        "title": "Monday postscript",
+        "text": "The SANA team uploaded its base and few-step video checkpoints at 04:17 CET on 7 December. Both became available in the following week.",
+        "links": [
+          {
+            "label": "Timestamped upload",
+            "href": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/commit/8181ea068dae975bf140944ece5d633d828a3bd8"
+          }
+        ]
       }
     ],
-    "coverage": "Selected releases and availability changes verified through Sunday evening, Central European Time. Hardware figures are publisher specifications or measured file sizes. The invoice trial used synthetic data.",
+    "coverage": "Selected releases through 6 December, 23:59 CET. Verified on 7 December.",
     "sources": [
       {
         "label": "Google API pricing",

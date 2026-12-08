@@ -10,10 +10,27 @@ type MeteredExample = {
 }
 
 // Dated illustrations of specific tariffs, independent of the live text ledger.
-export const featuredExample = 'gemini-live'
+export const featuredExample = 'happywan-prime'
 const geminiNote = '/notes/gemini-4-live-translate-audio-pricing/'
 
+function happyWanEdit(plan: string, inputRate: number, outputRate: number): MeteredExample {
+  return {
+    title: 'HappyWan ' + plan + ' video edit',
+    unit: 'seconds',
+    checked: '2026-12-08',
+    source: '/notes/happywan-standard-prime-video-seconds/',
+    detail: 'Assume 20 seconds of reference footage and five seconds of generated video.',
+    boundary: 'Singapore list prices for 720p output. Set source footage to zero for text-to-video.',
+    meters: [
+      { label: 'Source video seconds', quantity: 20, per: 1, usd: inputRate },
+      { label: 'Generated video seconds', quantity: 5, per: 1, usd: outputRate },
+    ],
+  }
+}
+
 export const examples = {
+  'happywan-prime': happyWanEdit('Prime', 0.084, 0.14),
+  'happywan-standard': happyWanEdit('Standard', 0.10, 0.10),
   'gemini-live': {
     title: 'Gemini 4 Live audio call',
     unit: 'minutes',

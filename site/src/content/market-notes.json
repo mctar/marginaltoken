@@ -1,6 +1,107 @@
 [
   {
     "kind": "standalone",
+    "slug": "happywan-standard-prime-video-seconds",
+    "date": "2026-12-08",
+    "checked": "2026-12-08",
+    "author": "Thordur Arnason",
+    "title": "When HappyWan Prime costs less than Standard for a video edit",
+    "summary": "In Singapore, Prime charges less for source footage and more for generated footage. The cheaper option depends on how much video goes in for each second that comes out.",
+    "paragraphs": [
+      "QwenCloud listed HappyWan and HappyWan Prime on 7 December. The API can generate, edit or extend a clip, with output up to 45 seconds. QwenCloud describes Prime as the faster service. Both models bill input video and successfully generated output separately, using rates set by the output resolution.",
+      "For a 720p job in Singapore, Standard charges $0.10 per second in each direction. Prime charges $0.084 per input second and $0.14 per output second. Suppose you supply 20 seconds of reference footage and generate a five-second clip. Standard costs $2.50. Prime costs $1.68 for the reference footage plus $0.70 for the result, or $2.38.",
+      "Remove the reference video and the same five seconds cost $0.50 on Standard or $0.70 on Prime. At these rates the two bills meet when input footage is 2.5 times the output length. Each additional input second beyond that point favors Prime. Audio in the generated clip carries the same rate."
+    ],
+    "sources": [
+      {
+        "label": "Edit the HappyWan Prime example",
+        "href": "/costs/?example=happywan-prime"
+      },
+      {
+        "label": "Try the same durations on Standard",
+        "href": "/costs/?example=happywan-standard"
+      },
+      {
+        "label": "QwenCloud release log, 7 December",
+        "href": "https://docs.qwencloud.com/changelog/models"
+      },
+      {
+        "label": "Standard and Prime regional billing tables",
+        "href": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices"
+      },
+      {
+        "label": "Singapore API and media limits",
+        "href": "https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task"
+      }
+    ],
+    "featureUntil": "2026-12-09"
+  },
+  {
+    "kind": "standalone",
+    "slug": "cohere-transcribe-2-nano-local-audio",
+    "date": "2026-12-08",
+    "checked": "2026-12-08",
+    "author": "Thordur Arnason",
+    "title": "Cohere Transcribe 2 and Nano offer word timestamps at two download sizes",
+    "summary": "Cohere’s full speech model has a 4.29 GB main weight file. Nano’s is 0.91 GB. Both can produce word timestamps for recordings in 14 languages.",
+    "paragraphs": [
+      "Cohere announced Transcribe 2 and Transcribe 2 Nano on 7 December under Apache 2.0. Both can detect the spoken language and return either a cleaned transcript or a verbatim one. For a subtitle editor, word timestamps make it possible to jump straight to the audio behind a disputed phrase.",
+      "The main weight files are 4.29 GB and 0.91 GB respectively, measured in decimal gigabytes. Runtime memory also depends on the serving software and batch size. Cohere offers a rate-limited API trial and a dedicated Model Vault deployment. Its release announcement does not quote a production price per recorded hour.",
+      "To compare local runs, send the same recordings through both models and time the corrections. On an illustrative 100-hour archive, one extra minute of editing per recorded hour adds 100 minutes of staff time. At $30 an hour, that is $50. Compare that amount with the difference in compute cost and check the timestamps on the languages you actually subtitle."
+    ],
+    "sources": [
+      {
+        "label": "Cohere release and access options",
+        "href": "https://cohere.com/blog/transcribe-2"
+      },
+      {
+        "label": "Transcribe 2 model card",
+        "href": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+      },
+      {
+        "label": "Nano model card",
+        "href": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+      },
+      {
+        "label": "Compare published per-hour transcription rates",
+        "href": "/notes/mai-transcribe-25-fish-transcribe-2-pro-recorded-audio/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "vidu-s3-video-weights-territorial-license",
+    "date": "2026-12-08",
+    "checked": "2026-12-08",
+    "author": "Thordur Arnason",
+    "title": "Vidu S3 video checkpoints carry territorial license limits",
+    "summary": "ShengShu released Avatar and Editing weights in Mini and Pro sizes. The community license requires separate written authorization for use in four territories.",
+    "paragraphs": [
+      "On 7 December, ShengShu published the Vidu S3 Avatar and Editing checkpoints. For a local editing trial, the Mini backbone alone occupies about 25.55 GB in BF16. The Pro backbone occupies about 250.07 GB in that format. The publisher also provides quantized exports. Allow for the refiner, encoders and runtime memory when sizing a machine. The T5Gemma text encoder has its own access terms.",
+      "The Vidu S3 Community Model License names the EU, UK, US and South Korea as excluded territories. Exercising rights there requires separate written authorization from the licensor or its authorized party. Commercial users must also check the revenue provision. Once annual gross revenue from covered products and services exceeds $1 million across the licensee and its affiliates, continued commercial use requires notice and separate written authorization.",
+      "Where deployment is permitted, compare the variants on the same edits. Count only clips that pass review and include the time spent rendering discarded takes. For example, a $12 rental that produces eight usable edits costs $1.50 per accepted edit before storage and staff time."
+    ],
+    "sources": [
+      {
+        "label": "Published checkpoints and dependencies",
+        "href": "https://huggingface.co/GensPI/Vidu-S3"
+      },
+      {
+        "label": "Vidu S3 Community Model License",
+        "href": "https://huggingface.co/GensPI/Vidu-S3/blob/main/LICENSE"
+      },
+      {
+        "label": "Publisher’s inference code",
+        "href": "https://github.com/shengshu-ai/Vidu-S3"
+      },
+      {
+        "label": "Rent vs Run",
+        "href": "/infrastructure/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "sana-video-25-downloads-deployment",
     "title": "SANA-Video 2.5 releases two 34 GB video checkpoints",
     "date": "2026-12-07",

@@ -9,6 +9,7 @@ type NoteBase = {
   frontSummary?: string
   sameDayPriority?: number
   featureUntil?: string
+  featurePriority?: number
   date: string
   checked: string
   author: string
@@ -76,9 +77,12 @@ export function frontPageStories(notes: readonly MarketNote[], now = new Date())
   const weekly = published.find((note) => note.kind === 'weekly'
     && now.getTime() - Date.parse(`${note.periodEnd}T23:59:59Z`) <= 14 * 86_400_000)
   const today = now.toISOString().slice(0, 10)
-  const featured = published.find(note => note.featureUntil && note.featureUntil >= today)
+  // Temporary homepage placement leaves the archive and RSS in publication order.
+  const priority = (note: MarketNote) => note.featureUntil && note.featureUntil >= today ? note.featurePriority ?? 0 : 0
+  const ordered = published.sort((a, b) => priority(b) - priority(a))
+  const featured = ordered.find(note => note.featureUntil && note.featureUntil >= today)
   const lead = featured ?? weekly ?? published[0]
-  return { lead, recent: published.filter((note) => note.slug !== lead?.slug).slice(0, 2) }
+  return { lead, recent: ordered.filter((note) => note.slug !== lead?.slug).slice(0, 2) }
 }
 
 export function marketNotePath(note: Pick<MarketNote, 'slug'>): string {

@@ -1,6 +1,102 @@
 [
   {
     "kind": "standalone",
+    "slug": "nano-banana-3-image-resolution-batch-pricing",
+    "date": "2026-12-09",
+    "checked": "2026-12-09",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "Nano Banana 3 charges ten times as much for an 8K image as for 1K",
+    "summary": "A hundred 8K finals cost slightly more than a thousand 1K drafts. Google’s Batch API halves the image output bill at both resolutions.",
+    "paragraphs": [
+      "Google released Gemini Nano Banana 3 on 8 December for paid API accounts. The model generates and edits images, including transparent PNGs. For a team producing a catalogue, the biggest pricing decision may be when to switch to full resolution.",
+      "On Standard, a square 1K image uses 1,120 output tokens and costs $0.0336. An 8K image uses 11,340 and costs $0.3402. Suppose the team generates ten 1K drafts for each of 100 products, then renders one 8K final per product. The drafts cost $33.60 and the finals cost $34.02. That is $67.62 for image output, or $33.81 through Batch.",
+      "Generating all 1,000 drafts at 8K instead would bring the Standard total to $374.22, including the finals. Inputs, text and thinking tokens, and any billable search queries are separate."
+    ],
+    "sources": [
+      {
+        "label": "Edit the Standard image quantities",
+        "href": "/costs/?example=nano-banana-3"
+      },
+      {
+        "label": "Try the same job with Batch",
+        "href": "/costs/?example=nano-banana-3-batch"
+      },
+      {
+        "label": "Google API changelog, 8 December",
+        "href": "https://aistudio.google.com/docs/changelog#12-08-2026"
+      },
+      {
+        "label": "Google image token counts and prices",
+        "href": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3"
+      }
+    ],
+    "featureUntil": "2026-12-10"
+  },
+  {
+    "kind": "standalone",
+    "slug": "muse-ember-11-long-context-api-pricing",
+    "date": "2026-12-09",
+    "checked": "2026-12-09",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "Muse Ember 1.1 drops Meta’s long-context surcharge",
+    "summary": "Meta’s introductory offer ends on 15 December. After that, a 300,000-token prompt still qualifies for the same unit price as a short one.",
+    "paragraphs": [
+      "Meta made muse-ember-1.1 free on its Model API from 8 December through 11:59 pm Pacific time on 15 December. During the offer, Meta limits usage to 150 requests and three million tokens per minute. Tools can cost extra.",
+      "After the offer, Meta lists $0.07 per million fresh input tokens, $0.002 per million cached input tokens and $0.35 per million output tokens. Ember 1.0 charges higher rates on the entire request once input exceeds 200,000 tokens, including cache hits. Ember 1.1 removes that threshold.",
+      "Take 1,000 document reviews, each with 300,000 fresh input tokens and 10,000 output tokens. At regular rates, Ember 1.1 costs $21 for input and $3.50 for output. Ember 1.0 costs $90 and $15 respectively. The saving is $80.50 if both versions finish the work in the same number of tokens."
+    ],
+    "sources": [
+      {
+        "label": "Meta’s standard rates and offer limits",
+        "href": "https://dev.meta.ai/docs/pricing-rate-limits"
+      },
+      {
+        "label": "Meta’s Ember 1.1 announcement",
+        "href": "https://research.meta.ai/blog/muse-ember-1-1"
+      },
+      {
+        "label": "How the Ember 1.0 threshold works",
+        "href": "/notes/muse-ember-long-context-pricing/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "ling-32-flash-weights-hosting-cost",
+    "date": "2026-12-09",
+    "checked": "2026-12-09",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 1,
+    "title": "Ling-3.2-flash has 25 billion active parameters and a 575 GB download",
+    "summary": "The model uses a fraction of its parameters for each token. Hosting it still means finding room for all the weights.",
+    "paragraphs": [
+      "InclusionAI uploaded Ling-3.2-flash weights on 7 December. The public model card lists an MIT license and support for text, images and video. Of its 560 billion parameters, 25 billion are active for each token. Different tokens can call on different parts of the model.",
+      "The published safetensors files total about 575 GB. That is the download size. A serving estimate also needs to account for how the weights are distributed, the runtime and the memory used by concurrent requests.",
+      "On 9 December, OpenRouter listed DeepInfra at $0.30 per million fresh input tokens and $0.90 per million output tokens. At that routed price, 100 million input tokens and 10 million output tokens cost $39. Compare that with the full cost of keeping a local deployment available over the same period."
+    ],
+    "sources": [
+      {
+        "label": "Compare hosting and local costs",
+        "href": "/infrastructure/"
+      },
+      {
+        "label": "InclusionAI model card and license label",
+        "href": "https://huggingface.co/inclusionAI/Ling-3.2-flash"
+      },
+      {
+        "label": "Published weight files",
+        "href": "https://huggingface.co/inclusionAI/Ling-3.2-flash/tree/main"
+      },
+      {
+        "label": "OpenRouter provider quotes",
+        "href": "https://openrouter.ai/api/v1/models/inclusionai/ling-3.2-flash/endpoints"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "date": "2026-12-08",
     "checked": "2026-12-08",
     "author": "Thordur Arnason",

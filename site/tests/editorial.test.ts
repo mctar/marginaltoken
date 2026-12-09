@@ -85,3 +85,15 @@ test('Ergo’s worked example opens both sides of the same monthly workload', ()
   assert.equal(Number(p.get('gpu')) * Number(p.get('count')) * 730, 17520)
   assert.equal(Number(p.get('weightsGB')), 626)
 })
+
+test('a featured pair keeps its order for one day without reordering the archive', () => {
+  const today = { ...model, slug: 'today', date: '2026-12-09', featureUntil: '2026-12-10' }
+  const first = { ...today, slug: 'first', date: '2026-12-08', featureUntil: '2026-12-09', featurePriority: 2 }
+  const second = { ...first, slug: 'second', featurePriority: 1 }
+  const notes = [today, second, first]
+  const { lead, recent } = frontPageStories(notes, new Date('2026-12-09'))
+  assert.equal(lead, first)
+  assert.deepEqual(recent, [second, today])
+  assert.equal(frontPageStories(notes, new Date('2026-12-10')).lead, today)
+  assert.deepEqual(notes, [today, second, first])
+})

@@ -10,7 +10,7 @@ type MeteredExample = {
 }
 
 // Dated illustrations of specific tariffs, independent of the live text ledger.
-export const featuredExample = 'happywan-prime'
+export const featuredExample = 'nano-banana-3'
 const geminiNote = '/notes/gemini-4-live-translate-audio-pricing/'
 
 function happyWanEdit(plan: string, inputRate: number, outputRate: number): MeteredExample {
@@ -28,7 +28,25 @@ function happyWanEdit(plan: string, inputRate: number, outputRate: number): Mete
   }
 }
 
+function nanoBananaImages(plan: 'Standard' | 'Batch'): MeteredExample {
+  const perMillion = plan === 'Standard' ? 30 : 15
+  return {
+    title: 'Nano Banana 3 ' + plan,
+    unit: 'image',
+    checked: '2026-12-09',
+    source: '/notes/nano-banana-3-image-resolution-batch-pricing/',
+    detail: 'Assume ten 1K drafts and one 8K final for each of 100 products.',
+    boundary: 'Square image output only. Inputs, text, thinking and paid searches cost extra.',
+    meters: [
+      { label: '1K drafts', quantity: 1000, per: 1, usd: (1120 * perMillion) / 1_000_000 },
+      { label: '8K finals', quantity: 100, per: 1, usd: (11340 * perMillion) / 1_000_000 },
+    ],
+  }
+}
+
 export const examples = {
+  'nano-banana-3': nanoBananaImages('Standard'),
+  'nano-banana-3-batch': nanoBananaImages('Batch'),
   'happywan-prime': happyWanEdit('Prime', 0.084, 0.14),
   'happywan-standard': happyWanEdit('Standard', 0.10, 0.10),
   'gemini-live': {

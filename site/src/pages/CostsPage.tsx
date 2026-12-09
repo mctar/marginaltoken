@@ -132,6 +132,8 @@ export default function CostsPage({ prices, error }: { prices?: PricesFeed; erro
       <nav className="reader-tabs" aria-label="Worked examples">
         {[
           ['text', 'Summarise documents'],
+          ['nano-banana-3', 'Nano Banana 3'],
+          ['nano-banana-3-batch', 'Nano Banana 3 Batch'],
           ['happywan-prime', 'HappyWan Prime'],
           ['happywan-standard', 'HappyWan Standard'],
           ['gemini-live', 'Gemini Live'],

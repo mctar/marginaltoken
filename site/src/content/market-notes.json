@@ -1,6 +1,102 @@
 [
   {
     "kind": "standalone",
+    "slug": "ideogram-46-dev-local-image-editing-license",
+    "date": "2026-12-10",
+    "checked": "2026-12-10",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "Ideogram 4.6 Dev fits a 24 GB GPU, with limits on commercial use",
+    "summary": "A studio can download the image editor after accepting its license. For client work, whose revenue counts can decide whether running it locally is an option.",
+    "paragraphs": [
+      "Ideogram released 4.6 Dev on 9 December. Its 38 GB BF16 download is the version supported by Diffusers. Ideogram says its 21 GB FP8 and 14 GB NF4 versions each fit on a single 24 GB GPU. The weights unlock after you accept the model agreement.",
+      "For commercial work, the agreement sets a threshold of less than $1 million in gross revenue across the user and its affiliates over the last 12 completed calendar months. An employer or client on whose behalf you deploy the model must also qualify. An agency below the threshold therefore cannot rely on its own revenue alone. Offering the model through a commercial API requires a separate written agreement.",
+      "For comparison, 1,000 text-only 2K images on Ideogram’s hosted 4.6 cost $60 at the Medium setting, or $100 at High. To price a local run, time a batch of the same prompts and count how many usable images it produces. Test editing separately. Ideogram says the hosted Precise Edit mode includes systems outside the Dev download."
+    ],
+    "sources": [
+      {
+        "label": "Ideogram’s release and hardware guide",
+        "href": "https://ideogram.ai/models/4.6-dev/"
+      },
+      {
+        "label": "Model agreement, sections 1 and 2",
+        "href": "https://ideogram.ai/legal/ideogram-4-6-non-commercial-model-agreement/"
+      },
+      {
+        "label": "Hosted image prices by setting",
+        "href": "https://ideogram.ai/pricing/"
+      },
+      {
+        "label": "Gated BF16 checkpoint",
+        "href": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
+      },
+      {
+        "label": "Compare the cost of renting and running hardware",
+        "href": "/infrastructure/"
+      }
+    ],
+    "featureUntil": "2026-12-10"
+  },
+  {
+    "kind": "standalone",
+    "slug": "wemm-embedding-omni-9b-audio-search-index-size",
+    "date": "2026-12-10",
+    "checked": "2026-12-10",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "Tencent’s WeMM-Embedding-Omni puts audio and images in one search index",
+    "summary": "A million items need 16.4 GB of raw vectors at full width. Tencent’s 256-dimension option cuts that to about 1 GB before search overhead.",
+    "paragraphs": [
+      "Tencent dates its WeMM-Embedding-Omni release to 8 December. The 9B checkpoint maps recordings, text, images, visual documents and videos with their soundtracks into the same vector space. A text query can retrieve a recording directly, even when the collection has no transcripts.",
+      "The storage choice comes when you build the index. With one 32-bit vector per item, a million items at 4,096 dimensions take 16.384 GB. At 256 dimensions they take 1.024 GB. Both figures exclude the original media, metadata and the search index’s own overhead. Query and document vectors must use the same width.",
+      "Before indexing the whole collection, try both widths on queries with known answers. Count how often the correct clip appears in the first five results. Tencent publishes the 9B weights under Apache 2.0 and lists the separate terms for third-party components in the checkpoint license."
+    ],
+    "sources": [
+      {
+        "label": "Tencent release history",
+        "href": "https://github.com/Tencent/WeMM-Embedding"
+      },
+      {
+        "label": "9B checkpoint, vector widths and audio retrieval example",
+        "href": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B"
+      },
+      {
+        "label": "Checkpoint and component licenses",
+        "href": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B/blob/main/LICENSE"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "magenta-realtime-3-local-music-accompaniment",
+    "date": "2026-12-10",
+    "checked": "2026-12-10",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 1,
+    "title": "Google’s Magenta RealTime 3 plays along locally on Apple silicon",
+    "summary": "The downloadable music model listens while it plays. A live setup needs enough time for the microphone, model and speakers to complete the round trip.",
+    "paragraphs": [
+      "Google released Magenta RealTime 3 on 8 December with a macOS app and downloadable weights. A musician can play an instrument into the app and get accompaniment that responds to changes in rhythm or harmony. The model also accepts instructions about style and the part it should play.",
+      "Google reports that its local Apple silicon engine can process one audio frame every 40 milliseconds. That is a throughput figure. To judge whether the delay is comfortable on stage, try the actual microphone, audio interface and buffer settings you plan to use.",
+      "The main checkpoint file alone is about 9.47 GB. Leave space for the codec and other runtime files, and measure memory use while playing. Google licenses the weights under CC BY 4.0 and the code under Apache 2.0."
+    ],
+    "sources": [
+      {
+        "label": "Google’s release and macOS app",
+        "href": "https://magenta.withgoogle.com/magenta-realtime-3"
+      },
+      {
+        "label": "Model card and licenses",
+        "href": "https://huggingface.co/google/magenta-realtime-3"
+      },
+      {
+        "label": "Checkpoint and codec files",
+        "href": "https://huggingface.co/google/magenta-realtime-3/tree/main"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "nano-banana-3-image-resolution-batch-pricing",
     "date": "2026-12-09",
     "checked": "2026-12-09",

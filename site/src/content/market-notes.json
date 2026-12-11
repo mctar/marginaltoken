@@ -1,6 +1,102 @@
 [
   {
     "kind": "standalone",
+    "slug": "qvac-transcribepsy2-local-batch-transcription",
+    "date": "2026-12-11",
+    "checked": "2026-12-11",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "QVAC TranscribePsy2 offers local batch transcription in 25 European languages",
+    "summary": "The 25-language model has a 411 MiB four-bit download. An eight-language edition cuts that to 180 MiB for devices with less storage.",
+    "paragraphs": [
+      "Tether AI Research released two TranscribePsy2 models on 10 December under Apache 2.0. Both transcribe complete utterances. For a team processing recorded interviews on a phone or laptop, the first choice is whether the smaller model covers everyone’s language.",
+      "The four-bit GGUF files are 411 MiB for TranscribePsy2-0.6B and 180 MiB for TranscribePsy2-250M-EU-sub. Tether also tested the eight-bit, 25-language file at 715 MiB. On its multilingual test set, four-bit quantization raised average word error rate by 0.14 percentage points against the NeMo checkpoint with greedy decoding. The eight-bit increase was 0.01 points.",
+      "For a local cost estimate, time the same hour of representative recordings on your target device and count the minutes spent correcting each transcript. Tether’s published H100 batch results describe a different setup. Recording length, language mix and correction time all affect the cost of a usable transcript."
+    ],
+    "sources": [
+      {
+        "label": "Tether’s release, quantization results and test conditions",
+        "href": "https://huggingface.co/blog/qvac/transcribepsy2"
+      },
+      {
+        "label": "25-language model card",
+        "href": "https://huggingface.co/qvac/TranscribePsy2-0.6B"
+      },
+      {
+        "label": "Eight-language GGUF files",
+        "href": "https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub-ggufs"
+      },
+      {
+        "label": "Compare services billed by recorded hour",
+        "href": "/notes/mai-transcribe-25-fish-transcribe-2-pro-recorded-audio/"
+      }
+    ],
+    "featureUntil": "2026-12-12"
+  },
+  {
+    "kind": "standalone",
+    "slug": "sensenova-realita-v1-avatar-video-gpu-requirements",
+    "date": "2026-12-11",
+    "checked": "2026-12-11",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "SenseNova-Realita V1.0 uses eight GPUs in its 768p avatar benchmark",
+    "summary": "The project reports over 24 frames per second at 768p on eight RTX 5090s. Its 544p run used four.",
+    "paragraphs": [
+      "OpenSenseNova released inference code for Realita V1.0 on 10 December. The model animates a character from a reference image and can use recorded speech to drive the performance. SenseNova hosts the original weights. Its guide also links to LightX2V’s FP8 and GGUF packages.",
+      "For audio-driven video, the project measured 27.35 frames per second at 544p on four 32 GB RTX 5090s and 24.78 at 768p on eight. Those are steady-state offline measurements with FP8. At those rates, rendering one minute of 24 fps output takes about 3.5 GPU-minutes at 544p or 7.7 at 768p across all the cards. Loading the model and preparing the inputs take additional time.",
+      "Multiply GPU-minutes by your rental rate per GPU-hour and divide by 60 to estimate the rendering charge. For an interactive deployment, measure time to first frame as well. The inference code uses Apache 2.0. SenseNova identifies MiniMax-H3 as its base and directs users to the MiniMax H3 Community License for the relevant weights and derivatives."
+    ],
+    "sources": [
+      {
+        "label": "Realita model card and benchmark settings",
+        "href": "https://huggingface.co/sensenova/SenseNova-Realita-V1.0"
+      },
+      {
+        "label": "OpenSenseNova inference code",
+        "href": "https://github.com/OpenSenseNova/SenseNova-Realita"
+      },
+      {
+        "label": "MiniMax H3 weight license",
+        "href": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE"
+      },
+      {
+        "label": "Compare infrastructure costs",
+        "href": "/infrastructure/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "magi-2-cuddler-december-video-pricing",
+    "date": "2026-12-11",
+    "checked": "2026-12-11",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 1,
+    "title": "Cuddler prices MAGI-2 at $0.06 per second for up to five minutes a day",
+    "summary": "A team generating ten 30-second clips can use the full daily allowance for $18 while the promotional budget lasts.",
+    "paragraphs": [
+      "Cuddler’s 10 December offer covers MAGI-2 video generation at 1080p with audio. Each request produces a single take of four to 30 seconds from text, an opening frame, or opening and closing frames. Sand AI processes these jobs in China.",
+      "The standard price is $0.12 per output second. The introductory rate of $0.06 covers up to 300 seconds per organization each UTC day, subject to the remaining launch budget. Ten 30-second clips cost $18 if all qualify. An eleventh 30-second clip that day costs $3.60, bringing the total to $21.60.",
+      "The offer began at 08:00 UTC on 10 December and is scheduled to end at 23:59 UTC on 17 December. At the standard rate, the same eleven clips cost $39.60."
+    ],
+    "sources": [
+      {
+        "label": "Cuddler’s MAGI-2 tariff, cap and processing location",
+        "href": "https://platform.cuddler.ai/docs/changelog"
+      },
+      {
+        "label": "Cuddler pricing",
+        "href": "https://platform.cuddler.ai/pricing"
+      },
+      {
+        "label": "How HappyWan bills video seconds",
+        "href": "/notes/happywan-standard-prime-video-seconds/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "ideogram-46-dev-local-image-editing-license",
     "date": "2026-12-10",
     "checked": "2026-12-10",

@@ -1,6 +1,102 @@
 [
   {
     "kind": "standalone",
+    "slug": "gpt-63-astra-audio-input-pricing",
+    "date": "2026-12-12",
+    "checked": "2026-12-12",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "GPT-6.3 Astra keeps its text rates and bills $0.576 for an hour of audio input",
+    "summary": "Astra can listen to a recording directly. OpenAI publishes separate counts for the context it occupies and the tokens it bills.",
+    "paragraphs": [
+      "OpenAI released GPT-6.3 Astra on 11 December. On its direct API, standard short-context text costs the same as on GPT-6.2 Astra: $8 per million uncached input tokens, $0.40 for cached reads and $40 for output. AWS also announced general availability on Bedrock that day. The figures here apply to OpenAI’s own API.",
+      "The Responses API can answer questions about speech and other sounds. One minute occupies about 600 tokens of context, but OpenAI meters 1,200 input tokens for that minute. Its published billing count already includes the audio multiplier.",
+      "Suppose you send a one-hour recording once and ask where a sound first appears. The audio contributes 72,000 billed tokens, or $0.576 at the standard short-context rate. If the answer uses 1,000 billable output tokens, add $0.04. Your text prompt, any tools and further requests can add to the total."
+    ],
+    "sources": [
+      {
+        "label": "OpenAI API release changelog",
+        "href": "https://developers.openai.com/api/docs/changelog"
+      },
+      {
+        "label": "OpenAI pricing and audio metering",
+        "href": "https://developers.openai.com/api/docs/pricing"
+      },
+      {
+        "label": "AWS Bedrock release notice",
+        "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/"
+      },
+      {
+        "label": "Earlier Astra and Sol pricing",
+        "href": "/notes/gpt-62-sol-astra-api-pricing-ultrafast/"
+      }
+    ],
+    "featureUntil": "2026-12-13"
+  },
+  {
+    "kind": "standalone",
+    "slug": "gemini-transcribe-1-recorded-live-pricing",
+    "date": "2026-12-12",
+    "checked": "2026-12-12",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "Gemini Transcribe 1 costs about $0.19 per recorded hour and $0.38 live",
+    "summary": "Google bills audio input and transcript output by the token. Its eight-hour recording limit and its shorter speaker-label limit matter for interviews.",
+    "paragraphs": [
+      "Google released Gemini Transcribe 1 for recordings and Gemini Transcribe Live 1 for streaming on 10 December. The recorded model accepts files up to eight hours long and returns word timestamps. Google documents recognition of up to eight speakers on recordings under 15 minutes. A team indexing hour-long interviews should test speaker labels on its own files before budgeting for review.",
+      "Per million tokens, the paid recorded model charges $1.25 for audio input and $7.50 for text output. The live model charges $2.50 and $15 respectively. Google estimates 25 audio tokens per second and 175 transcript tokens per minute.",
+      "At that density, 100 hours uses 9 million audio tokens and 1.05 million text tokens. That comes to about $19.13 for recordings or $38.25 live. More words per minute increase the output charge. For captioning a library of existing calls, only pay for streaming if your workflow needs text while someone is speaking."
+    ],
+    "sources": [
+      {
+        "label": "Google’s release and speaker-label limits",
+        "href": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+      },
+      {
+        "label": "Gemini API transcription rates",
+        "href": "https://aistudio.google.com/docs/pricing"
+      },
+      {
+        "label": "Compare Qwen’s speaker-attributed transcription",
+        "href": "/notes/qwen-audio-31-speaker-attributed-transcription/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "cloudflare-clef-2-image-input-decision-pricing",
+    "date": "2026-12-12",
+    "checked": "2026-12-12",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 1,
+    "title": "Cloudflare Clef 2 bills image decisions by input tokens",
+    "summary": "A 512-pixel-square image costs about $0.62 per 10,000 images on Workers AI, before the text that defines the questions.",
+    "paragraphs": [
+      "Cloudflare released Clef 2 on Workers AI on 11 December and published the weights under Apache 2.0. Give it a document or image and a set of allowed answers. It returns probabilities for those answers, so a team sorting customer tickets can send uncertain cases to a person.",
+      "Workers AI charges $0.24 per million input tokens, with no output-token charge. A 512 × 512 screenshot counts as 256 patches plus three marker tokens. Across 10,000 screenshots of that size, the images alone use 2.59 million tokens and cost $0.6216. Add the text and questions included in each request.",
+      "That gives a support team a starting point for a pilot. Keep a count of the tickets that need manual review at the chosen confidence threshold. Dividing the total inference and review bill by tickets correctly routed gives a more useful comparison with the current process."
+    ],
+    "sources": [
+      {
+        "label": "Cloudflare release and weight license",
+        "href": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/"
+      },
+      {
+        "label": "Workers AI image metering and model limits",
+        "href": "https://developers.cloudflare.com/workers-ai/models/clef-2/"
+      },
+      {
+        "label": "Publisher checkpoint",
+        "href": "https://huggingface.co/Cloudflare/clef-2"
+      },
+      {
+        "label": "Compare Gemini Decision 1 billing",
+        "href": "/notes/gemini-decision-1-input-pricing/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "qvac-transcribepsy2-local-batch-transcription",
     "date": "2026-12-11",
     "checked": "2026-12-11",

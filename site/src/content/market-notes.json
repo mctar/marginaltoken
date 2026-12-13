@@ -1,6 +1,77 @@
 [
   {
     "kind": "standalone",
+    "slug": "openthai-21-asr-offline-recording-costs",
+    "date": "2026-12-13",
+    "checked": "2026-12-13",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "OpenThai 2.1 ASR Offline costs about 9 baht per recorded hour on iApp",
+    "summary": "The Thai speech model also runs locally. For teams transcribing interviews, the first question is whether the transcript needs to identify who spoke.",
+    "paragraphs": [
+      "iApp released OpenThai 2.1 ASR Offline on 12 December. The hosted service accepts recordings up to eight hours long and can return word timestamps. It leaves speakers unlabelled, so budget for a separate step if you need to attribute quotes.",
+      "iApp bills 0.002 credits (IC) per second and rounds each recording up to a whole second. One hour costs 7.2 IC, about 9 Thai baht before VAT at iApp’s published conversion. Split that same hour into 1,000 voice notes of 3.6 seconds each and the bill rises to 8 IC, or 10 baht.",
+      "The downloadable model runs on a CPU, Apple silicon or an NVIDIA GPU. Under the OpenThai Community License 1.1, a business starting commercial use above $10 million in group annual revenue needs an enterprise license. A business already using the model commercially when it crosses that threshold has up to 90 days to arrange one."
+    ],
+    "sources": [
+      {
+        "label": "iApp release and local hardware tests",
+        "href": "https://iapp.co.th/en/blog/openthai2p1-asr-offline-launch"
+      },
+      {
+        "label": "Recorded audio pricing and rounding",
+        "href": "https://iapp.co.th/en/docs/speech/speech-to-text/offline"
+      },
+      {
+        "label": "OpenThai model files",
+        "href": "https://huggingface.co/iapp/OpenThai2.1-ASR-Offline-20261212/tree/main"
+      },
+      {
+        "label": "OpenThai Community License 1.1",
+        "href": "https://huggingface.co/iapp/OpenThai2.1-ASR-Offline-20261212/blob/main/LICENSE"
+      },
+      {
+        "label": "Compare Gemini Transcribe 1 and its speaker limits",
+        "href": "/notes/gemini-transcribe-1-recorded-live-pricing/"
+      }
+    ],
+    "featureUntil": "2026-12-14"
+  },
+  {
+    "kind": "standalone",
+    "slug": "flux-31-video-hd-pricing-retakes",
+    "date": "2026-12-13",
+    "checked": "2026-12-13",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 1,
+    "title": "FLUX 3.1 Video starts at $0.05 per HD second during its launch discount",
+    "summary": "Black Forest Labs charges more for reference clips and defaults to Quality mode. A ten-second HD generation at the lowest rate costs $0.50.",
+    "paragraphs": [
+      "Black Forest Labs introduced FLUX 3.1 Video on 9 December. Its API price list shows a 50% discount until 23 December. For HD video generated from text or a starting image, Fast costs $0.05 per second and Quality costs $0.06. The corresponding list rates are $0.10 and $0.12.",
+      "Use the reference workflow to combine inputs such as a product photo and a separate image of the setting. The discounted HD rates then rise to $0.055 per second for Fast and $0.065 for Quality. Higher resolutions have their own prices.",
+      "Suppose a studio generates three ten-second HD reference clips in Fast mode, then renders a fourth in Quality and keeps only that one. The four generations cost $2.30 during the offer, or $4.60 at list prices. Counting only the final render would put just $0.65 in the launch budget."
+    ],
+    "sources": [
+      {
+        "label": "Black Forest Labs release",
+        "href": "https://bfl.ai/blog/flux-3-1-video"
+      },
+      {
+        "label": "Promotional and list prices by resolution",
+        "href": "https://bfl.ai/pricing?category=flux+3+video"
+      },
+      {
+        "label": "Generation modes and reference inputs",
+        "href": "https://docs.bfl.ai/flux_3_1/flux31_video_overview"
+      },
+      {
+        "label": "Compare how HappyWan prices footage and edits",
+        "href": "/notes/happywan-standard-prime-video-seconds/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "gpt-63-astra-audio-input-pricing",
     "date": "2026-12-12",
     "checked": "2026-12-12",

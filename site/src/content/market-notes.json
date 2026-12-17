@@ -202,6 +202,115 @@
   },
   {
     "kind": "standalone",
+    "slug": "hydra-1-flash-agent-search-costs",
+    "date": "2026-12-17",
+    "checked": "2026-12-17",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "Perplexity Hydra 1 Flash can cost more in searches than in tokens",
+    "summary": "On a research job with 1,000 standard web searches, the tools alone cost $2.50. Downloading the weights changes which parts of that bill you can avoid.",
+    "paragraphs": [
+      "Perplexity added perplexity/hydra-1-flash to its Agent and Orchestrator APIs on 16 December 2026. A million uncached input tokens cost $0.15, cached reads cost $0.03 and output costs $0.50 per million.",
+      "Suppose an Agent API job uses 10 million uncached input tokens, including search results, and produces one million output tokens. That comes to $2. Add 1,000 standard web searches at $0.0025 each and the total reaches $4.50 before any other tools.",
+      "Perplexity also published the weights under the MIT license. The 62 weight files total about 328 GB. A running server needs additional memory. If you host the model yourself and keep paying for search at the same rate, only the $2 inference bill is available to offset your hardware costs."
+    ],
+    "sources": [
+      {
+        "label": "Perplexity’s 16 December release",
+        "href": "https://docs.perplexity.ai/docs/resources/changelog"
+      },
+      {
+        "label": "Hydra 1 Flash token rates",
+        "href": "https://docs.perplexity.ai/docs/agent-api/models"
+      },
+      {
+        "label": "Agent API tool prices",
+        "href": "https://docs.perplexity.ai/docs/getting-started/pricing"
+      },
+      {
+        "label": "Hydra 1 Flash weight files",
+        "href": "https://huggingface.co/perplexity-ai/hydra-1-flash/tree/main"
+      },
+      {
+        "label": "MIT license",
+        "href": "https://huggingface.co/perplexity-ai/hydra-1-flash/blob/main/LICENSE"
+      },
+      {
+        "label": "Compare hosting costs in Rent vs Run",
+        "href": "/infrastructure/"
+      }
+    ],
+    "featureUntil": "2026-12-18",
+    "featurePriority": 2
+  },
+  {
+    "kind": "standalone",
+    "slug": "gemini-live-1-duplex-session-billing",
+    "date": "2026-12-17",
+    "checked": "2026-12-17",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "Gemini Live Duplex 1 charges for silence while the call stays connected",
+    "summary": "Google launched two voice models with different bills. Gemini Live 1 meters input and output tokens. Duplex charges for connected time and adds reasoning costs.",
+    "paragraphs": [
+      "On 16 December 2026, Google made gemini-live-1 generally available and released gemini-live-duplex-1 on the v1beta Live Interactions API. Both have free and paid tiers. Existing Gemini 4 Live integrations can keep running.",
+      "On the paid tier, Live 1 audio costs $3 per million input tokens and $12 per million output tokens. Duplex lets both sides speak at once. It bills by the second, including pauses, at $0.09 per audio minute or $0.105 per minute with active video at one frame per second.",
+      "Take a support call with eight minutes of audio alone and four minutes of screen sharing. Duplex session time costs $1.14. Two silent minutes waiting for a customer during the audio portion account for $0.18 of that total. Background reasoning, function calls and search can add to the bill. Google lists a cheaper standby rate as coming soon."
+    ],
+    "sources": [
+      {
+        "label": "Google’s 16 December release notes",
+        "href": "https://aistudio.google.com/docs/changelog#12-16-2026"
+      },
+      {
+        "label": "Gemini Live 1 token rates",
+        "href": "https://aistudio.google.com/docs/pricing#gemini-live-1"
+      },
+      {
+        "label": "Duplex session rates and exceptions",
+        "href": "https://aistudio.google.com/docs/pricing#duplex-billing"
+      },
+      {
+        "label": "How Gemini 4 Live and Translate are billed",
+        "href": "/notes/gemini-4-live-translate-audio-pricing/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "muse-video-2-input-output-pricing",
+    "date": "2026-12-17",
+    "checked": "2026-12-17",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 1,
+    "title": "Muse Video 2 charges for footage you send as well as footage you get back",
+    "summary": "Editing a ten-second clip can cost twice as much as generating one from a still image. Meta includes reference images and generated sound in the video price.",
+    "paragraphs": [
+      "Meta released Muse Image 2 and Muse Video 2 on 15 December 2026. On the direct API, muse-image-2.0 costs $0.01 per image returned. Muse Video 2 makes 720p clips lasting 4 to 30 seconds.",
+      "The muse-video-2.0 rate is $0.08 per second of generated video. If you supply a clip to edit or continue, Meta also charges $0.08 per second of input video.",
+      "Generate a ten-second product shot from an existing still and the bill is $0.80. Send those ten seconds back for a revised ten-second cut and the edit costs another $1.60. That puts the two passes at $2.40. If the product or background still needs work, try those changes on a few one-cent stills first."
+    ],
+    "sources": [
+      {
+        "label": "Meta’s launch announcement",
+        "href": "https://dev.meta.ai/resources/blog/build-with-muse-image-2-and-muse-video-2"
+      },
+      {
+        "label": "Meta Model API pricing",
+        "href": "https://dev.meta.ai/docs/pricing-rate-limits"
+      },
+      {
+        "label": "Video lengths, formats and editing modes",
+        "href": "https://dev.meta.ai/docs/muse-video"
+      },
+      {
+        "label": "Image generation and editing",
+        "href": "https://dev.meta.ai/docs/muse-image"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "muse-spark-contributor-api-shutdown",
     "date": "2026-12-16",
     "checked": "2026-12-16",

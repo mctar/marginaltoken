@@ -190,6 +190,119 @@
   },
   {
     "kind": "standalone",
+    "slug": "gemini-4-cache-write-pricing",
+    "date": "2026-12-14",
+    "checked": "2026-12-14",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "Gemini 4 cache writes will cost 25% extra from 12 January",
+    "summary": "A million tokens written to the cache on Gemini 4 Carbon Standard will cost $5. One successful read of the same volume brings the two passes to $5.20.",
+    "paragraphs": [
+      "On 11 December, Google announced a change to the Gemini API. From 12 January 2027, Gemini 4 will automatically cache eligible input at 125% of the service tier’s base input rate. Cached reads stay at 5%, with a default minimum five-minute window for reuse.",
+      "Consider ten different 100,000-token reports on Carbon Standard. At today’s $4 per million input tokens, reading them once costs $4. If every token goes into the cache in January, that costs $5. Repeat the analysis with every report hitting the cache and the second pass adds $0.20. Two uncached passes would cost $8. These figures exclude questions and output.",
+      "For one-off documents, disable writes on each request. Previously cached prefixes can still earn the read discount. Batch jobs remain exempt from the write charge for now."
+    ],
+    "sources": [
+      {
+        "label": "Google’s 11 December announcement",
+        "href": "https://aistudio.google.com/docs/changelog#12-11-2026"
+      },
+      {
+        "label": "Cache eligibility and opting out",
+        "href": "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes"
+      },
+      {
+        "label": "Carbon Standard rates",
+        "href": "https://aistudio.google.com/docs/pricing#gemini-4-carbon"
+      },
+      {
+        "label": "Current Gemini 4 Carbon prices",
+        "href": "/model/google/gemini-4-carbon/"
+      }
+    ],
+    "featureUntil": "2026-12-15",
+    "featurePriority": 1
+  },
+  {
+    "kind": "standalone",
+    "slug": "assemblyai-tts-1-1-character-pricing",
+    "date": "2026-12-14",
+    "checked": "2026-12-14",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "AssemblyAI TTS 1.1 adds 19 languages at $15 per million characters",
+    "summary": "The speech API now supports 25 languages and watermarks every clip. The number of characters in each translation determines the bill.",
+    "paragraphs": [
+      "AssemblyAI released TTS 1.1 on 9 December. The API now defaults to assemblyai-tts-1-1. It supports 25 languages, including Norwegian, Hindi and Japanese, over HTTP and streaming WebSocket connections.",
+      "Suppose a delivery service generates 10,000 spoken updates averaging 200 input characters each. Those two million characters cost $30. If a translation averages 260 characters, generating the same number of updates in that language costs $39. Count the text after translation. The per-minute figure on the pricing page is an estimate.",
+      "Every clip carries an inaudible watermark, including streamed speech and cloned voices. AssemblyAI offers a free check for its watermark. Before deploying a new language, listen to a sample of addresses, dates and tracking numbers with the voice you plan to use."
+    ],
+    "sources": [
+      {
+        "label": "9 December launch",
+        "href": "https://www.assemblyai.com/blog/introducing-assemblyai-tts-1-1"
+      },
+      {
+        "label": "Input character pricing",
+        "href": "https://www.assemblyai.com/pricing"
+      },
+      {
+        "label": "Default model and language selection",
+        "href": "https://www.assemblyai.com/docs/tts/getting-started/quickstart"
+      },
+      {
+        "label": "Watermark checks",
+        "href": "https://www.assemblyai.com/changelog#assemblyai-tts-1-1"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "grafana-o11y-gavel-local-requirements",
+    "date": "2026-12-14",
+    "checked": "2026-12-14",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 1,
+    "title": "Grafana releases O11y-1 Flash and Gavel-1 weights for local use",
+    "summary": "O11y-1 Flash can draft dashboards. Gavel-1 can check whether an agent followed instructions. Each needs its own deployment budget.",
+    "paragraphs": [
+      "Suppose an agent sends every payment alert when you asked for critical incidents only. The delivery log says the job succeeded. Gavel-1 looks at the request, the agent’s actions and the tool results to flag mistakes like this for review.",
+      "On 10 December, Grafana released Gavel-1 Nano and Flash under Apache 2.0. For one 32,768-token session, Grafana reports about 8.3 GiB and 18 GiB of GPU memory respectively in BF16 on an NVIDIA B200. It recommends 12 GB and 24 GB CUDA GPUs. The hosted judge remains in private preview.",
+      "Grafana also released O11y-1 Flash, a 27-billion-parameter model for querying telemetry through Grafana’s MCP server. Its Apache 2.0 weights take about 56 GB in BF16 or 31 GB in FP8. Allow extra memory for active requests."
+    ],
+    "sources": [
+      {
+        "label": "Grafana on evaluating agent sessions",
+        "href": "https://grafana.com/whats-new/2026-12-10-introducing-gavel-1--a-judge-for-your-ai-agents/"
+      },
+      {
+        "label": "Gavel-1 Nano memory measurements",
+        "href": "https://huggingface.co/grafanalabs/gavel-1-nano"
+      },
+      {
+        "label": "Gavel-1 Flash memory measurements",
+        "href": "https://huggingface.co/grafanalabs/gavel-1-flash"
+      },
+      {
+        "label": "O11y-1 Flash release",
+        "href": "https://grafana.com/whats-new/2026-12-10-introducing-grafana-o11y-1-flash--an-open-weight-model-for-observability/"
+      },
+      {
+        "label": "BF16 checkpoint",
+        "href": "https://huggingface.co/grafanalabs/o11y-1-flash"
+      },
+      {
+        "label": "FP8 checkpoint",
+        "href": "https://huggingface.co/grafanalabs/o11y-1-flash-fp8"
+      },
+      {
+        "label": "Explore local serving costs",
+        "href": "/infrastructure/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "gpt-63-astra-audio-input-pricing",
     "date": "2026-12-12",
     "checked": "2026-12-12",

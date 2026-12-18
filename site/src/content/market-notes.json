@@ -1,6 +1,124 @@
 [
   {
     "kind": "standalone",
+    "slug": "mistral-5-flash-nano-hosting-costs",
+    "date": "2026-12-18",
+    "checked": "2026-12-18",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "Mistral 5 Flash and Nano give GPU owners a low API price to beat",
+    "summary": "In our example, the direct API bill comes to $27 on Flash or $13.50 on Nano. The price to beat depends on which route you can use.",
+    "paragraphs": [
+      "Mistral released Flash and Nano in public preview on 17 December. Both accept text and images and have a million-token context window. Mistral lists one H100 or H200 for Nano in FP8. Its Flash examples start at two B200s or B300s.",
+      "Take a month with 100 million uncached input tokens and 10 million output tokens. Flash costs $0.21 per million in and $0.60 out on Mistral’s direct API. That comes to $27. Nano charges $0.105 in and $0.30 out, or $13.50 for the month.",
+      "On 18 December, OpenRouter quoted $13.50 for that Flash workload on the mistral/zdr route and $10.80 on mistral/contributor. Both quotes include discounts. Check which route your data policy allows before using either as a baseline.",
+      "For a team that already owns a GPU, the question is how many hours it would take to finish that same work. Include idle time and support. Check the custom license too. It requires a separate agreement if you or an affiliate operate a model-as-a-service business or group revenue exceeds $1 billion over any consecutive 12 months. Limited exceptions apply."
+    ],
+    "sources": [
+      {
+        "label": "Mistral’s 17 December announcement",
+        "href": "https://mistral.ai/news/mistral-5/"
+      },
+      {
+        "label": "Mistral Standard prices",
+        "href": "https://docs.mistral.ai/inference/pricing"
+      },
+      {
+        "label": "Flash routes and current prices",
+        "href": "https://openrouter.ai/api/v1/models/mistralai/mistral-5-flash/endpoints"
+      },
+      {
+        "label": "Flash weights and hardware",
+        "href": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+      },
+      {
+        "label": "Nano weights and hardware",
+        "href": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+      },
+      {
+        "label": "Mistral 5 Ecosystem Open-Weight License",
+        "href": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md"
+      },
+      {
+        "label": "Compare hosting costs in Rent vs Run",
+        "href": "/infrastructure/"
+      }
+    ],
+    "featureUntil": "2026-12-19",
+    "featurePriority": 3
+  },
+  {
+    "kind": "standalone",
+    "slug": "deepgram-flux-stt-15-version-pricing",
+    "date": "2026-12-18",
+    "checked": "2026-12-18",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "Deepgram Flux STT 1.5 supports 55 languages, but the default still serves 1.0",
+    "summary": "The multilingual model can now tag the language of each word. To try it on a call, change the model name and check which version answered.",
+    "paragraphs": [
+      "Deepgram released Flux STT 1.5 on 17 December. The multilingual version expands coverage from 10 languages to 55. Both English and multilingual streams now use earlier turns to interpret short replies, such as a surname after a request for a name.",
+      "As of 18 December, flux-general-multi still selects version 1.0. Use flux-general-multi-v1.5 for the new model or flux-general-en-v1.5 for English. Log model_info from the Connected message so you can tell which version transcribed each call. Deepgram says it will give at least 30 days’ notice before changing the defaults.",
+      "Deepgram lists pay-as-you-go streaming at $0.0078 per minute for Flux STT Multilingual and $0.0065 for English. For 1,000 hours of single-channel audio, that’s $468 versus $390 before add-ons. The $78 difference buys multilingual coverage. Deepgram lists no separate 1.5 surcharge."
+    ],
+    "sources": [
+      {
+        "label": "Deepgram’s 17 December release",
+        "href": "https://developers.deepgram.com/changelog/2026/12/17"
+      },
+      {
+        "label": "Current aliases and version policy",
+        "href": "https://developers.deepgram.com/docs/flux/model-versions"
+      },
+      {
+        "label": "Supported languages",
+        "href": "https://developers.deepgram.com/docs/flux/language-prompting"
+      },
+      {
+        "label": "Deepgram streaming prices",
+        "href": "https://deepgram.com/pricing"
+      },
+      {
+        "label": "Compare live and recorded audio on Gemini Transcribe 1",
+        "href": "/notes/gemini-transcribe-1-recorded-live-pricing/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "cohere-parse-51-page-pricing-migration",
+    "date": "2026-12-18",
+    "checked": "2026-12-18",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 1,
+    "title": "Cohere Parse 5.1 cuts the API price to $1 per 1,000 pages",
+    "summary": "The new parser reads 80 languages. Teams using Parse 5.0 on Cohere or Microsoft Foundry have a migration date of 15 February 2027.",
+    "paragraphs": [
+      "Cohere released Parse 5.1 on 16 December. It takes the same page images as Parse 5.0 and returns Markdown. On Cohere’s API, change the model parameter to parse-v5.1. Language coverage rises from nine to 80.",
+      "At 250,000 pages a month, Cohere’s bill falls from $375 to $250. That $125 saving pays for two and a half hours of review at an assumed $50 an hour. Before switching, try both models on the same tables, footnotes and scans. A small change in correction time can outweigh the price cut.",
+      "Cohere began returning deprecation notices for parse-v5.0 on 16 December. It lists 15 February 2027 as the deprecation date for both its API and Microsoft Foundry. Private deployments need attention sooner. Cohere has already stopped updating the 5.0 container."
+    ],
+    "sources": [
+      {
+        "label": "Cohere’s release and API pricing",
+        "href": "https://docs.cohere.com/changelog/parse-v5-1"
+      },
+      {
+        "label": "Migration dates by platform",
+        "href": "https://docs.cohere.com/v2/docs/deprecations"
+      },
+      {
+        "label": "Cohere’s document tests",
+        "href": "https://cohere.com/blog/parse-5-1"
+      },
+      {
+        "label": "Compare the cost of local OCR with Surya 2.5",
+        "href": "/notes/surya-25-local-ocr-license-costs/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "openthai-21-asr-offline-recording-costs",
     "date": "2026-12-13",
     "checked": "2026-12-13",

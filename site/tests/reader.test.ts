@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { examples, meteredTotal, readQuantity } from '../src/lib/worked-examples.ts'
+import { examples, isMeteredExample, meteredTotal, readQuantity } from '../src/lib/worked-examples.ts'
 import { findProfiles, profiles, tasks } from '../src/lib/field-guide.ts'
 import { marketNotes, frontPageStories } from '../src/lib/market-notes.ts'
 
@@ -23,6 +23,18 @@ test('each reader task leads to a sourced model even without hosted price data',
   }
   assert.equal(findProfiles('diarization', 'gated')[0]?.id, 'community-1')
   assert.equal(findProfiles('speech', 'not-a-model').length, 0)
+})
+
+test('Helium PDF pricing keeps the extracted text layer optional', () => {
+  const example = examples['gemini-helium']
+  const values = example.meters.map((meter) => String(meter.quantity))
+  assert.equal(meteredTotal(example.meters, values), 25.5)
+  values[1] = '0'
+  assert.equal(meteredTotal(example.meters, values), 22.5)
+  assert.ok(marketNotes.some((n) => example.source === '/notes/' + n.slug + '/'))
+  for (const key of ['gemini-helium', 'nano-banana-3', 'nano-banana-3-batch']) {
+    assert.ok(isMeteredExample(key))
+  }
 })
 
 test('voice and image tariffs use the documented meters with no rounding before summation', () => {

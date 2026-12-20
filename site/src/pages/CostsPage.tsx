@@ -132,6 +132,7 @@ export default function CostsPage({ prices, error }: { prices?: PricesFeed; erro
       <nav className="reader-tabs" aria-label="Worked examples">
         {[
           ['text', 'Summarise documents'],
+          ['gemini-helium', 'Gemini Helium PDFs'],
           ['nano-banana-3', 'Nano Banana 3'],
           ['nano-banana-3-batch', 'Nano Banana 3 Batch'],
           ['happywan-prime', 'HappyWan Prime'],

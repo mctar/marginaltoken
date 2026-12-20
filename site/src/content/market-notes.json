@@ -1,6 +1,127 @@
 [
   {
     "kind": "standalone",
+    "slug": "gemini-helium-pdf-input-costs",
+    "date": "2026-12-19",
+    "checked": "2026-12-19",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "Gemini Helium keeps Hydrogen’s rates but changes how PDFs are billed",
+    "summary": "Helium reads the page image by default. Asking for the embedded text as well adds billable input tokens.",
+    "paragraphs": [
+      "Google released Gemini Helium on 18 December on the free and paid Gemini API tiers. On Standard, gemini-helium costs $1.50 per million uncached input tokens and $7.50 per million output tokens, including thinking. Those rates match Gemini 4 Hydrogen.",
+      "With the default settings, Hydrogen supplied both rendered PDF pages and embedded text without charging extra for the text. Helium reads the rendered pages alone. To send both layers, request page_image and page_text in content_layers. Google bills the extracted text. Asking for page_text alone leaves out the page images.",
+      "Suppose a month of PDF jobs uses 10 million uncached input tokens and one million output tokens. That costs $22.50. Adding two million extracted text tokens brings it to $25.50 if output stays constant. Try both settings on the same tables and count how many cells need correcting."
+    ],
+    "sources": [
+      {
+        "label": "Edit the PDF workload",
+        "href": "/costs/?example=gemini-helium"
+      },
+      {
+        "label": "Google’s 18 December release",
+        "href": "https://aistudio.google.com/docs/changelog"
+      },
+      {
+        "label": "PDF layers and token billing",
+        "href": "https://aistudio.google.com/docs/document-processing"
+      },
+      {
+        "label": "Helium migration guide",
+        "href": "https://aistudio.google.com/docs/whats-new-gemini-helium"
+      },
+      {
+        "label": "Google API rates",
+        "href": "https://aistudio.google.com/docs/pricing"
+      },
+      {
+        "label": "Hydrogen and Flash pricing",
+        "href": "/notes/gemini-4-hydrogen-flash-pricing/"
+      }
+    ],
+    "featureUntil": "2026-12-20",
+    "featurePriority": 4
+  },
+  {
+    "kind": "standalone",
+    "slug": "muse-glimmer-15-local-memory-hosted-cost",
+    "date": "2026-12-19",
+    "checked": "2026-12-19",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "Muse Glimmer 1.5 brings a 30B model to a 32 GB machine",
+    "summary": "Meta’s million-token example depends on compressing the memory used by the conversation as well as the weights.",
+    "paragraphs": [
+      "Meta released Muse Glimmer 1.5 on 18 December under Apache 2.0. The model accepts text and images. Its full BF16 weight files total about 60 GB. The INT4 files take about 16 GB before you load the model.",
+      "The conversation needs memory too. Meta says a million tokens of context fit in 32 GB of RAM with a four-bit cache for earlier tokens. Test your longest prompt on the hardware you intend to use, then repeat with two people working at once.",
+      "On 19 December, OpenRouter quoted Inworld at $0.30 per million input tokens and $1.20 per million output tokens. At 100 million uncached input tokens and 10 million output tokens a month, that comes to $42. Compare that with the monthly cost of keeping your own machine available, including idle hours."
+    ],
+    "sources": [
+      {
+        "label": "Meta’s release and memory figures",
+        "href": "https://research.meta.ai/blog/muse-glimmer-1-5"
+      },
+      {
+        "label": "Full weights and license",
+        "href": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+      },
+      {
+        "label": "INT4 package",
+        "href": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4"
+      },
+      {
+        "label": "OpenRouter provider prices",
+        "href": "https://openrouter.ai/api/v1/models/meta/muse-glimmer-1.5/endpoints"
+      },
+      {
+        "label": "Muse Glimmer 1.5 on the Tape",
+        "href": "/model/meta/muse-glimmer-1.5/"
+      },
+      {
+        "label": "Compare hosting costs in Rent vs Run",
+        "href": "/infrastructure/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "gpt-live-12-video-call-pricing",
+    "date": "2026-12-19",
+    "checked": "2026-12-19",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 1,
+    "title": "GPT-Live 1.2 adds two cents a minute while the camera is on",
+    "summary": "OpenAI charges $0.07 a minute for live audio and video together. A caller can switch the camera on for just part of a support call.",
+    "paragraphs": [
+      "OpenAI released GPT-Live 1.2 on 18 December. A caller can show a support agent a blinking light or a damaged part without restarting the call. The model accepts live video and responds in speech or text.",
+      "OpenAI bills by the second. Active audio costs $0.05 a minute. Sharing video adds $0.02 a minute. A ten-minute call with the camera on for three minutes costs $0.56. Leaving it on throughout costs $0.70. Across 1,000 such calls, the difference is $140.",
+      "Turning the camera off returns an active call to the audio rate. The $0.02 standby rate applies when inference is paused in a WebRTC session configured for standby. Muting the microphone keeps the session active. Budget separately for backend models and tools."
+    ],
+    "sources": [
+      {
+        "label": "OpenAI’s 18 December release",
+        "href": "https://developers.openai.com/api/docs/changelog"
+      },
+      {
+        "label": "GPT-Live 1.2 model and rates",
+        "href": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+      },
+      {
+        "label": "Session billing",
+        "href": "https://developers.openai.com/api/docs/pricing"
+      },
+      {
+        "label": "Active time and standby",
+        "href": "https://developers.openai.com/api/docs/guides/voice-latency-cost"
+      },
+      {
+        "label": "How GPT-Live 1.1 bills voice sessions",
+        "href": "/notes/gpt-live-11-active-standby-backend-costs/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "stepaudio-3-preview-id-deadline",
     "date": "2026-12-20",
     "checked": "2026-12-20",

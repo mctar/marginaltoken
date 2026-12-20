@@ -10,7 +10,7 @@ type MeteredExample = {
 }
 
 // Dated illustrations of specific tariffs, independent of the live text ledger.
-export const featuredExample = 'nano-banana-3'
+export const featuredExample = 'gemini-helium'
 const geminiNote = '/notes/gemini-4-live-translate-audio-pricing/'
 
 function happyWanEdit(plan: string, inputRate: number, outputRate: number): MeteredExample {
@@ -45,6 +45,19 @@ function nanoBananaImages(plan: 'Standard' | 'Batch'): MeteredExample {
 }
 
 export const examples = {
+  'gemini-helium': {
+    unit: 'tokens',
+    title: 'Gemini Helium PDF processing',
+    checked: '2026-12-19',
+    source: '/notes/gemini-helium-pdf-input-costs/',
+    detail: 'Assume a month of PDF jobs with both page images and extracted text. Set extracted text to zero to price the default.',
+    boundary: 'Google Standard rates for uncached input. Output includes thinking. Paid tools cost extra.',
+    meters: [
+      { label: 'Page and prompt tokens', quantity: 10000000, per: 1000000, usd: 1.5 },
+      { label: 'Extracted text tokens', quantity: 2000000, per: 1000000, usd: 1.5 },
+      { label: 'Output tokens', quantity: 1000000, per: 1000000, usd: 7.5 },
+    ],
+  },
   'nano-banana-3': nanoBananaImages('Standard'),
   'nano-banana-3-batch': nanoBananaImages('Batch'),
   'happywan-prime': happyWanEdit('Prime', 0.084, 0.14),

@@ -1,8 +1,41 @@
+import { useState } from 'react'
 import { shortDate } from '../lib/format'
 import type { EditorialLink, WeeklyReview } from '../lib/market-notes'
 
 export function EditorialLinks({ links }: { links: EditorialLink[] }) {
   return <div className="editorial-links">{links.map((link) => <a key={link.href} href={link.href}>{link.label} <span aria-hidden="true">↗</span></a>)}</div>
+}
+
+function HydraSearchCost() {
+  const [searches, setSearches] = useState(1000)
+  const searchCost = searches * 0.0025
+  const total = 2 + searchCost
+  const count = searches.toLocaleString('en-US')
+  const parts = [
+    { label: 'Input', cost: 1.5, color: '#095a60' },
+    { label: 'Output', cost: 0.5, color: '#0d7680' },
+    { label: 'Search', cost: searchCost, color: 'var(--claret)' },
+  ]
+  return <div className="hydra-cost">
+    <p className="section-kicker">Hydra 1 Flash · Cost example</p>
+    <h3>Where the ${total.toFixed(2)} goes</h3>
+    <div className="hydra-bar" aria-hidden="true">
+      {parts.map(part => <span key={part.label} style={{ flexGrow: part.cost, background: part.color }} />)}
+    </div>
+    <div className="hydra-key">{parts.map(part => <span key={part.label}>
+      <i aria-hidden="true" style={{ background: part.color }} />{part.label} <strong>${part.cost.toFixed(2)}</strong>
+    </span>)}</div>
+    <label htmlFor="hydra-searches">Standard web searches <strong>{count}</strong></label>
+    <input id="hydra-searches" type="range" min={0} max={3000} step={20} value={searches}
+      onChange={event => setSearches(event.currentTarget.valueAsNumber)} />
+    <div className="hydra-result">
+      <output htmlFor="hydra-searches" aria-live="polite">
+        Search costs ${searchCost.toFixed(2)}, {Math.round(searchCost / total * 100)}% of the ${total.toFixed(2)} bill.
+      </output>
+      <button type="button" onClick={() => setSearches(1000)}>Reset</button>
+    </div>
+    <p>Each search costs $0.0025. This example holds token counts fixed. In practice, more results can add input tokens. Other tools are excluded.</p>
+  </div>
 }
 
 export default function WeeklyReviewBody({ note }: { note: WeeklyReview }) {
@@ -14,7 +47,12 @@ export default function WeeklyReviewBody({ note }: { note: WeeklyReview }) {
     <p className="weekly-cutoff"><strong>{note.editionStatus === 'week-so-far' ? 'Week so far' : 'Completed week'}</strong> · Checked through {cutoff}.</p>
     <div className="market-note-body">{note.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
     {note.chart && <figure>
-      <img src={note.chart.src} alt={note.chart.alt} width={820} height={280} className="h-auto max-w-full" />
+      {note.chart.src === '/charts/hydra-search-cost.svg' ? <>
+        <HydraSearchCost />
+        <a className="text-sm underline" href={note.chart.src}>View the chart for 1,000 searches</a>
+      </> : (
+        <img src={note.chart.src} alt={note.chart.alt} width={820} height={280} className="h-auto max-w-full" />
+      )}
       <figcaption><EditorialLinks links={note.chart.links} /></figcaption>
     </figure>}
     <section className="weekly-section" aria-labelledby="weekly-releases">

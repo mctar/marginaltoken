@@ -1,6 +1,99 @@
 [
   {
     "kind": "standalone",
+    "slug": "stepaudio-3-preview-id-deadline",
+    "date": "2026-12-20",
+    "checked": "2026-12-20",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "Four StepAudio 3 preview IDs expire on 31 December",
+    "summary": "Developers need to change four model IDs before 31 December. Text-to-speech keeps its existing ID.",
+    "paragraphs": [
+      "StepFun released the standard versions of StepAudio 3 Realtime, Chat, Gen and Music on 18 December. Their preview IDs expire on 31 December, Beijing time. Switch before that date and test a request on each service you use.",
+      "For Realtime, Chat and Gen, remove the final -preview from the model field. Music uses a different field, model_id. Change stepaudio-3-music-preview to stepaudio-3-music there. The speech synthesizer keeps stepaudio-3-tts.",
+      "The billing unit depends on the job. Ten minutes of Realtime costs 6.50 yuan, counting both sides of the conversation. StepFun rounds fractional seconds up. Transcribing ten hours of recorded audio with StepAudio 3 ASR costs 3.50 yuan. Chat bills input and output tokens separately."
+    ],
+    "sources": [
+      {
+        "label": "StepFun’s migration table and 18 December release (Chinese)",
+        "href": "https://platform.stepfun.com/docs/zh/announcements/stepaudio-3-release"
+      },
+      {
+        "label": "StepFun’s audio rates (Chinese)",
+        "href": "https://platform.stepfun.com/docs/zh/guides/pricing/details"
+      },
+      {
+        "label": "How Deepgram handles a version change",
+        "href": "/notes/deepgram-flux-stt-15-version-pricing/"
+      }
+    ],
+    "featureUntil": "2026-12-21",
+    "featurePriority": 3
+  },
+  {
+    "kind": "standalone",
+    "slug": "seedance-26-cuddler-video-pricing",
+    "date": "2026-12-20",
+    "checked": "2026-12-20",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "Cuddler halves Seedance 2.6 prices for up to five minutes of video a day",
+    "summary": "Cuddler caps its launch discount per organisation. Resolution and the use of reference footage also change the bill.",
+    "paragraphs": [
+      "Cuddler added ByteDance’s Seedance 2.6 on 19 December. Its 50% discount covers up to 300 seconds per organisation per UTC day. The offer ends at 23:59 UTC on 26 December or earlier if the launch budget runs out.",
+      "Consider ten successful ten-second clips at 1080p in 16:9, generated from text alone. Cuddler estimates $0.468504 a second during the offer and $0.937008 at standard rates. That puts those 100 seconds at about $46.85 or $93.70. Three such batches use the entire daily allowance.",
+      "Cuddler bills video tokens. At 4K the price per million tokens is lower than at 1080p, but each second uses more tokens. The same 100 seconds at 4K would cost about $75.80 on promotion. Jobs with video input have a separate rate."
+    ],
+    "sources": [
+      {
+        "label": "Cuddler’s 19 December announcement and limits",
+        "href": "https://platform.cuddler.ai/docs/changelog"
+      },
+      {
+        "label": "Seedance 2.6 resolution and video input rates",
+        "href": "https://platform.cuddler.ai/models/seedance-2.6"
+      },
+      {
+        "label": "How Muse Video 2 bills reference footage",
+        "href": "/notes/muse-video-2-input-output-pricing/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "muse-realtime-voice-connected-minutes",
+    "date": "2026-12-20",
+    "checked": "2026-12-20",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 1,
+    "title": "Muse Realtime Voice charges for silence until the connection closes",
+    "summary": "Meta bills connected time by the second. Delegated reasoning and searches can add to the cost of a call.",
+    "paragraphs": [
+      "Meta opened its Muse Realtime Voice API on 17 December. The model, muse-realtime-voice-1.0, handles the conversation and can pass tasks to an existing agent or a Muse reasoning model.",
+      "Meta charges $0.02 per minute from the moment the connection opens until it closes. Suppose 10,000 support calls each last five minutes. That is $1,000 in voice charges. If the connection stays open for 30 seconds after each caller leaves, the extra silence costs another $100.",
+      "Check when your application closes the connection. Then look at what happens during a call. When Meta handles delegation, it bills the selected Muse model’s tokens and each web search separately. If your own agent handles the work, include its costs too."
+    ],
+    "sources": [
+      {
+        "label": "Meta’s 17 December launch",
+        "href": "https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice"
+      },
+      {
+        "label": "Session timing and delegation",
+        "href": "https://dev.meta.ai/docs/muse-realtime-voice"
+      },
+      {
+        "label": "Meta API prices",
+        "href": "https://dev.meta.ai/docs/pricing-rate-limits"
+      },
+      {
+        "label": "How GPT-Live 1.1 handles standby",
+        "href": "/notes/gpt-live-11-active-standby-backend-costs/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "mistral-5-flash-nano-hosting-costs",
     "date": "2026-12-18",
     "checked": "2026-12-18",

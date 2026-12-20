@@ -50,7 +50,7 @@ export default function FrontPage({ data, feedError }: { data?: FeedData; feedEr
             {sample.meters.map((m) => (
               <div key={m.label}>
                 <dt>
-                  {m.quantity} {m.label.toLowerCase()}
+                  {m.quantity.toLocaleString('en-US')} {m.label.toLowerCase()}
                 </dt>
                 <dd>{dollars.format((m.quantity * m.usd) / m.per)}</dd>
               </div>

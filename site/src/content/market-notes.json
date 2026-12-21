@@ -101,33 +101,29 @@
     "kind": "weekly",
     "slug": "ai-model-releases-2026-12-14",
     "date": "2026-12-20",
-    "checked": "2026-12-20",
+    "checked": "2026-12-21",
     "author": "Thordur Arnason",
     "periodStart": "2026-12-14",
     "periodEnd": "2026-12-20",
-    "editionStatus": "week-so-far",
-    "cutoff": "2026-12-20T14:06:58.281487+00:00",
+    "editionStatus": "complete",
+    "cutoff": "2026-12-21T09:51:35Z",
     "title": "AI model releases, 14–20 December 2026",
-    "summary": "How much of a $4.50 research bill could you save by running the model yourself?",
+    "summary": "How much to read 100,000 documents with Kimi K3?",
     "paragraphs": [
-      "Perplexity released Hydra 1 Flash as an API and a 328 GB download. Suppose a team uses 10 million uncached input tokens, including search results, and one million output tokens. The API charges $2 for those tokens.",
-      "At 800 standard web searches, search also costs $2. At 1,000, it costs $2.50. Keep the same search service and self-hosting can save at most $2 of the $4.50 total, before hardware and operating costs."
+      "Assume 8,000 uncached input and 500 output tokens per document. OpenRouter’s 20 December FP4 quotes came to $1,105 on Sail Research, $3,150 on Parasail and $4,725 on Parasail Fast.",
+      "Sail Research charged more for output than the standard Parasail route. But reading the documents cost $276 on Sail Research versus $2,400 on Parasail. We compared posted rates. Test turnaround on your own batch before paying for Fast."
     ],
     "chart": {
-      "src": "/charts/hydra-search-cost.svg",
-      "alt": "At fixed token volume, 800 standard searches equal the $2 token bill. At 1,000 searches, search costs $2.50 of the $4.50 total.",
+      "src": "/charts/kimi-k3-host-cost.svg",
+      "alt": "Estimated cost for 100,000 documents on Kimi K3. Sail Research FP4 $1,105, Parasail FP4 $3,150, Parasail Fast $4,725.",
       "links": [
         {
-          "label": "Hydra search costs",
-          "href": "/notes/hydra-1-flash-agent-search-costs/"
+          "label": "Compare Kimi K3 hosts",
+          "href": "/model/moonshotai/kimi-k3/#cfg-35314448eac2e5b7"
         },
         {
-          "label": "Perplexity rates",
-          "href": "https://docs.perplexity.ai/docs/getting-started/pricing"
-        },
-        {
-          "label": "Rent vs Run",
-          "href": "/infrastructure/"
+          "label": "OpenRouter quotes",
+          "href": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3-20260715/endpoints"
         }
       ]
     },
@@ -136,9 +132,9 @@
       {
         "name": "DeepSeek V4.1 Flash 1214",
         "date": "2026-12-14",
-        "access": "Direct API",
-        "terms": "$0.30 / $1.20 peak",
-        "implication": "The deepseek-flash alias changed. Off-peak rates halve both prices.",
+        "access": "API",
+        "terms": "$0.30/$1.20 peak",
+        "implication": "The deepseek-flash alias moved to 1214. Off-peak rates halve both prices.",
         "links": [
           {
             "label": "Market Note",
@@ -153,9 +149,9 @@
       {
         "name": "Gemini Decision 2",
         "date": "2026-12-15",
-        "access": "Decisions API",
-        "terms": "$0.10 input, no output charge",
-        "implication": "Multiple questions in one request share the document cost.",
+        "access": "API",
+        "terms": "$0.10 input only",
+        "implication": "Questions can share one document charge.",
         "links": [
           {
             "label": "Market Note",
@@ -172,7 +168,7 @@
         "date": "2026-12-15",
         "access": "Local OCR",
         "terms": "Apache 2.0",
-        "implication": "Six ONNX files for text, layout and tables total under 1 MB.",
+        "implication": "Six files total under 1 MB.",
         "links": [
           {
             "label": "Datalab",
@@ -183,9 +179,9 @@
       {
         "name": "Apple FLiTo",
         "date": "2026-12-15",
-        "access": "Local image to 3D",
-        "terms": "Apple AMLR license",
-        "implication": "The one-step file takes 4.06 GB.",
+        "access": "3D weights",
+        "terms": "Apple AMLR",
+        "implication": "One-step file weighs 4.06 GB.",
         "links": [
           {
             "label": "Apple",
@@ -196,9 +192,9 @@
       {
         "name": "Nemotron 3.5 Decision 8B",
         "date": "2026-12-15",
-        "access": "Local classification",
+        "access": "Weights",
         "terms": "OpenMDW 1.1",
-        "implication": "NVFP4 cuts the weight files from 17 GB to 7.1 GB.",
+        "implication": "NVFP4 cuts 17 GB to 7.1 GB.",
         "links": [
           {
             "label": "NVIDIA",
@@ -209,9 +205,9 @@
       {
         "name": "Muse Image 2 and Video 2",
         "date": "2026-12-15",
-        "access": "Meta API",
-        "terms": "$0.01/image or $0.08/video second",
-        "implication": "Editing ten seconds into five costs $1.20. Both clips count.",
+        "access": "API",
+        "terms": "$0.01/image or $0.08/s",
+        "implication": "Video edits count both clips.",
         "links": [
           {
             "label": "Market Note",
@@ -226,9 +222,9 @@
       {
         "name": "Cohere Parse 5.1",
         "date": "2026-12-16",
-        "access": "Document API",
-        "terms": "$1 per 1,000 pages",
-        "implication": "At 250,000 pages a month, the upgrade saves $125.",
+        "access": "API",
+        "terms": "$1/1,000 pages",
+        "implication": "250,000 pages save $125.",
         "links": [
           {
             "label": "Market Note",
@@ -243,9 +239,9 @@
       {
         "name": "Perplexity Hydra 1 Flash",
         "date": "2026-12-16",
-        "access": "API or MIT weights",
-        "terms": "$0.15 / $0.50",
-        "implication": "Standard web searches add $2.50 per thousand.",
+        "access": "API and MIT weights",
+        "terms": "$0.15/$0.50",
+        "implication": "Search costs extra.",
         "links": [
           {
             "label": "Market Note",
@@ -258,11 +254,11 @@
         ]
       },
       {
-        "name": "Gemini Live Duplex 1",
+        "name": "Gemini Live 1 and Live Duplex 1",
         "date": "2026-12-16",
-        "access": "Beta API",
-        "terms": "$0.09/audio minute",
-        "implication": "Pauses count. Video at one frame per second raises the rate to $0.105.",
+        "access": "GA and beta",
+        "terms": "Live $3/$12 per million audio tokens",
+        "implication": "Duplex bills $0.09 per audio minute, including silence.",
         "links": [
           {
             "label": "Market Note",
@@ -278,7 +274,7 @@
         "name": "Mistral 5 Nano and Flash",
         "date": "2026-12-17",
         "access": "Preview API and weights",
-        "terms": "Custom Mistral 5 license",
+        "terms": "Mistral Ecosystem Open-Weight license",
         "implication": "100M uncached input and 10M output tokens cost $13.50 on Nano or $27 on Flash.",
         "links": [
           {
@@ -298,9 +294,9 @@
       {
         "name": "Deepgram Flux STT 1.5",
         "date": "2026-12-17",
-        "access": "Streaming API",
+        "access": "Streaming",
         "terms": "Multilingual $0.0078/min",
-        "implication": "Select flux-general-multi-v1.5 for 55 languages. The default still serves 1.0.",
+        "implication": "Request 1.5 explicitly.",
         "links": [
           {
             "label": "Market Note",
@@ -316,8 +312,8 @@
         "name": "Inworld Realtime STT 1.5",
         "date": "2026-12-17",
         "access": "Streaming and files",
-        "terms": "$0.10/audio hour at launch",
-        "implication": "Includes speaker labels and word timestamps.",
+        "terms": "$0.10/audio hour",
+        "implication": "Launch rate includes speaker labels.",
         "links": [
           {
             "label": "Inworld",
@@ -328,9 +324,9 @@
       {
         "name": "Muse Realtime Voice",
         "date": "2026-12-17",
-        "access": "Meta API",
+        "access": "API",
         "terms": "$0.02/connected minute",
-        "implication": "Silence counts. Delegated reasoning and searches cost extra.",
+        "implication": "Silence counts. Tools cost extra.",
         "links": [
           {
             "label": "Market Note",
@@ -343,11 +339,28 @@
         ]
       },
       {
+        "date": "2026-12-17",
+        "name": "Eleven Lipsync",
+        "access": "API",
+        "terms": "$3.30/min up to 1080p",
+        "implication": "4K costs $4.95/min.",
+        "links": [
+          {
+            "label": "ElevenLabs",
+            "href": "https://elevenlabs.io/blog/eleven-lipsync"
+          },
+          {
+            "label": "Rates",
+            "href": "https://elevenlabs.io/pricing/api"
+          }
+        ]
+      },
+      {
         "name": "Gemini Helium",
         "date": "2026-12-18",
-        "access": "Standard API",
-        "terms": "$1.50 / $7.50",
-        "implication": "PDFs default to page images. Requesting embedded text adds billable input.",
+        "access": "API",
+        "terms": "$1.50/$7.50",
+        "implication": "Embedded PDF text costs extra when requested.",
         "links": [
           {
             "label": "Market Note",
@@ -366,9 +379,9 @@
       {
         "name": "Muse Glimmer 1.5",
         "date": "2026-12-18",
-        "access": "Local text and vision",
+        "access": "Weights",
         "terms": "Apache 2.0",
-        "implication": "Meta’s 32 GB example needs a four-bit cache for a million tokens.",
+        "implication": "Meta’s 32 GB demo uses four-bit caching.",
         "links": [
           {
             "label": "Market Note",
@@ -387,9 +400,9 @@
       {
         "name": "GPT-Live 1.2",
         "date": "2026-12-18",
-        "access": "OpenAI API",
+        "access": "API",
         "terms": "$0.05/active audio minute",
-        "implication": "Sharing video for three minutes adds six cents.",
+        "implication": "Video adds $0.02/min.",
         "links": [
           {
             "label": "Market Note",
@@ -404,9 +417,9 @@
       {
         "name": "StepAudio 3",
         "date": "2026-12-18",
-        "access": "StepFun API",
-        "terms": "Realtime ¥0.65/min",
-        "implication": "Switch four preview IDs before 31 December, Beijing time.",
+        "access": "API",
+        "terms": "CNY 0.65/realtime minute",
+        "implication": "Replace four preview IDs before 31 December Beijing time.",
         "links": [
           {
             "label": "Market Note",
@@ -421,9 +434,9 @@
       {
         "name": "INTELLECT-4",
         "date": "2026-12-19",
-        "access": "MIT weights",
-        "terms": "Announced 18 December",
-        "implication": "Saturday’s files total 296 GB for MXFP8 or 569 GB for BF16, before runtime memory.",
+        "access": "Weights",
+        "terms": "MIT",
+        "implication": "Announced 18 December. MXFP8 files total 296 GB, BF16 files 569 GB.",
         "links": [
           {
             "label": "MXFP8",
@@ -436,11 +449,28 @@
         ]
       },
       {
+        "date": "2026-12-19",
+        "name": "LiquidLilly1",
+        "access": "Local voice",
+        "terms": "Separate weight terms",
+        "implication": "The supplied server handles one call at a time.",
+        "links": [
+          {
+            "label": "Market Note",
+            "href": "/notes/liquidlilly1-local-voice-memory/"
+          },
+          {
+            "label": "Terms",
+            "href": "https://huggingface.co/mahiatlinux/LiquidLilly1-INT8/blob/main/LICENSE.md"
+          }
+        ]
+      },
+      {
         "name": "Chotu-TTS v0.3 for Core ML",
         "date": "2026-12-20",
-        "access": "BitesBytesLab conversion",
+        "access": "Core ML conversion",
         "terms": "Apache 2.0",
-        "implication": "Run the existing English voice model on iOS 18+ or macOS 15+.",
+        "implication": "Requires iOS 18+ or macOS 15+.",
         "links": [
           {
             "label": "Conversion",
@@ -451,38 +481,59 @@
             "href": "https://huggingface.co/KingNish/Chotu-TTS-v0.3"
           }
         ]
+      },
+      {
+        "date": "2026-12-20",
+        "name": "Streaming Sortformer",
+        "access": "OpenVoiceOS ONNX export",
+        "terms": "CC BY 4.0",
+        "implication": "The 492 MB export labels up to four speakers. It needs a separate streaming loop.",
+        "links": [
+          {
+            "label": "Export",
+            "href": "https://huggingface.co/OpenVoiceOS-Model-Exports/sortformer-onnx"
+          },
+          {
+            "label": "NVIDIA original",
+            "href": "https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2"
+          },
+          {
+            "label": "Runtime",
+            "href": "https://github.com/TigreGotico/speakeronnx"
+          }
+        ]
       }
     ],
     "takeaways": [
       {
-        "title": "Test the cost of a correct page",
-        "text": "At $50 an hour, 2½ extra hours correcting invoices would erase Cohere’s $125 saving.",
+        "title": "Count correct invoices",
+        "text": "On 21 December, we tested two Qwen3.5 models on an NVIDIA GB10 with 12 synthetic invoices and one retry allowed per invoice. The 4B model extracted every required field correctly on 10 invoices in 14 attempts. The 9B model got all 12 right in 13 attempts. At an assumed $1 per active compute hour plus 15 seconds of review per submitted invoice at $30 an hour, each accepted invoice cost about $0.15 on 4B and $0.13 on 9B. That excludes fixing errors.",
         "links": [
           {
-            "label": "Parse migration",
-            "href": "/notes/cohere-parse-51-page-pricing-migration/"
-          },
-          {
-            "label": "Cost per successful task",
+            "label": "Compare accepted results",
             "href": "/compare/?outcomes=1"
           }
         ]
       },
       {
-        "title": "Close idle calls",
-        "text": "Leave 10,000 Muse sessions connected for 30 seconds after callers hang up and you pay $100 for silence.",
+        "title": "Separate search costs",
+        "text": "Hydra costs $2 for 10 million uncached input tokens and one million output tokens. Add 1,000 standard searches for $2.50. If you keep the same search service, running the model yourself can save at most $2 before hardware costs.",
         "links": [
           {
-            "label": "Session billing",
-            "href": "/notes/muse-realtime-voice-connected-minutes/"
+            "label": "Hydra pricing",
+            "href": "/notes/hydra-1-flash-agent-search-costs/"
+          },
+          {
+            "label": "Rent vs Run",
+            "href": "/infrastructure/"
           }
         ]
       }
     ],
     "updates": [
       {
-        "title": "14 December · MiniMax M4 Highspeed",
-        "text": "First seen at $1.60 / $6.20, twice the standard token rates.",
+        "title": "14 Dec · MiniMax M4 Highspeed",
+        "text": "First seen at double standard rates, $1.60/$6.20.",
         "links": [
           {
             "label": "MiniMax",
@@ -491,8 +542,8 @@
         ]
       },
       {
-        "title": "15–16 December · Old IDs behave differently",
-        "text": "Existing Argon requests now route to Carbon at Carbon rates. Meta’s two Spark Contributor pay-as-you-go IDs now fail. OpenAI stopped accepting new self-serve fine-tuning jobs.",
+        "title": "15–16 Dec · Migrations",
+        "text": "Google redirected Argon to Carbon at Carbon rates. OpenAI closed new self-serve fine-tuning jobs. Meta retired both Spark Contributor pay-as-you-go IDs.",
         "links": [
           {
             "label": "Google",
@@ -509,8 +560,8 @@
         ]
       },
       {
-        "title": "18 December · Claude Opus 5.5 in Seoul",
-        "text": "Bedrock customers can now keep processing in South Korea.",
+        "title": "18 Dec · Opus 5.5",
+        "text": "Bedrock added in-country processing in Seoul.",
         "links": [
           {
             "label": "AWS",
@@ -519,8 +570,8 @@
         ]
       },
       {
-        "title": "19 December · Seedance 2.6 on Cuddler",
-        "text": "Half price for 300 seconds per organisation per UTC day through 26 December, while funds last.",
+        "title": "19 Dec · Seedance 2.6 on Cuddler",
+        "text": "Half price on 300 seconds per organisation per UTC day through 26 December, while funds last.",
         "links": [
           {
             "label": "Pricing example",
@@ -536,7 +587,7 @@
     "watching": [
       {
         "title": "Inkling Interaction",
-        "text": "Playground and API waitlist from 17 December. No confirmed public tariff.",
+        "text": "Playground opened 17 December. API waitlisted, tariff unconfirmed.",
         "links": [
           {
             "label": "Thinking Machines",
@@ -545,7 +596,7 @@
         ]
       }
     ],
-    "coverage": "Selected releases through 15:06 CET on 20 December. Dates refer to usable access or file availability. Prices come from providers unless a route is named. File sizes exclude runtime memory.",
+    "coverage": "Selected releases for 14–20 December, Zurich time. Dates refer to usable access or downloadable files unless stated. File sizes exclude runtime memory.",
     "sources": [
       {
         "label": "Perplexity release log",
@@ -570,6 +621,14 @@
       {
         "label": "Prime Intellect announcement",
         "href": "https://www.primeintellect.ai/blog/intellect-4"
+      },
+      {
+        "label": "NVIDIA classifier files",
+        "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+      },
+      {
+        "label": "Meta access change",
+        "href": "https://dev.meta.ai/docs/muse-spark"
       }
     ]
   },

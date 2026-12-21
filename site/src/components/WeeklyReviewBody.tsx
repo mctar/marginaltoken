@@ -47,10 +47,11 @@ export default function WeeklyReviewBody({ note }: { note: WeeklyReview }) {
     <p className="weekly-cutoff"><strong>{note.editionStatus === 'week-so-far' ? 'Week so far' : 'Completed week'}</strong> · Checked through {cutoff}.</p>
     <div className="market-note-body">{note.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
     {note.chart && <figure>
-      {note.chart.src === '/charts/hydra-search-cost.svg' ? <>
-        <HydraSearchCost />
-        <a className="text-sm underline" href={note.chart.src}>View the chart for 1,000 searches</a>
-      </> : (
+      {note.chart.src === '/charts/kimi-k3-host-cost.svg' ? (
+        <a href={note.chart.src}>
+          <img src={note.chart.src} alt={note.chart.alt} width={860} height={424} className="h-auto max-w-full" />
+        </a>
+      ) : (
         <img src={note.chart.src} alt={note.chart.alt} width={820} height={280} className="h-auto max-w-full" />
       )}
       <figcaption><EditorialLinks links={note.chart.links} /></figcaption>
@@ -75,6 +76,10 @@ export default function WeeklyReviewBody({ note }: { note: WeeklyReview }) {
       <ol className="weekly-takeaways">{note.takeaways.map((item) => <li key={item.title}>
         <h3>{item.title}</h3><p>{item.text}</p><EditorialLinks links={item.links} />
       </li>)}</ol>
+      {note.slug === 'ai-model-releases-2026-12-14' && <>
+        <HydraSearchCost />
+        <a className="text-sm underline" href="/charts/hydra-search-cost.svg">View the chart for 1,000 searches</a>
+      </>}
     </section>
     {[
       { id: 'weekly-updates', title: 'Changes to existing models', entries: note.updates },

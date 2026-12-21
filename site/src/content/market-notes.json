@@ -1,5 +1,103 @@
 [
   {
+    "kind": "standalone",
+    "slug": "seedance-26-evolink-reference-video-cost",
+    "date": "2026-12-21",
+    "checked": "2026-12-21",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "EvoLink cuts Seedance 2.6 prices, but video references still cost extra",
+    "summary": "A ten-second clip at 720p costs about $2.93 from text. Add three seconds of reference video and the bill rises to $3.52.",
+    "paragraphs": [
+      "EvoLink lowered its Seedance 2.6 Standard rates on 21 December. The cut applies automatically at 720p, 1080p and 4K. At 720p, ten seconds of video from a text prompt fell from about $3.13 to $2.93.",
+      "Supply a reference video and the advertised rate drops from about $0.293 to $0.176 per second. The catch is how EvoLink counts the seconds. It takes the output length and adds whichever is longer, the combined input video or the output.",
+      "For ten seconds of output, a three-second reference therefore adds ten billable seconds. That makes 20 × $0.176, or about $3.52. Trimming the reference to one second saves nothing. If a still image gives enough direction, it keeps the bill at $2.93."
+    ],
+    "sources": [
+      {
+        "label": "EvoLink price change",
+        "href": "https://evolink.ai/changelog"
+      },
+      {
+        "label": "Seedance 2.6 rates and billing rules",
+        "href": "https://evolink.ai/seedance-2-6"
+      },
+      {
+        "label": "How Cuddler bills the same model",
+        "href": "/notes/seedance-26-cuddler-video-pricing/"
+      }
+    ],
+    "featurePriority": 4,
+    "featureUntil": "2026-12-21"
+  },
+  {
+    "kind": "standalone",
+    "slug": "liquidlilly1-local-voice-memory",
+    "date": "2026-12-21",
+    "checked": "2026-12-21",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "LiquidLilly1 used 5.2 GiB of GPU memory in a local voice test",
+    "summary": "The smaller download saves 1.7 GiB in the developer’s test. The supplied server handles one conversation at a time.",
+    "paragraphs": [
+      "LiquidLilly1 lets you interrupt an English-speaking voice assistant while it talks. The developer, mahiatlinux, published the original and compressed INT8 weights on 19 December. Both run locally.",
+      "On a 16 GB RTX 5060 Ti, the developer measured 6.9 GiB of GPU memory after warm-up for the original and 5.2 GiB for INT8. The seven INT8 files occupy 5.03 GB on disk.",
+      "How many calls can that card handle? The supplied server accepts one at a time. Before dividing hardware costs across several callers, test simultaneous sessions and measure how long each caller waits for a reply.",
+      "The software carries an MIT license. The INT8 notice grants no separate public license for the original LiquidLilly1 learned weights. The underlying models also have their own terms."
+    ],
+    "sources": [
+      {
+        "label": "Local server and setup",
+        "href": "https://github.com/mahiatlinux/LiquidLilly-stack"
+      },
+      {
+        "label": "INT8 files and measurements",
+        "href": "https://huggingface.co/mahiatlinux/LiquidLilly1-INT8"
+      },
+      {
+        "label": "Software license",
+        "href": "https://raw.githubusercontent.com/mahiatlinux/LiquidLilly-stack/main/LICENSE"
+      },
+      {
+        "label": "Component terms",
+        "href": "https://huggingface.co/mahiatlinux/LiquidLilly1-INT8/blob/main/LICENSE.md"
+      },
+      {
+        "label": "How Muse bills hosted calls",
+        "href": "/notes/muse-realtime-voice-connected-minutes/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "actionmesh-v2-animation-research-license",
+    "date": "2026-12-21",
+    "checked": "2026-12-21",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 1,
+    "title": "Meta restricts ActionMeshV2 animations to noncommercial research",
+    "summary": "The license covers the resulting 3D animation as well as the model. That matters if a client wants to use the finished asset.",
+    "paragraphs": [
+      "Meta released ActionMeshV2 on 21 December. It can turn a video into an animated 3D object or use the movement in the clip to animate a 3D model you supply.",
+      "Suppose a studio wants to animate a character for a paid campaign. Delivering only the animation would still fall outside the published terms. Meta’s FAIR Noncommercial Research License v1 expressly bars commercial use of the outputs and results.",
+      "For a research team testing the mesh workflow, the motion network and two files that connect it to the mesh total about 10.52 GB. The setup downloads additional models. That file size tells you how much storage to set aside for those three files. It does not establish how much GPU memory a scene will need."
+    ],
+    "sources": [
+      {
+        "label": "Meta’s model and files",
+        "href": "https://huggingface.co/facebook/ActionMeshV2"
+      },
+      {
+        "label": "FAIR research license",
+        "href": "https://huggingface.co/facebook/ActionMeshV2/blob/main/LICENSE.txt"
+      },
+      {
+        "label": "Setup and inference",
+        "href": "https://github.com/facebookresearch/ActionMeshV2"
+      }
+    ]
+  },
+  {
     "kind": "weekly",
     "slug": "ai-model-releases-2026-12-14",
     "date": "2026-12-20",

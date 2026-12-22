@@ -132,6 +132,7 @@ export default function CostsPage({ prices, error }: { prices?: PricesFeed; erro
       <nav className="reader-tabs" aria-label="Worked examples">
         {[
           ['text', 'Summarise documents'],
+          ['claude-opus-56', 'Opus 5.6 caching'],
           ['gemini-helium', 'Gemini Helium PDFs'],
           ['nano-banana-3', 'Nano Banana 3'],
           ['nano-banana-3-batch', 'Nano Banana 3 Batch'],

@@ -25,6 +25,16 @@ test('each reader task leads to a sourced model even without hosted price data',
   assert.equal(findProfiles('speech', 'not-a-model').length, 0)
 })
 
+test('Opus 5.6 prices rulebook writes, hits, documents and output separately', () => {
+  const example = examples['claude-opus-56']
+  assert.ok(isMeteredExample('claude-opus-56'))
+  const values = example.meters.map((meter) => String(meter.quantity))
+  assert.equal(meteredTotal(example.meters, values), 20.8)
+  assert.equal(meteredTotal(example.meters, ['0', '0', '11000000', '500000']), 54)
+  assert.equal(meteredTotal(example.meters, ['1000000', '9000000', '1000000', '0']), 10.8)
+  assert.ok(marketNotes.some((n) => example.source === '/notes/' + n.slug + '/'))
+})
+
 test('Helium PDF pricing keeps the extracted text layer optional', () => {
   const example = examples['gemini-helium']
   const values = example.meters.map((meter) => String(meter.quantity))

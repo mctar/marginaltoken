@@ -55,6 +55,8 @@ class FirstPartyCatalogTests(unittest.TestCase):
     def test_new_first_party_tiers_have_expected_rates(self) -> None:
         by_key = {model["key"]: model for model in self.models}
         expected = {
+            "anthropic/claude-opus-5.6": (4.0, 20.0, 1000000),
+            "anthropic/claude-sonnet-5.6": (2.0, 10.0, 1000000),
             "anthropic/claude-opus-5.5": (4.0, 20.0, 1000000),
             "anthropic/claude-sonnet-5.5": (2.0, 10.0, 1000000),
             "anthropic/claude-fable-5.1": (10.0, 50.0, 1000000),

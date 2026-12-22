@@ -78,3 +78,17 @@ test('retains a previously selected successor while its quote verification recov
   const selected=selectShortlist([baseline,successor]).flatMap((column) => column.selections).find((slot) => slot.id==='openai-sol')
   assert.equal(selected?.model?.key,successor.key)
 })
+
+test('Claude 5.6 succeeds 5.5 separately in each verified slot', () => {
+  for (const family of ['opus', 'sonnet']) {
+    const id = 'anthropic-' + family
+    const fallback = model('anthropic/claude-' + family + '-5.5')
+    const next = { ...model('anthropic/claude-' + family + '-5.6'), family: id, selectionOrder: 200 }
+    const selected = (models: PriceModel[]) => selectShortlist(models)
+      .flatMap((column) => column.selections).find((s) => s.id === id)?.model?.key
+    assert.equal(selected([fallback, next]), fallback.key)
+    assert.equal(selected([fallback, { ...next, promotionVerified: true }]), next.key)
+    assert.equal(selected([fallback, { ...next, selectedSlots: [id] }]), next.key)
+    assert.equal(selected([fallback]), fallback.key)
+  }
+})

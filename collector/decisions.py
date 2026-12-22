@@ -681,13 +681,15 @@ def collect(root=ROOT, now=None):
         claude_fast_models = {'anthropic/claude-opus-5.5', 'anthropic/claude-fable-5.2'}
         required_fast = claude_fast_models & {m['key'] for m in models}
         cached_plans = (previous or {}).get('plans', {})
-        needs_fast = provider == 'anthropic' and bool(required_fast) and (
-            (previous or {}).get('parserSchema') != ANTHROPIC_BILLING_SCHEMA
+        required_claude = {m['key'] for m in models if m['provider'] == 'anthropic' and m.get('source') == 'firstparty'}
+        needs_claude = provider == 'anthropic' and bool(required_claude or required_fast) and (
+            bool(required_claude - set(cached_plans))
+            or (previous or {}).get('parserSchema') != ANTHROPIC_BILLING_SCHEMA
             or any(not any(p['id'] == 'fast' for p in cached_plans.get(key, [])) for key in required_fast))
         required_openai = {m['key'] for m in models if m['provider'] == 'openai' and m.get('source') == 'firstparty'}
         needs_openai = provider == 'openai' and ((previous or {}).get('parserSchema') != OPENAI_BILLING_SCHEMA
                           or bool(required_openai - set((previous or {}).get('plans', {}))))
-        if previous and age(previous)<timedelta(hours=24) and not needs_google and not needs_fast and not needs_openai:entry=previous
+        if previous and age(previous)<timedelta(hours=24) and not needs_google and not needs_claude and not needs_openai:entry=previous
         else:
             try:
                 source=fetch_source(PROVIDER_URLS[provider]).text

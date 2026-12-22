@@ -18,7 +18,7 @@ class RegisterTests(unittest.TestCase):
         from collector.register import canonical_key
         result = apply_register(self.models, self.register, self.now)
         self.assertEqual(result['basket']['openai'], 'openai/gpt-6.2-sol')
-        self.assertEqual(result['basket']['anthropic'], 'anthropic/claude-opus-5.5')
+        self.assertEqual(result['basket']['anthropic'], 'anthropic/claude-opus-5.6')
         base = next(m for m in self.models if m['key']=='openai/gpt-6.1-terra')
         self.assertEqual(base['selectedSlots'], [])
         self.assertEqual(base['apiId'], 'gpt-6.1-terra')
@@ -28,6 +28,29 @@ class RegisterTests(unittest.TestCase):
         from pathlib import Path
         from collector.collect import load_reviewed_firstparty
         self.assertIn('openai/gpt-6.1-terra-pro', load_reviewed_firstparty(Path(__file__).parents[1]/'firstparty-reviewed.json'))
+
+    def test_claude_56_promotions_are_independent_and_preserve_55_fallbacks(self):
+        opus, sonnet = 'anthropic/claude-opus-5.6', 'anthropic/claude-sonnet-5.6'
+        previous = {'basket:anthropic': 'anthropic/claude-opus-5.5',
+                    'slot:anthropic-opus': 'anthropic/claude-opus-5.5',
+                    'slot:anthropic-sonnet': 'anthropic/claude-sonnet-5.5'}
+        models = {m['key']: m for m in self.models}
+        for key in [opus, sonnet]:
+            models[key]['verificationStatus'] = 'manual'
+        pending = apply_register(self.models, self.register, self.now)['selections']
+        self.assertEqual({k: pending[k] for k in previous}, previous)
+        models[sonnet]['verificationStatus'] = 'fresh'
+        partial = apply_register(self.models, self.register, self.now, pending)['selections']
+        self.assertEqual(partial['slot:anthropic-sonnet'], sonnet)
+        self.assertEqual(partial['basket:anthropic'], previous['basket:anthropic'])
+        models[opus]['verificationStatus'] = 'fresh'
+        live = apply_register(self.models, self.register, self.now, partial)['selections']
+        self.assertEqual(live, {**pending, 'basket:anthropic': opus, 'slot:anthropic-opus': opus,
+                                'slot:anthropic-sonnet': sonnet})
+        self.assertEqual(models[opus]['apiId'], 'claude-opus-5-6')
+        self.assertEqual(models[sonnet]['apiId'], 'claude-sonnet-5-6')
+        absent = [m for m in self.models if m['key'] not in (opus, sonnet)]
+        self.assertEqual(apply_register(absent, self.register, self.now, live)['selections'], pending)
 
     def test_only_verified_same_family_successor_promotes(self):
         old = "openai/gpt-6.2-sol"
@@ -53,7 +76,7 @@ class RegisterTests(unittest.TestCase):
         self.assertEqual(promoted['basket']['openai'], sol['key'])
         self.assertEqual(promoted['selections']['slot:openai-sol'], sol['key'])
         self.assertEqual(promoted['selections']['slot:openai-frontier'], 'openai/gpt-6.2-astra')
-        self.assertEqual(promoted['basket']['anthropic'], 'anthropic/claude-opus-5.5')
+        self.assertEqual(promoted['basket']['anthropic'], 'anthropic/claude-opus-5.6')
 
     def test_astra_rechecks_on_each_collection_and_promotes_without_predecessor(self):
         old, new = 'openai/gpt-6-astra', 'openai/gpt-6.2-astra'
@@ -73,7 +96,7 @@ class RegisterTests(unittest.TestCase):
         row = {"key": new, "provider": "anthropic", "source": "firstparty", "checked": "2026-10-01", "verificationStatus": "fresh"}
         self.models.append(row)
         result = apply_register(self.models, self.register, self.now)
-        self.assertEqual(result["basket"]["anthropic"], "anthropic/claude-opus-5.5")
+        self.assertEqual(result["basket"]["anthropic"], "anthropic/claude-opus-5.6")
         self.assertFalse(row["promotionVerified"])
 
     def test_verified_successor_is_retained_when_its_price_source_fails(self):
@@ -107,7 +130,7 @@ class RegisterTests(unittest.TestCase):
         fable['verificationStatus'] = 'fresh'
         promoted = apply_register(self.models, self.register, self.now)
         self.assertEqual(promoted['selections']['slot:anthropic-fable'], fable['key'])
-        self.assertEqual(promoted['basket']['anthropic'], 'anthropic/claude-opus-5.5')
+        self.assertEqual(promoted['basket']['anthropic'], 'anthropic/claude-opus-5.6')
         self.assertEqual(fable['apiId'], 'claude-fable-5-2')
 
     def test_kimi_pro_promotes_only_after_its_own_fresh_verification(self):

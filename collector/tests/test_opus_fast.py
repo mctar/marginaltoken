@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from collector.decisions import collect, parse_billing
+from collector.decisions import ANTHROPIC_BILLING_SCHEMA, collect, parse_billing
 
 
 MODEL = {'key': 'anthropic/claude-opus-5.5', 'provider': 'anthropic', 'display': 'Claude Opus 5.5'}
@@ -24,6 +24,30 @@ Prompt caching and batch processing discounts apply
 
 
 class OpusFastTests(unittest.TestCase):
+    def test_new_claude_56_rates_refresh_cached_plans_without_direct_fast(self):
+        models = [dict(provider='anthropic', key=f'anthropic/claude-{name}-5.6',
+                       display=f'Claude {name.title()} 5.6', source='firstparty')
+                  for name in ('opus', 'sonnet')]
+        source = SOURCE.replace('Opus 5.5', 'Opus 5.6').replace('Fast mode pricing',
+            '| Claude Sonnet 5.6 | $2 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok | $10 / MTok | Fast mode pricing')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'data').mkdir()
+            state = root / 'collector/state'
+            state.mkdir(parents=True)
+            (root / 'data/prices.json').write_text(json.dumps({'models': models}))
+            previous = {'parserSchema': ANTHROPIC_BILLING_SCHEMA, 'plans': {},
+                        'verifiedAt': '2026-12-22T00:00:00Z', 'status': 'fresh'}
+            (state / 'decisions-cache.json').write_text(json.dumps({'weights': {}, 'billing': {'anthropic': previous}}))
+            with patch('collector.decisions.fetch_source', return_value=SimpleNamespace(text=source)):
+                collect(root, datetime(2026, 12, 22, 1, tzinfo=timezone.utc))
+            rows = json.loads((root / 'data/decisions.json').read_text())['models']
+            self.assertEqual({row['key'] for row in rows}, {model['key'] for model in models})
+            for row in rows:
+                plans = row['billing']['plans']
+                self.assertEqual([p['id'] for p in plans], ['standard', 'batch'])
+                self.assertEqual(plans[0]['cached_input_mtok'], .2 if 'opus' in row['key'] else .1)
+
     def test_reordered_live_columns_and_combined_haiku_tiers_preserve_tariffs(self):
         source = '''The following table shows pricing for all Claude models:
 | Model | Base tokens | Prompt caching | Name | Input | Output | 5m writes | 1h writes | Hits and refreshes |

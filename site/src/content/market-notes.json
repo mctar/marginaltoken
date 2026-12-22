@@ -1,6 +1,104 @@
 [
   {
     "kind": "standalone",
+    "slug": "claude-opus-sonnet-56-cache-costs",
+    "date": "2026-12-22",
+    "checked": "2026-12-22",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "Claude Opus 5.6 and Sonnet 5.6 keep their prices but change how apps handle requests",
+    "summary": "Teams checking 1,000 documents against shared rulebooks could spend $54 or $20.80 on Opus. The difference is how often the model reads those rules from cache.",
+    "paragraphs": [
+      "Anthropic released Claude Opus 5.6 and Sonnet 5.6 on 21 December. Standard API rates per million tokens match 5.5. Opus costs $4 for input and $20 for output. Sonnet costs $2 and $10.",
+      "Suppose 100 teams each check ten documents. Every request includes the team’s 10,000-token rulebook, a 1,000-token document and 500 billed output tokens. On Opus, that costs $54 without caching.",
+      "Write each rulebook to the five-minute cache once and reuse it nine times before expiry. The writes cost $5, the reads $1.80, the documents $4 and the output $10. That brings the bill to $20.80.",
+      "Before switching, test a full conversation. Both models can reject edits to earlier messages. Sonnet now always uses thinking and defaults to medium effort. Opus requires 30-day data retention unless your organisation qualifies for zero retention."
+    ],
+    "sources": [
+      {
+        "label": "Edit the Opus example",
+        "href": "/costs/?example=claude-opus-56"
+      },
+      {
+        "label": "Anthropic’s launch",
+        "href": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+        "label": "API changes and retention",
+        "href": "https://platform.claude.com/docs/en/release-notes/overview"
+      },
+      {
+        "label": "Claude API prices",
+        "href": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      {
+        "label": "Prompt caching rules",
+        "href": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+      }
+    ],
+    "featureUntil": "2026-12-23",
+    "featurePriority": 4
+  },
+  {
+    "kind": "standalone",
+    "slug": "kimi-k32-flash-api-pricing-access",
+    "date": "2026-12-22",
+    "checked": "2026-12-22",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "Kimi K3.2 Flash reaches Kimi apps ahead of its public API",
+    "summary": "Moonshot has posted a price for Flash. Developers still need to check whether they can use it outside Kimi’s own products.",
+    "paragraphs": [
+      "Moonshot began rolling out Kimi K3.2 Flash on 22 December across Kimi.com, the mobile apps, Kimi Work and Kimi Code. The model accepts images and video and has a one-million-token context window.",
+      "The published rates for kimi-k3.2-flash are $0.30 per million uncached input tokens, $0.006 for cached reads and $1.20 for output. Ten million uncached input tokens and one million output tokens would cost $4.20 before any cache writes. Kimi lists five-minute writes at $0.30 per million tokens and one-hour writes at $0.60.",
+      "That is a planning estimate. On 22 December, Kimi’s pricing page still directed developers to sales for access. Moonshot said API access and downloadable weights would follow in the coming weeks. Teams budgeting a deployment today can check the available K3.1 Pro rates separately."
+    ],
+    "sources": [
+      {
+        "label": "Moonshot’s announcement",
+        "href": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+      },
+      {
+        "label": "Kimi API availability and prices",
+        "href": "https://platform.kimi.ai/docs/pricing/chat"
+      },
+      {
+        "label": "Kimi K3.1 Pro rates",
+        "href": "/model/moonshotai/kimi-k3.1-pro/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "voxtral-31-live-transcription-speaker-costs",
+    "date": "2026-12-22",
+    "checked": "2026-12-22",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 1,
+    "title": "Voxtral 3.1 can label speakers or detect turns in a live session",
+    "summary": "For 100 hours of calls, live transcription costs $48. Adding speaker labels afterwards can bring the bill to $69.",
+    "paragraphs": [
+      "Mistral opened its Voxtral 3.1 audio models in public preview on 21 December. A voice assistant needs to know when a caller has finished speaking. A meeting transcript needs to show who said what. Mistral’s realtime API returns an error if you enable both features in one session.",
+      "If your assistant needs turn detection, use it live. At $0.008 a minute, 6,000 minutes cost $48. If you also need speaker labels and can retain the recordings, run the audio through Mini Transcribe offline at $0.0035 a minute. That adds $21, bringing transcription to $69 before storage or other services.",
+      "For live meeting captions, choose speaker labels alone and skip the second pass. If nobody needs live text, transcribing the same recordings offline costs $21 with Mini or $24 with Small."
+    ],
+    "sources": [
+      {
+        "label": "Voxtral 3.1 release",
+        "href": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+      },
+      {
+        "label": "Turn detection and speaker labels",
+        "href": "https://docs.mistral.ai/studio/audio/concepts/turns"
+      },
+      {
+        "label": "Mistral API prices",
+        "href": "https://docs.mistral.ai/inference/pricing"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "gpt-ada-voyager-copilot-access",
     "date": "2026-12-21",
     "checked": "2026-12-21",

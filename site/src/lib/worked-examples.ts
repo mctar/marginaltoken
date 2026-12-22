@@ -10,7 +10,7 @@ type MeteredExample = {
 }
 
 // Dated illustrations of specific tariffs, independent of the live text ledger.
-export const featuredExample = 'gemini-helium'
+export const featuredExample = 'claude-opus-56'
 const geminiNote = '/notes/gemini-4-live-translate-audio-pricing/'
 
 function happyWanEdit(plan: string, inputRate: number, outputRate: number): MeteredExample {
@@ -45,6 +45,20 @@ function nanoBananaImages(plan: 'Standard' | 'Batch'): MeteredExample {
 }
 
 export const examples = {
+  'claude-opus-56': {
+    unit: 'tokens',
+    title: 'Claude Opus 5.6 document checks',
+    checked: '2026-12-22',
+    source: '/notes/claude-opus-sonnet-56-cache-costs/',
+    detail: 'Assume 100 teams each check ten documents. Each team caches a 10,000-token rulebook once and reuses it nine times within five minutes.',
+    boundary: 'Standard Claude API rates. Each document adds 1,000 input and 500 billed output tokens. Without caching, the default workload costs $54.',
+    meters: [
+      { label: 'Five-minute cache write tokens', quantity: 1_000_000, per: 1_000_000, usd: 5 },
+      { label: 'Cache read tokens', quantity: 9_000_000, per: 1_000_000, usd: 0.2 },
+      { label: 'Uncached input tokens', quantity: 1_000_000, per: 1_000_000, usd: 4 },
+      { label: 'Billed output tokens', quantity: 500_000, per: 1_000_000, usd: 20 },
+    ],
+  },
   'gemini-helium': {
     unit: 'tokens',
     title: 'Gemini Helium PDF processing',

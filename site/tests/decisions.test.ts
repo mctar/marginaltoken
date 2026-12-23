@@ -110,3 +110,26 @@ test('Kimi API successor without downloadable weights leaves K3 on the open shel
   const d: DecisionsFeed={...feed,models:[{key:k3.key,weights:{...feed.models[0].weights!,repository:k3.huggingFaceId!}}]}
   assert.equal(openShortlist([k3,pro],d).find(m=>m.provider==='moonshotai')?.key,k3.key)
 })
+
+test('the GLM open slot prefers verified 5.4 and keeps 5.3 as its first fallback', () => {
+  const versions = ['5.2', '5.3', '5.4'].map(version => ({
+    ...model,
+    key: 'z-ai/glm-' + version,
+    provider: 'z-ai',
+    huggingFaceId: 'zai-org/GLM-' + version,
+  }))
+  const rows = versions.map(m => ({
+    key: m.key,
+    weights: { ...feed.models[0].weights!, repository: m.huggingFaceId },
+  }))
+  const selected = (models: DecisionsFeed['models']) =>
+    openShortlist(versions, { ...feed, models })[0]?.key
+  assert.equal(selected(rows), 'z-ai/glm-5.4')
+  assert.equal(selected(rows.slice(0, 2)), 'z-ai/glm-5.3')
+  assert.equal(selected([...rows.slice(0, 2), {
+    ...rows[2], weights: { ...rows[2].weights, status: 'stale' },
+  }]), 'z-ai/glm-5.3')
+  assert.equal(selected([...rows.slice(0, 2), {
+    ...rows[2], weights: { ...rows[2].weights, repository: 'other/GLM-5.4' },
+  }]), 'z-ai/glm-5.3')
+})

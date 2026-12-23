@@ -3075,19 +3075,42 @@
   {
     "kind": "model",
     "slug": "glm-5-4-coding-plan-access",
-    "title": "GLM-5.4 pricing on Z.ai and Amazon Bedrock",
-    "summary": "A workload with one million fresh input tokens and 100,000 output tokens costs $1.84 on Z.ai or Bedrock Global and $2.02 on Bedrock US. Bedrock also meters cache writes.",
+    "title": "GLM-5.4 weights, license and API pricing on Z.ai and Amazon Bedrock",
+    "summary": "Z.ai released 780 GB of MXFP8 weights and a 1.51 TB BF16 download. A workload costing $1.84 on the direct API gives you a starting point for comparing hosting costs.",
     "date": "2026-11-23",
-    "checked": "2026-12-06",
+    "checked": "2026-12-24",
     "author": "Thordur Arnason",
     "paragraphs": [
+      "Update, 23 December 2026. Z.ai released GLM-5.4 for local deployment. The MXFP8 download contains 780 GB of weights and the BF16 version contains 1.51 TB. Both are public. The vLLM guide shows MXFP8 running across four GB300 GPUs. Allow extra memory for the runtime and the cache as requests get longer.",
+      "For a first comparison, take one million uncached input tokens and 100,000 output tokens. Z.ai charges $1.84. At 10,000 such workloads a month, that is $18,400. Compare that with the full monthly cost of a deployment that can finish the same work on time, including idle capacity, power and operations.",
+      "The GLM-5.4 License requires you to keep the copyright and permission notices with copies. If you or an affiliate operate a model-as-a-service business and combined group revenue exceeds $1 billion in any consecutive 12 months, you must pass Z.ai’s security review before commercial use. The license excludes certain embedded features and simple request relays from its service definition.",
       "Z.ai introduced GLM-5.4 on 23 November through its Coding Plan, ZCode and Z.ai Chat. The release pairs coding with visual input. Z.ai reported better coding and vision results and described cases where the model spent too long reasoning.",
-      "Update, 2 December. Z.ai now lists glm-5.4 on its direct API at $1.40 per million uncached input tokens, $0.26 per million cached input tokens and $4.40 per million output tokens. It lists cache storage as temporarily free. GLM-5.3 has the same posted token rates. For one million uncached input tokens and 100,000 output tokens, either model costs $1.84.",
-      "Try the same set of coding tasks on both versions and total the tokens consumed through the last retry. The cost per accepted fix will show whether a change in output length or success rate matters to your bill. Z.ai has announced plans to release weights. As of the 2 December check, we could not verify a downloadable GLM-5.4 checkpoint from the publisher.",
-      "Update, 6 December. AWS opened GLM-5.4 to eligible enterprise customers on 4 December. Its global and US cross-region profiles both accept text. On Bedrock Standard, global.zai.glm-5.4 costs $1.40 per million fresh input tokens and $4.40 per million output tokens. For the US profile, us.zai.glm-5.4, those rates are $1.54 and $4.84. The example above comes to $1.84 globally or $2.024 in the US before rounding. Choose the profile that meets your data residency requirements.",
-      "A 30-minute cache write costs $1.75 per million tokens globally or $1.925 in the US. Reads cost $0.26 or $0.286 respectively. The linked calculator uses Z.ai’s own tariff. The Bedrock release adds a hosted option. As of 6 December, Z.ai’s publisher catalog still has no verified GLM-5.4 weight download."
+      "Update, 2 December. Z.ai now lists glm-5.4 on its direct API at $1.40 per million uncached input tokens, $0.26 per million cached input tokens and $4.40 per million output tokens. It lists cache storage as temporarily free. GLM-5.3 has the same posted token rates. The same workload therefore costs $1.84 on either version.",
+      "Try the same set of coding tasks on both versions and total the tokens consumed through the last retry. The cost per accepted fix will show whether a change in output length or success rate matters to your bill.",
+      "Update, 6 December. AWS opened GLM-5.4 to eligible enterprise customers on 4 December. Its global and US cross-region profiles both accept text. On Bedrock Standard, global.zai.glm-5.4 costs $1.40 per million fresh input tokens and $4.40 per million output tokens. For the US profile, us.zai.glm-5.4, those rates are $1.54 and $4.84. The same workload costs $1.84 globally or $2.02 in the US, rounded to the nearest cent. Choose the profile that meets your data residency requirements.",
+      "A 30-minute cache write costs $1.75 per million tokens globally or $1.925 in the US. Reads cost $0.26 or $0.286 respectively. The linked calculator uses Z.ai’s own tariff."
     ],
     "sources": [
+      {
+        "label": "GLM-5.4 MXFP8 weights",
+        "href": "https://huggingface.co/zai-org/GLM-5.4"
+      },
+      {
+        "label": "GLM-5.4 BF16 weights",
+        "href": "https://huggingface.co/zai-org/GLM-5.4-BF16"
+      },
+      {
+        "label": "GLM-5.4 License, 23 December",
+        "href": "https://huggingface.co/zai-org/GLM-5.4/blob/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/LICENSE"
+      },
+      {
+        "label": "vLLM deployment guide",
+        "href": "https://recipes.vllm.ai/zai-org/GLM-5.4"
+      },
+      {
+        "label": "Compare hosting costs in Rent vs Run",
+        "href": "/infrastructure/"
+      },
       {
         "label": "Z.ai release announcement, 23 November",
         "href": "https://z.ai/blog/glm-5.4"
@@ -3103,10 +3126,6 @@
       {
         "label": "Z.ai Chat Completions API",
         "href": "https://docs.z.ai/api-reference/llm/chat-completion"
-      },
-      {
-        "label": "Z.ai publisher model repositories",
-        "href": "https://huggingface.co/zai-org/models"
       },
       {
         "label": "AWS availability announcement, 4 December",

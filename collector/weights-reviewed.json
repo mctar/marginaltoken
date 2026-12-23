@@ -151,6 +151,31 @@
         "href": "https://huggingface.co/tencent/Hy4-FP8"
       },
       "caveat": "Full Hy4 is a different checkpoint from Hy4 flash and Hy4 preview. The eight-way serving examples do not establish a GPU model or universal memory minimum. Measure runtime memory, context, concurrency and throughput, and include idle capacity and operations in cost comparisons. Hosted API offers are separately priced."
+    },
+    "zai-org/GLM-5.4": {
+      "reviewedAt": "2026-12-24",
+      "licenseId": "other",
+      "licenseName": "GLM-5.4 License",
+      "licenseFile": "LICENSE",
+      "licenseSha256": "12802fe4b47b1bf247a923efa228ae1ccff067430685800e29c5690aa0eb8c04",
+      "revision": "e123c583d8cea643b7fec941d9b4b925a4ca4c2b",
+      "licenseSource": "https://huggingface.co/zai-org/GLM-5.4/blob/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/LICENSE",
+      "licenseSummary": "The GLM-5.4 License requires you to keep the copyright and permission notices with copies. If you or an affiliate operate a model-as-a-service business and combined group revenue exceeds $1 billion in any consecutive 12 months, you must pass Z.ai’s security review before commercial use. The license excludes certain embedded features and simple request relays from its service definition.",
+      "availability": "Z.ai released two public downloads on 23 December 2026. The 282 weight files in each checkpoint total 780 GB for MXFP8 or 1.51 TB for BF16.",
+      "configurations": [
+        {
+          "precision": "MXFP8 · vLLM example",
+          "hardware": "4 × GB300, tensor parallelism 4"
+        }
+      ],
+      "deploymentSource": "https://huggingface.co/zai-org/GLM-5.4/blob/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/README.md#serve-glm-54-locally",
+      "additionalTerms": {
+        "label": "vLLM deployment guide",
+        "href": "https://recipes.vllm.ai/zai-org/GLM-5.4"
+      },
+      "bf16Repository": "zai-org/GLM-5.4-BF16",
+      "weightsRepository": "zai-org/GLM-5.4",
+      "caveat": "File sizes describe storage. Budget additional GPU memory for the runtime, working buffers and the KV cache. The vLLM guide shows one possible configuration. Measure throughput at your own context length and concurrency."
     }
   },
   "modelMappings": {

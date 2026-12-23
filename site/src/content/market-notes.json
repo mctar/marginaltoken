@@ -1,6 +1,113 @@
 [
   {
     "kind": "standalone",
+    "slug": "nvidia-dory-2-4b-cost-per-solved-task",
+    "date": "2026-12-23",
+    "checked": "2026-12-23",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "NVIDIA Dory 2.0 4B can cost less per solved task with two passes",
+    "summary": "NVIDIA estimates that a second pass lowered the cost per correct answer on 10 of 13 benchmarks. Four passes beat the single-pass cost on just six.",
+    "paragraphs": [
+      "NVIDIA released Nemotron Labs Dory 2.0 4B on 22 December. You can choose how many times it runs the same group of layers for each token. More passes take more work per token, but the model can finish in fewer tokens or get more answers right.",
+      "What matters is the cost of every attempt divided by the number that pass. Suppose a batch costs $10 and solves 50 tasks. That is 20 cents per solution. If a second pass raises the bill to $12, it must solve more than 60 tasks to beat that price.",
+      "Those figures are illustrative. NVIDIA estimated costs using token counts and its own measurements. To test the trade-off, run the same jobs at one, two and four passes. Keep the acceptance test fixed and include failed attempts in the bill.",
+      "NVIDIA offers BF16, NVFP4 and GGUF downloads under OpenMDW 1.1. The NVFP4 package mixes two weight formats. Its weight files total about 3.5 GB, before runtime and cache memory."
+    ],
+    "sources": [
+      {
+        "label": "NVIDIA’s benchmark results and cost calculation",
+        "href": "https://research.nvidia.com/labs/nemotron/dory2.0/"
+      },
+      {
+        "label": "BF16 model and serving instructions",
+        "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+      },
+      {
+        "label": "NVFP4 weights and precision details",
+        "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4"
+      },
+      {
+        "label": "GGUF download",
+        "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+      },
+      {
+        "label": "Compare cost per successful task",
+        "href": "/compare/?outcomes=1"
+      }
+    ],
+    "featureUntil": "2026-12-24",
+    "featurePriority": 5
+  },
+  {
+    "kind": "standalone",
+    "slug": "minicpm-o-55-realtime-api-tool-calls",
+    "date": "2026-12-23",
+    "checked": "2026-12-23",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "MiniCPM-o 5.5 adds live voice and video tool calls with an opt-in setting",
+    "summary": "To let a voice assistant check a warranty or book an appointment, enable tools before the conversation begins. We found no rate for this model on ModelBest’s global price list.",
+    "paragraphs": [
+      "OpenBMB announced the MiniCPM-o 5.5 API on 23 December. Its global service accepts audio alone or audio with video frames. A caller can keep talking while the application handles a tool request.",
+      "For a support agent that reads a device label and checks a warranty, choose audio with frames and enable function calling when the session starts. ModelBest calls this setting fc_duplex. The default conversation mode cannot call tools, and changing either choice requires a new connection.",
+      "ModelBest’s public global price list did not show a MiniCPM-o 5.5 rate when we checked on 23 December. For a pilot, log session length, frames sent, speech returned and external lookups. Divide the actual bill by cases resolved. OpenBMB announced API access. We could not verify a downloadable 5.5 checkpoint."
+    ],
+    "sources": [
+      {
+        "label": "OpenBMB release announcement",
+        "href": "https://github.com/OpenBMB/MiniCPM-o"
+      },
+      {
+        "label": "ModelBest realtime protocol",
+        "href": "https://platform.modelbest.ai/console/docs/api/o5_5"
+      },
+      {
+        "label": "ModelBest global price list",
+        "href": "https://platform.modelbest.ai/console/docs/models"
+      },
+      {
+        "label": "How Gemini Live bills audio and video",
+        "href": "/notes/gemini-4-live-translate-audio-pricing/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "seedance-26-flash-byteplus-video-discount",
+    "date": "2026-12-23",
+    "checked": "2026-12-23",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 1,
+    "title": "BytePlus cuts Seedance 2.6 Flash launch prices by 20%",
+    "summary": "The same 720p workload gets two different January deadlines. Individual accounts lose the discount more than two weeks before enterprise accounts.",
+    "paragraphs": [
+      "BytePlus began discounting Dreamina Seedance 2.6 Flash on 22 December at 21:00 UTC+8. The offer covers 480p, 720p and 1080p. It ends at midnight at the close of 14 January 2027 for individuals and 31 January for enterprises, both in UTC+8.",
+      "For 720p without video input, the list price is $4.70 per million video tokens. The discount brings it to $3.76. A batch that uses 10 million tokens costs $37.60 during the offer and $47 afterwards.",
+      "With a video reference, the discounted 720p rate falls to $2.24 per million tokens. The reference also adds tokens, so a lower rate can still produce a larger bill. Compare the token counts for the same finished clip.",
+      "These are direct BytePlus prices for dreamina-seedance-2-6-flash-261215. The standard Seedance 2.6 model and third-party hosts have their own prices."
+    ],
+    "sources": [
+      {
+        "label": "BytePlus video pricing and offer dates",
+        "href": "https://ai.byteplus.com/ark/region%3Aap-southeast-1/docs/model-pricing?lang=en"
+      },
+      {
+        "label": "ModelArk release list",
+        "href": "https://ai.byteplus.com/ark/region%3Aap-southeast-1/docs/model-release-announcement?lang=en"
+      },
+      {
+        "label": "Seedance generation and editing guide",
+        "href": "https://ai.byteplus.com/ark/region%3Aap-southeast-1/docs/seedance-2-5-and-2-6?lang=en"
+      },
+      {
+        "label": "Compare EvoLink’s standard Seedance 2.6 rates",
+        "href": "/notes/seedance-26-evolink-reference-video-cost/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "claude-opus-sonnet-56-cache-costs",
     "date": "2026-12-22",
     "checked": "2026-12-22",

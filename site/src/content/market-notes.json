@@ -1,6 +1,116 @@
 [
   {
     "kind": "standalone",
+    "slug": "tencent-hy41-flash-openrouter-prices-weights",
+    "date": "2026-12-24",
+    "checked": "2026-12-24",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "Tencent Hy4.1 flash costs twice as much on one OpenRouter route as on another",
+    "summary": "The same text workload costs $9.81 through Tencent’s discounted endpoint and $19.62 through DeepInfra. Tencent also released two downloads.",
+    "paragraphs": [
+      "Tencent released Hy4.1 flash on 24 December. It takes text and images and returns text. On OpenRouter, the model ID tencent/hy4.1-flash alone does not tell you what you’ll pay.",
+      "For every million tokens, Tencent’s endpoint lists $0.035 for uncached input and $0.1405 for output, with a 50% discount already applied. DeepInfra lists $0.07 and $0.281. Across 200 million uncached text input tokens and 20 million billed output tokens, that comes to $9.81 versus $19.62. Check which provider handled the requests before projecting next month’s bill.",
+      "For local deployment, the weight files total about 441 GB in the original download and 215 GB in INT4. Allow extra memory for the runtime and cache. Model service providers should check the separate licensing conditions in section 10 of the Tencent Hy License 1.0."
+    ],
+    "sources": [
+      {
+        "label": "OpenRouter provider prices",
+        "href": "https://openrouter.ai/tencent/hy4.1-flash/providers"
+      },
+      {
+        "label": "Tencent model card and deployment instructions",
+        "href": "https://huggingface.co/tencent/Hy4.1-flash"
+      },
+      {
+        "label": "Original weight files",
+        "href": "https://huggingface.co/tencent/Hy4.1-flash/tree/main"
+      },
+      {
+        "label": "INT4 weight files",
+        "href": "https://huggingface.co/tencent/Hy4.1-flash-INT4/tree/main"
+      },
+      {
+        "label": "Tencent Hy License 1.0",
+        "href": "https://huggingface.co/tencent/Hy4.1-flash/blob/main/LICENSE"
+      },
+      {
+        "label": "Compare hosted and local costs",
+        "href": "/infrastructure/"
+      }
+    ],
+    "featureUntil": "2026-12-25",
+    "featurePriority": 5
+  },
+  {
+    "kind": "standalone",
+    "slug": "sensenova-decision-4b-gguf-two-files",
+    "date": "2026-12-24",
+    "checked": "2026-12-24",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "SenseNova Decision 4B needs two files even for text-only requests",
+    "summary": "The Q4 download comes to 3.44 GB once you include the vision projector. The same projector works with Q8.",
+    "paragraphs": [
+      "SenseNova released Decision 4B on 23 December and added two smaller GGUF versions on 24 December. Give it a question and a set of possible answers and it can return a probability for each choice. For example, a support team could use those scores to route tickets and send uncertain cases to a person.",
+      "The Q4 model file takes up 2.76 GB. SenseNova’s command-line tool also requires a 0.67 GB vision projector, even when there are no images. Using the exact file sizes, that puts Q4 at 3.44 GB and Q8 at 5.17 GB. Keep one copy of the projector and both versions fit in 7.94 GB on disk.",
+      "The weights carry an Apache 2.0 license. Before choosing a machine, measure peak memory with real requests. The download sizes only tell you how much storage to reserve."
+    ],
+    "sources": [
+      {
+        "label": "SenseNova release dates and output formats",
+        "href": "https://huggingface.co/sensenova/SenseNova-Decision-4B"
+      },
+      {
+        "label": "Q4 and the two-file command",
+        "href": "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF-Q4"
+      },
+      {
+        "label": "Q8 and the shared projector",
+        "href": "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF-Q8"
+      },
+      {
+        "label": "SenseNova inference code",
+        "href": "https://github.com/OpenSenseNova/SenseNova-Decision/tree/6320962c3725325120cf174a84d2b77f2eb7ddbe"
+      },
+      {
+        "label": "Compare deployment costs",
+        "href": "/infrastructure/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "midjourney-v82-cuddler-four-images-launch-pricing",
+    "date": "2026-12-24",
+    "checked": "2026-12-24",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 1,
+    "title": "Midjourney V8.2 on Cuddler bills four images per request",
+    "summary": "Cuddler’s half-price launch offer covers up to 100 jobs per organisation each UTC day. Existing customers may need to ask for access.",
+    "paragraphs": [
+      "Cuddler added Midjourney V8.2 on 23 December through BeatAPI, an independent intermediary. Each successful request returns four images. Reference images cost nothing extra. If the job fails to deliver all four, Cuddler charges nothing.",
+      "At 1K, the launch price is $0.06 per job and the standard price is $0.12. At 2K the rates are $0.0825 and $0.165. The offer runs from 23 December at 03:00 UTC through 30 December at 23:59 UTC, while the promotional budget lasts.",
+      "Suppose your organisation runs 120 successful 1K jobs in one UTC day. With the full daily allowance, the first 100 cost $6 and the remaining 20 cost $2.40. That buys 480 images for $8.40. Keep just one per job and each keeper costs seven cents.",
+      "Existing organisations can request early access. Waiting for automatic activation could mean missing the offer."
+    ],
+    "sources": [
+      {
+        "label": "Cuddler launch terms and access timing",
+        "href": "https://platform.cuddler.ai/docs/changelog#2026-12-23-midjourney-v82"
+      },
+      {
+        "label": "Midjourney V8.2 pricing on Cuddler",
+        "href": "https://platform.cuddler.ai/models/midjourney-v8.2"
+      },
+      {
+        "label": "Cuddler billing rules",
+        "href": "https://platform.cuddler.ai/docs/pricing-and-billing"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "nvidia-dory-2-4b-cost-per-solved-task",
     "date": "2026-12-23",
     "checked": "2026-12-23",

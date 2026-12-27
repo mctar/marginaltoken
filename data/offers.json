@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T16:01:39Z",
+  "generatedAt": "2026-12-27T17:01:36Z",
   "asOf": "2026-12-27",
   "source": "multi-source",
   "sources": [
@@ -2134,6 +2134,7 @@
           "supportedParameters": [
             "include_reasoning",
             "max_tokens",
+            "parallel_tool_calls",
             "reasoning",
             "reasoning_effort",
             "response_format",
@@ -3894,6 +3895,7 @@
           "supportedParameters": [
             "include_reasoning",
             "max_tokens",
+            "parallel_tool_calls",
             "reasoning",
             "reasoning_effort",
             "response_format",
@@ -8856,6 +8858,7 @@
             "logit_bias",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -16593,14 +16596,14 @@
           "supportsTools": true,
           "supportsStructuredOutput": true,
           "input_mtok": {
-            "min": 0.034,
+            "min": 0.031,
             "max": 0.7,
-            "spreadPct": 1958.82
+            "spreadPct": 2158.06
           },
           "output_mtok": {
-            "min": 0.2,
+            "min": 0.185,
             "max": 2.8,
-            "spreadPct": 1300.0
+            "spreadPct": 1413.51
           },
           "maxOutputTokens": 943718
         },
@@ -16715,8 +16718,8 @@
           "tag": "morph/fp8",
           "source": "openrouter-endpoints",
           "sourceUrl": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-20261214/endpoints",
-          "input_mtok": 0.034,
-          "output_mtok": 0.201,
+          "input_mtok": 0.031,
+          "output_mtok": 0.185,
           "context": 1048576,
           "supportedParameters": [
             "frequency_penalty",
@@ -19606,14 +19609,14 @@
           "supportsTools": true,
           "supportsStructuredOutput": true,
           "input_mtok": {
-            "min": 0.034,
+            "min": 0.031,
             "max": 0.7,
-            "spreadPct": 1958.82
+            "spreadPct": 2158.06
           },
           "output_mtok": {
-            "min": 0.2,
+            "min": 0.185,
             "max": 2.8,
-            "spreadPct": 1300.0
+            "spreadPct": 1413.51
           },
           "maxOutputTokens": 943718
         },
@@ -19728,8 +19731,8 @@
           "tag": "morph/fp8",
           "source": "openrouter-endpoints",
           "sourceUrl": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-20261214/endpoints",
-          "input_mtok": 0.034,
-          "output_mtok": 0.201,
+          "input_mtok": 0.031,
+          "output_mtok": 0.185,
           "context": 1048576,
           "supportedParameters": [
             "frequency_penalty",
@@ -26660,6 +26663,7 @@
             "logit_bias",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "repetition_penalty",
             "response_format",
@@ -33977,6 +33981,7 @@
             "logit_bias",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -34013,6 +34018,7 @@
             "logprobs",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -36822,6 +36828,7 @@
             "include_reasoning",
             "logprobs",
             "max_tokens",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -40883,14 +40890,14 @@
           "supportsTools": true,
           "supportsStructuredOutput": true,
           "input_mtok": {
-            "min": 1.03,
+            "min": 0.882,
             "max": 2.0,
-            "spreadPct": 94.17
+            "spreadPct": 126.76
           },
           "output_mtok": {
-            "min": 5.705,
+            "min": 5.561,
             "max": 10.0,
-            "spreadPct": 75.28
+            "spreadPct": 79.82
           },
           "maxOutputTokens": 943718
         },
@@ -41227,6 +41234,45 @@
           "configurationKey": "cfg-8c10b2188d2b6acf"
         },
         {
+          "venue": "Morph",
+          "tag": "morph/fp8",
+          "source": "openrouter-endpoints",
+          "sourceUrl": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro-20261023/endpoints",
+          "input_mtok": 0.882,
+          "output_mtok": 5.561,
+          "context": 1048576,
+          "supportedParameters": [
+            "frequency_penalty",
+            "include_reasoning",
+            "logit_bias",
+            "logprobs",
+            "max_tokens",
+            "min_p",
+            "parallel_tool_calls",
+            "presence_penalty",
+            "reasoning",
+            "reasoning_effort",
+            "repetition_penalty",
+            "response_format",
+            "seed",
+            "stop",
+            "structured_outputs",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_k",
+            "top_logprobs",
+            "top_p"
+          ],
+          "supportsReasoning": true,
+          "supportsTools": true,
+          "supportsStructuredOutput": true,
+          "cached_input_mtok": 0.106,
+          "quantization": "fp8",
+          "maxOutputTokens": 943718,
+          "configurationKey": "cfg-a02d15f908e4affa"
+        },
+        {
           "venue": "Fireworks",
           "tag": "fireworks/spot",
           "source": "openrouter-endpoints",
@@ -41262,45 +41308,6 @@
           "quantization": "unknown",
           "maxOutputTokens": 943718,
           "configurationKey": "cfg-ab8023d80ea58d8f"
-        },
-        {
-          "venue": "Morph",
-          "tag": "morph/fp8",
-          "source": "openrouter-endpoints",
-          "sourceUrl": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro-20261023/endpoints",
-          "input_mtok": 1.03,
-          "output_mtok": 5.705,
-          "context": 1048576,
-          "supportedParameters": [
-            "frequency_penalty",
-            "include_reasoning",
-            "logit_bias",
-            "logprobs",
-            "max_tokens",
-            "min_p",
-            "parallel_tool_calls",
-            "presence_penalty",
-            "reasoning",
-            "reasoning_effort",
-            "repetition_penalty",
-            "response_format",
-            "seed",
-            "stop",
-            "structured_outputs",
-            "temperature",
-            "tool_choice",
-            "tools",
-            "top_k",
-            "top_logprobs",
-            "top_p"
-          ],
-          "supportsReasoning": true,
-          "supportsTools": true,
-          "supportsStructuredOutput": true,
-          "cached_input_mtok": 0.109,
-          "quantization": "fp8",
-          "maxOutputTokens": 943718,
-          "configurationKey": "cfg-a02d15f908e4affa"
         },
         {
           "venue": "Sail Research",
@@ -42802,14 +42809,14 @@
           "supportsTools": true,
           "supportsStructuredOutput": true,
           "input_mtok": {
-            "min": 1.03,
+            "min": 0.882,
             "max": 2.0,
-            "spreadPct": 94.17
+            "spreadPct": 126.76
           },
           "output_mtok": {
-            "min": 5.705,
+            "min": 5.561,
             "max": 10.0,
-            "spreadPct": 75.28
+            "spreadPct": 79.82
           },
           "maxOutputTokens": 943718
         },
@@ -43146,6 +43153,45 @@
           "configurationKey": "cfg-8c10b2188d2b6acf"
         },
         {
+          "venue": "Morph",
+          "tag": "morph/fp8",
+          "source": "openrouter-endpoints",
+          "sourceUrl": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro-20261023/endpoints",
+          "input_mtok": 0.882,
+          "output_mtok": 5.561,
+          "context": 1048576,
+          "supportedParameters": [
+            "frequency_penalty",
+            "include_reasoning",
+            "logit_bias",
+            "logprobs",
+            "max_tokens",
+            "min_p",
+            "parallel_tool_calls",
+            "presence_penalty",
+            "reasoning",
+            "reasoning_effort",
+            "repetition_penalty",
+            "response_format",
+            "seed",
+            "stop",
+            "structured_outputs",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_k",
+            "top_logprobs",
+            "top_p"
+          ],
+          "supportsReasoning": true,
+          "supportsTools": true,
+          "supportsStructuredOutput": true,
+          "cached_input_mtok": 0.106,
+          "quantization": "fp8",
+          "maxOutputTokens": 943718,
+          "configurationKey": "cfg-a02d15f908e4affa"
+        },
+        {
           "venue": "Fireworks",
           "tag": "fireworks/spot",
           "source": "openrouter-endpoints",
@@ -43181,45 +43227,6 @@
           "quantization": "unknown",
           "maxOutputTokens": 943718,
           "configurationKey": "cfg-ab8023d80ea58d8f"
-        },
-        {
-          "venue": "Morph",
-          "tag": "morph/fp8",
-          "source": "openrouter-endpoints",
-          "sourceUrl": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro-20261023/endpoints",
-          "input_mtok": 1.03,
-          "output_mtok": 5.705,
-          "context": 1048576,
-          "supportedParameters": [
-            "frequency_penalty",
-            "include_reasoning",
-            "logit_bias",
-            "logprobs",
-            "max_tokens",
-            "min_p",
-            "parallel_tool_calls",
-            "presence_penalty",
-            "reasoning",
-            "reasoning_effort",
-            "repetition_penalty",
-            "response_format",
-            "seed",
-            "stop",
-            "structured_outputs",
-            "temperature",
-            "tool_choice",
-            "tools",
-            "top_k",
-            "top_logprobs",
-            "top_p"
-          ],
-          "supportsReasoning": true,
-          "supportsTools": true,
-          "supportsStructuredOutput": true,
-          "cached_input_mtok": 0.109,
-          "quantization": "fp8",
-          "maxOutputTokens": 943718,
-          "configurationKey": "cfg-a02d15f908e4affa"
         },
         {
           "venue": "Sail Research",
@@ -48521,6 +48528,7 @@
           "supportedParameters": [
             "include_reasoning",
             "max_tokens",
+            "parallel_tool_calls",
             "reasoning",
             "reasoning_effort",
             "response_format",
@@ -56964,6 +56972,7 @@
             "logit_bias",
             "logprobs",
             "max_tokens",
+            "parallel_tool_calls",
             "presence_penalty",
             "repetition_penalty",
             "response_format",
@@ -71790,6 +71799,7 @@
             "logprobs",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -71828,6 +71838,7 @@
             "logprobs",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -71864,6 +71875,7 @@
             "include_reasoning",
             "logit_bias",
             "max_tokens",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -71898,6 +71910,7 @@
             "logprobs",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -71935,6 +71948,7 @@
             "logit_bias",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -71969,6 +71983,7 @@
             "include_reasoning",
             "logprobs",
             "max_tokens",
+            "parallel_tool_calls",
             "reasoning",
             "reasoning_effort",
             "response_format",
@@ -72001,6 +72016,7 @@
             "logit_bias",
             "logprobs",
             "max_tokens",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -72035,6 +72051,7 @@
             "include_reasoning",
             "logprobs",
             "max_tokens",
+            "parallel_tool_calls",
             "reasoning",
             "reasoning_effort",
             "response_format",
@@ -72069,6 +72086,7 @@
             "logprobs",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -72107,6 +72125,7 @@
             "logprobs",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -72325,6 +72344,7 @@
             "logprobs",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -72363,6 +72383,7 @@
             "logprobs",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -72399,6 +72420,7 @@
             "include_reasoning",
             "logit_bias",
             "max_tokens",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -72433,6 +72455,7 @@
             "logprobs",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -72470,6 +72493,7 @@
             "logit_bias",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -72504,6 +72528,7 @@
             "include_reasoning",
             "logprobs",
             "max_tokens",
+            "parallel_tool_calls",
             "reasoning",
             "reasoning_effort",
             "response_format",
@@ -72536,6 +72561,7 @@
             "logit_bias",
             "logprobs",
             "max_tokens",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -72570,6 +72596,7 @@
             "include_reasoning",
             "logprobs",
             "max_tokens",
+            "parallel_tool_calls",
             "reasoning",
             "reasoning_effort",
             "response_format",
@@ -72604,6 +72631,7 @@
             "logprobs",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -72642,6 +72670,7 @@
             "logprobs",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -74623,6 +74652,7 @@
             "frequency_penalty",
             "include_reasoning",
             "max_tokens",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "repetition_penalty",
@@ -74657,6 +74687,7 @@
             "logit_bias",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "repetition_penalty",
@@ -74690,6 +74721,7 @@
             "frequency_penalty",
             "include_reasoning",
             "max_tokens",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "response_format",
@@ -74721,6 +74753,7 @@
             "include_reasoning",
             "logprobs",
             "max_tokens",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "response_format",
@@ -76282,6 +76315,29 @@
           "maxOutputTokens": 262144
         },
         {
+          "key": "cfg-a79fc62573610066",
+          "confidence": "nominal",
+          "comparable": false,
+          "offerCount": 1,
+          "venueCount": 1,
+          "quantization": "undisclosed",
+          "context": 1048576,
+          "supportsReasoning": true,
+          "supportsTools": true,
+          "supportsStructuredOutput": true,
+          "input_mtok": {
+            "min": 0.7,
+            "max": 0.7,
+            "spreadPct": 0.0
+          },
+          "output_mtok": {
+            "min": 2.2,
+            "max": 2.2,
+            "spreadPct": 0.0
+          },
+          "maxOutputTokens": 262144
+        },
+        {
           "key": "cfg-b0c26f4abe834a0e",
           "confidence": "declared",
           "comparable": false,
@@ -76371,29 +76427,6 @@
             "spreadPct": 139.13
           },
           "maxOutputTokens": 131072
-        },
-        {
-          "key": "cfg-d0570a71863e10a1",
-          "confidence": "nominal",
-          "comparable": false,
-          "offerCount": 1,
-          "venueCount": 1,
-          "quantization": "undisclosed",
-          "context": 262144,
-          "supportsReasoning": true,
-          "supportsTools": true,
-          "supportsStructuredOutput": true,
-          "input_mtok": {
-            "min": 0.7,
-            "max": 0.7,
-            "spreadPct": 0.0
-          },
-          "output_mtok": {
-            "min": 2.2,
-            "max": 2.2,
-            "spreadPct": 0.0
-          },
-          "maxOutputTokens": 235929
         },
         {
           "key": "cfg-d950d8077709b2c4",
@@ -76699,7 +76732,7 @@
           "sourceUrl": "https://openrouter.ai/api/v1/models/z-ai/glm-5.2-20260616/endpoints",
           "input_mtok": 0.7,
           "output_mtok": 2.2,
-          "context": 262144,
+          "context": 1048576,
           "supportedParameters": [
             "include_reasoning",
             "logprobs",
@@ -76720,8 +76753,8 @@
           "supportsStructuredOutput": true,
           "cached_input_mtok": 0.105,
           "quantization": "unknown",
-          "maxOutputTokens": 235929,
-          "configurationKey": "cfg-d0570a71863e10a1"
+          "maxOutputTokens": 262144,
+          "configurationKey": "cfg-a79fc62573610066"
         },
         {
           "venue": "Featherless",

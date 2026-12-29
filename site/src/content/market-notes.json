@@ -1,6 +1,43 @@
 [
   {
     "kind": "standalone",
+    "slug": "magi-2-weights-hardware-commercial-license",
+    "date": "2026-12-29",
+    "checked": "2026-12-29",
+    "author": "Thordur Arnason",
+    "title": "MAGI-2 needs about a terabyte of downloads and a separate commercial license",
+    "summary": "Sand AI’s video model generates sound and pictures together. Its reference setup uses eight GPUs, and the license covers what you do with the finished clip.",
+    "paragraphs": [
+      "Sand AI uploaded the MAGI-2 weights on 28 December. The downloadable model generates 540p or 720p video with stereo audio. You can start with a text prompt, a first frame or a mix of reference images, video and sound.",
+      "The transformer alone takes about 965 GB on disk. Add the text encoder, video decoder and two other components in Sand AI’s setup guide and the download comes to roughly 1.02 TB. Sand AI reports peak memory use of about 195 GB on the busiest GPU in its eight-GPU BF16 setup.",
+      "For a rental estimate, suppose you book all eight GPUs for two hours and keep 20 clips. That is 16 GPU-hours, or 0.8 GPU-hours per keeper. At an assumed $5 per GPU-hour, each usable clip costs $4 in compute before storage and licensing.",
+      "The MAGI Model Community License dated 29 December requires a separate written agreement and express authorization for commercial use of the model or its output. There is no minimum revenue threshold. Even a free customer trial can count. Check the terms before committing to a rental."
+    ],
+    "sources": [
+      {
+        "label": "Sand AI model files and dependencies",
+        "href": "https://huggingface.co/sand-ai/MAGI-2"
+      },
+      {
+        "label": "Weight upload history",
+        "href": "https://huggingface.co/sand-ai/MAGI-2/commits/main"
+      },
+      {
+        "label": "Sand AI inference setup and memory measurements",
+        "href": "https://github.com/SandAI-org/MAGI-2"
+      },
+      {
+        "label": "MAGI Model Community License, sections I and III",
+        "href": "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE"
+      },
+      {
+        "label": "Compare a hosted offer with your own deployment in Rent vs Run",
+        "href": "/infrastructure/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "mindlab-macaron-venti-max-ultra-qwencloud-prices",
     "date": "2026-12-26",
     "checked": "2026-12-26",
@@ -355,28 +392,37 @@
     "kind": "standalone",
     "slug": "kimi-k32-flash-api-pricing-access",
     "date": "2026-12-22",
-    "checked": "2026-12-22",
+    "checked": "2026-12-29",
     "author": "Thordur Arnason",
     "sameDayPriority": 2,
-    "title": "Kimi K3.2 Flash reaches Kimi apps ahead of its public API",
-    "summary": "Moonshot has posted a price for Flash. Developers still need to check whether they can use it outside Kimi’s own products.",
+    "title": "Kimi K3.2 Flash now has pay-as-you-go API access",
+    "summary": "Moonshot documents flat rates across the full one-million-token context window. Vercel and OpenRouter offer separate routes.",
     "paragraphs": [
-      "Moonshot began rolling out Kimi K3.2 Flash on 22 December across Kimi.com, the mobile apps, Kimi Work and Kimi Code. The model accepts images and video and has a one-million-token context window.",
-      "The published rates for kimi-k3.2-flash are $0.30 per million uncached input tokens, $0.006 for cached reads and $1.20 for output. Ten million uncached input tokens and one million output tokens would cost $4.20 before any cache writes. Kimi lists five-minute writes at $0.30 per million tokens and one-hour writes at $0.60.",
-      "That is a planning estimate. On 22 December, Kimi’s pricing page still directed developers to sales for access. Moonshot said API access and downloadable weights would follow in the coming weeks. Teams budgeting a deployment today can check the available K3.1 Pro rates separately."
+      "Moonshot began rolling out Kimi K3.2 Flash in its own products on 22 December. At launch, the pricing page directed developers to sales. As of 29 December, Moonshot’s guide explains how to use kimi-k3.2-flash with a funded API account. It accepts text, images and video.",
+      "The direct API charges $0.30 per million uncached input tokens, $0.006 for cached reads and $1.20 for output across the full context window. Cache writes cost $0.30 per million tokens for five minutes or $0.60 for an hour.",
+      "Ten million fresh input tokens and one million output tokens cost $4.20. If eight million input tokens instead hit an existing cache, the bill falls to about $1.85 before any writes. Check how much of the prompt actually gets reused.",
+      "Vercel announced AI Gateway access on 25 December. The linked OpenRouter quote is another hosted option. Check which service bills your account before applying Moonshot’s cache rates. We could not verify a downloadable Flash checkpoint on 29 December."
     ],
     "sources": [
       {
-        "label": "Moonshot’s announcement",
+        "label": "Moonshot’s launch announcement",
         "href": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
       },
       {
-        "label": "Kimi API availability and prices",
+        "label": "Kimi K3.2 Flash API guide",
+        "href": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+      },
+      {
+        "label": "Moonshot token and cache prices",
         "href": "https://platform.kimi.ai/docs/pricing/chat"
       },
       {
-        "label": "Kimi K3.1 Pro rates",
-        "href": "/model/moonshotai/kimi-k3.1-pro/"
+        "label": "Vercel AI Gateway release",
+        "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway"
+      },
+      {
+        "label": "Kimi K3.2 Flash on OpenRouter",
+        "href": "/model/moonshotai/kimi-k3.2-flash/"
       }
     ]
   },
@@ -6391,40 +6437,30 @@
   {
     "slug": "mercury-3-launch-pricing-migration",
     "date": "2026-10-20",
-    "checked": "2026-11-09",
+    "checked": "2026-12-29",
     "author": "Thordur Arnason",
-    "title": "Mercury 3: launch prices and the Mercury 2 migration deadline",
-    "summary": "OpenRouter’s Mercury routes have ended. Inception still posts direct Mercury 3 pricing, with separate access terms for older models.",
+    "title": "Inception ends Mercury 3 API and dashboard access after 28 December",
+    "summary": "Inception’s shutdown covers API requests, request logs and billing records. The launch prices below are historical.",
     "paragraphs": [
-      "Mercury 3 launched on 19 October at $0.10 per million input tokens and $0.35 per million output tokens, half its regular $0.20/$0.70 rates. Cached input costs $0.01 per million tokens during the offer. No promotion end date is stated on the checked pricing pages.",
-      "Inception has also closed Mercury 2 and 2.5 to new direct customers. Customers with usage before 19 October retain access until 15 November; enterprise agreements are treated separately. That is Inception’s policy, not a confirmed shutdown of every third-party route.",
-      "Budget against both tariffs and test migration before the deadline.",
-      "Update, 9 November. OpenRouter listed 8 November as the expiry date for Mercury 2, 2.5 and 3. Those routes have since disappeared from its model catalog and their endpoint lists are empty.",
-      "Inception still lists the direct API model mercury-3 at $0.10 input, $0.01 cached input and $0.35 output per million tokens under its launch offer. Regular rates are $0.20, $0.02 and $0.70, respectively. A workload with one million uncached input tokens and one million output tokens costs $0.45 at the posted promotional rates or $0.90 at regular rates."
+      "Inception set 28 December 2026 as the last day of service for the Mercury API and the Inception Platform dashboard. Its notice says that after that date requests stop working and customers lose access to submitted data, including request logs, billing history and invoices.",
+      "Check applications and fallback routes for calls to api.inceptionlabs.ai. Updating the model name alone leaves requests going to the same retired service. For cost comparisons, use any saved usage records to price the same workload with a replacement provider.",
+      "When Mercury 3 launched on 19 October, one million uncached input tokens and one million output tokens cost $0.45 at the introductory rates of $0.10 and $0.35. The regular rates would have cost $0.90. Neither figure is an available direct offer today."
     ],
     "sources": [
       {
-        "label": "Inception Mercury 3 launch · 19 October 2026",
+        "label": "Inception’s shutdown timeline and data-access notice",
+        "href": "https://docs.inceptionlabs.ai/support/wind-down"
+      },
+      {
+        "label": "Mercury 3 launch on 19 October",
         "href": "https://www.inceptionlabs.ai/blog/introducing-mercury-3"
       },
       {
-        "label": "Inception current and regular API rates",
+        "label": "Historical Mercury API prices",
         "href": "https://docs.inceptionlabs.ai/get-started/models"
       },
       {
-        "label": "Inception Mercury 2 and 2.5 access terms",
-        "href": "https://www.inceptionlabs.ai/models"
-      },
-      {
-        "label": "OpenRouter Mercury 3 endpoint list",
-        "href": "https://openrouter.ai/api/v1/models/inception/mercury-3/endpoints"
-      },
-      {
-        "label": "Mercury 3 archived quotes",
-        "href": "/model/inception/mercury-3/"
-      },
-      {
-        "label": "Compare other models’ current rates",
+        "label": "Compare current alternatives",
         "href": "/compare/"
       }
     ],

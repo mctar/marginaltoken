@@ -1,5 +1,347 @@
 [
   {
+    "kind": "weekly",
+    "slug": "ai-model-releases-2026-12-21",
+    "date": "2026-12-29",
+    "checked": "2026-12-29",
+    "author": "Thordur Arnason",
+    "periodStart": "2026-12-21",
+    "periodEnd": "2026-12-27",
+    "editionStatus": "complete",
+    "cutoff": "2026-12-29T16:42:00Z",
+    "title": "AI model releases, 21–27 December 2026",
+    "summary": "The same Kimi K3 workload still costs $3,620 more on one route than another. Change the token mix to see when the cheapest route changes. Plus 14 releases and a test of invoice extraction.",
+    "paragraphs": [
+      "Last week we priced 100,000 document extractions on Kimi K3. We checked the same three OpenRouter offers again on 29 December. For 8,000 uncached input tokens and 500 output tokens per document, the monthly bills held at $1,105 with Sail Research, $3,150 with Parasail FP4 and $4,725 with Parasail Fast.",
+      "Input accounts for $3,324 of the $3,620 gap. But Sail Research charges more for output than Parasail FP4. Try 100 input tokens and 1,000 output tokens per request below and the two switch places."
+    ],
+    "modelKeys": [
+      "moonshotai/kimi-k3",
+      "anthropic/claude-opus-5.6",
+      "anthropic/claude-sonnet-5.6",
+      "moonshotai/kimi-k3.2-flash",
+      "z-ai/glm-5.4",
+      "tencent/hy4.1-flash",
+      "google/gemini-3.8-flash"
+    ],
+    "releases": [
+      {
+        "name": "Claude Opus 5.6 and Sonnet 5.6",
+        "date": "2026-12-21",
+        "access": "API",
+        "terms": "Opus $4/$20, Sonnet $2/$10",
+        "implication": "Standard rates held. Reusing a rulebook cuts a sample Opus bill from $54 to $20.80.",
+        "links": [
+          {
+            "label": "Market note",
+            "href": "/notes/claude-opus-sonnet-56-cache-costs/"
+          },
+          {
+            "label": "Source",
+            "href": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          {
+            "label": "Edit the example",
+            "href": "/costs/?example=claude-opus-56"
+          }
+        ]
+      },
+      {
+        "name": "GPT-6.2 Cyber",
+        "date": "2026-12-21",
+        "access": "restricted API",
+        "terms": "Short context $40/$200",
+        "implication": "Organisations need Daybreak Red and model approval.",
+        "links": [
+          {
+            "label": "Source",
+            "href": "https://developers.openai.com/api/docs/models/gpt-6.2-cyber"
+          }
+        ]
+      },
+      {
+        "name": "Voxtral 3.1",
+        "date": "2026-12-21",
+        "access": "public preview",
+        "terms": "Live turn detection $0.008/min",
+        "implication": "For 6,000 minutes, budget $48 live plus $21 for a second, offline Mini pass to label speakers.",
+        "links": [
+          {
+            "label": "Market note",
+            "href": "/notes/voxtral-31-live-transcription-speaker-costs/"
+          },
+          {
+            "label": "Source",
+            "href": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+          }
+        ]
+      },
+      {
+        "name": "ActionMeshV2",
+        "date": "2026-12-21",
+        "access": "weights",
+        "terms": "Noncommercial research license",
+        "implication": "Meta’s model turns video into 3D animation for research use.",
+        "links": [
+          {
+            "label": "Market note",
+            "href": "/notes/actionmesh-v2-animation-research-license/"
+          },
+          {
+            "label": "Source",
+            "href": "https://huggingface.co/facebook/ActionMeshV2"
+          }
+        ]
+      },
+      {
+        "name": "Nemotron Labs Dory 2.0 4B",
+        "date": "2026-12-22",
+        "access": "OpenMDW 1.1",
+        "terms": "BF16 weights",
+        "implication": "NVIDIA announced Dory after its BF16 upload. Count every pass per solved task.",
+        "links": [
+          {
+            "label": "Market note",
+            "href": "/notes/nvidia-dory-2-4b-cost-per-solved-task/"
+          },
+          {
+            "label": "Source",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/"
+          }
+        ]
+      },
+      {
+        "name": "Kimi K3.2 Flash",
+        "date": "2026-12-22",
+        "access": "apps, then gateway",
+        "terms": "Direct $0.30/$1.20, checked 29 Dec",
+        "implication": "Kimi apps came first. Vercel added a hosted route on 25 December. We verified direct pay-as-you-go access after the week closed.",
+        "links": [
+          {
+            "label": "Market note",
+            "href": "/notes/kimi-k32-flash-api-pricing-access/"
+          },
+          {
+            "label": "Source",
+            "href": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+          }
+        ]
+      },
+      {
+        "name": "MiniCPM-o 5.5",
+        "date": "2026-12-23",
+        "access": "realtime API",
+        "terms": "Global rate unverified",
+        "implication": "Enable tool calls when connecting. OpenBMB released the weights on 29 December.",
+        "links": [
+          {
+            "label": "Market note",
+            "href": "/notes/minicpm-o-55-realtime-api-tool-calls/"
+          },
+          {
+            "label": "Source",
+            "href": "https://github.com/OpenBMB/MiniCPM-o"
+          }
+        ]
+      },
+      {
+        "name": "GLM-5.4",
+        "date": "2026-12-23",
+        "access": "custom license",
+        "terms": "MXFP8 and BF16 weights",
+        "implication": "Allow about 780 GB for MXFP8 weights or 1.51 TB for BF16 before runtime memory. Check the service-provider conditions.",
+        "links": [
+          {
+            "label": "Market note",
+            "href": "/notes/glm-5-4-coding-plan-access/"
+          },
+          {
+            "label": "Source",
+            "href": "https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE"
+          }
+        ]
+      },
+      {
+        "name": "SenseNova Decision 4B",
+        "date": "2026-12-23",
+        "access": "Apache 2.0",
+        "terms": "GGUF Q4 and projector",
+        "implication": "The 24 December Q4 package needs the vision projector even for text. Together they take 3.44 GB.",
+        "links": [
+          {
+            "label": "Market note",
+            "href": "/notes/sensenova-decision-4b-gguf-two-files/"
+          },
+          {
+            "label": "Source",
+            "href": "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF-Q4"
+          }
+        ]
+      },
+      {
+        "name": "Hy4.1 flash",
+        "date": "2026-12-24",
+        "access": "routed API and weights",
+        "terms": "Custom license",
+        "implication": "Tencent’s INT4 files take about 215 GB against 441 GB for the original.",
+        "links": [
+          {
+            "label": "Market note",
+            "href": "/notes/tencent-hy41-flash-openrouter-prices-weights/"
+          },
+          {
+            "label": "Source",
+            "href": "https://huggingface.co/tencent/Hy4.1-flash"
+          }
+        ]
+      },
+      {
+        "name": "Ling-3.3-flash",
+        "date": "2026-12-24",
+        "access": "Weight upload",
+        "terms": "53 files, MIT tag",
+        "implication": "53 files total 567 GB before cache memory.",
+        "links": [
+          {
+            "label": "Source",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+          }
+        ]
+      },
+      {
+        "name": "Macaron V1.1 Venti Max and Ultra",
+        "date": "2026-12-25",
+        "access": "QwenCloud Singapore",
+        "terms": "Singapore $4/$20",
+        "implication": "Both cost twice as much as Pro per token.",
+        "links": [
+          {
+            "label": "Market note",
+            "href": "/notes/mindlab-macaron-venti-max-ultra-qwencloud-prices/"
+          },
+          {
+            "label": "Source",
+            "href": "https://docs.qwencloud.com/changelog/models"
+          }
+        ]
+      },
+      {
+        "name": "Stem Fission",
+        "date": "2026-12-26",
+        "access": "Weight upload",
+        "terms": "MIT",
+        "implication": "Meta’s model separates vocals and instruments locally.",
+        "links": [
+          {
+            "label": "Source",
+            "href": "https://huggingface.co/facebook/stem-fission"
+          }
+        ]
+      },
+      {
+        "name": "Duo 1.2 Distill",
+        "date": "2026-12-27",
+        "access": "component upload",
+        "terms": "Requires the causal base",
+        "implication": "The license excludes the EU, UK, South Korea and US.",
+        "links": [
+          {
+            "label": "Source",
+            "href": "https://huggingface.co/inclusionAI/Duo-1.2-distill"
+          },
+          {
+            "label": "License",
+            "href": "https://huggingface.co/inclusionAI/Duo-1.2-distill/raw/main/LICENSE"
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      {
+        "title": "Count correct invoices",
+        "text": "On 29 December we tested 12 synthetic invoices on an NVIDIA GB10 with one retry allowed. Qwen3.5 4B got the invoice number, currency and amount due right on 10 invoices in 14 attempts. The 9B model got all 12 in 13 attempts.",
+        "links": []
+      },
+      {
+        "title": "Include the reviewer’s time",
+        "text": "At an assumed $1 per active compute hour, 4B was cheaper per correct result. Allow 15 seconds of review per invoice at $30 an hour and the sample costs another $1.50 to check. That reverses the ranking. Including compute, each correct result costs 15.0¢ for 4B and 12.5¢ for 9B.",
+        "links": [
+          {
+            "label": "Try your own success rate",
+            "href": "/compare/?outcomes=1"
+          }
+        ]
+      }
+    ],
+    "updates": [
+      {
+        "title": "Step Plan Flash Plus keeps existing auto-renewals at the old price for now",
+        "text": "New purchases and resubscriptions rose from $9.99 to $13.99 monthly on 24 December.",
+        "links": [
+          {
+            "label": "Renewal terms",
+            "href": "/notes/step-plan-flash-plus-renewal-prices/"
+          }
+        ]
+      },
+      {
+        "title": "Gemini 3.8 Flash doubles its standard rates on 1 January 2027",
+        "text": "At $1.50 per million input tokens and $7.50 per million output tokens, ten million fresh input tokens and one million output tokens will cost $22.50, up from $11.25.",
+        "links": [
+          {
+            "label": "Google pricing",
+            "href": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash"
+          }
+        ]
+      },
+      {
+        "title": "Since Sunday, MiniCPM-o 5.5 weights are public",
+        "text": "OpenBMB released the weights under Apache 2.0 on 29 December. The deployment guide recommends disabling tool calls on the 32 GB M5 Mac it tested. With tools enabled, each second of conversation took about 1.25 seconds to process.",
+        "links": [
+          {
+            "label": "Weights",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+          },
+          {
+            "label": "Deployment guide",
+            "href": "https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/3fefd1a011d5807fef61d2b26e163910be9c6ef9/deployment/llama.cpp-omni/minicpmo_5_5_llamacpp_omni.md"
+          }
+        ]
+      }
+    ],
+    "watching": [
+      {
+        "title": "GPT-Ada remains restricted",
+        "text": "Selected Voyager and Copilot customers have access. We found no general API tariff.",
+        "links": [
+          {
+            "label": "Access details",
+            "href": "/notes/gpt-ada-voyager-copilot-access/"
+          }
+        ]
+      }
+    ],
+    "coverage": "Selected releases and file uploads from 21–27 December. Upload dates can precede public access. Later checks and deadlines are dated separately.",
+    "sources": [
+      {
+        "label": "Kimi K3 route prices",
+        "href": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3-20260715/endpoints"
+      },
+      {
+        "label": "Previous weekly review",
+        "href": "/notes/ai-model-releases-2026-12-14/"
+      },
+      {
+        "label": "OpenAI pricing",
+        "href": "https://developers.openai.com/api/docs/pricing"
+      },
+      {
+        "label": "Step Plan pricing",
+        "href": "https://platform.stepfun.ai/docs/en/announcements/flash-plus-pricing-update"
+      }
+    ]
+  },
+  {
     "kind": "standalone",
     "slug": "magi-2-weights-hardware-commercial-license",
     "date": "2026-12-29",

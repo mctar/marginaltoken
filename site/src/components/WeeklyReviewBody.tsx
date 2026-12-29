@@ -1,3 +1,4 @@
+import KimiWeeklyCalculator from './KimiWeeklyCalculator'
 import { useState } from 'react'
 import { shortDate } from '../lib/format'
 import type { EditorialLink, WeeklyReview } from '../lib/market-notes'
@@ -46,6 +47,7 @@ export default function WeeklyReviewBody({ note }: { note: WeeklyReview }) {
   return <>
     <p className="weekly-cutoff"><strong>{note.editionStatus === 'week-so-far' ? 'Week so far' : 'Completed week'}</strong> · Checked through {cutoff}.</p>
     <div className="market-note-body">{note.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
+    {note.slug === 'ai-model-releases-2026-12-21' && <KimiWeeklyCalculator />}
     {note.chart && <figure>
       {note.chart.src === '/charts/kimi-k3-host-cost.svg' ? (
         <a href={note.chart.src}>

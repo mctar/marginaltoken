@@ -1,5 +1,63 @@
 [
   {
+    "kind": "standalone",
+    "slug": "qwen-image-35-reference-image-costs",
+    "date": "2026-12-30",
+    "checked": "2026-12-30",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "Qwen-Image-3.5 bills reference images on every edit",
+    "summary": "At QwenCloud’s Singapore International rates, 1,000 single-image edits at 1K cost $20 with one reference each. A second reference adds $8.",
+    "paragraphs": [
+      "QwenCloud added Qwen-Image-3.5 on 30 December. The same model generates an image from text or edits up to ten reference images. In Singapore’s International deployment, each input image costs $0.008. Each output costs $0.012 at 1K or $0.024 at 2K.",
+      "Suppose a retailer edits 1,000 product photos. Each request includes the product photo and a style reference and returns one image. The 2,000 inputs cost $16. Add $12 for 1K outputs or $24 for 2K. The two runs cost $28 and $40 respectively, before any free allowance.",
+      "When you send a previous result back for another edit, QwenCloud counts it as an input again. Check the input and output image counts in the usage record. Text-only prompts have zero input images. Global deployment has a separate price table."
+    ],
+    "sources": [
+      {
+        "label": "QwenCloud release log",
+        "href": "https://docs.qwencloud.com/changelog/models"
+      },
+      {
+        "label": "Deployment and image rates",
+        "href": "https://docs.qwencloud.com/models/qwen-image-3-5"
+      },
+      {
+        "label": "Reference limits and usage fields",
+        "href": "https://docs.qwencloud.com/api-reference/image-generation/qwen-text-to-image"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "gemini-38-flash-january-prices",
+    "date": "2026-12-30",
+    "checked": "2026-12-30",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "Gemini 3.8 Flash prices double on 1 January",
+    "summary": "A $112.50 monthly workload rises to $225 at standard rates. If the work can wait, January’s batch rates match December’s standard rates.",
+    "paragraphs": [
+      "Google’s introductory Gemini 3.8 Flash pricing ends on 31 December 2026. On 1 January 2027, standard prices rise from $0.75 to $1.50 per million fresh input tokens and from $3.75 to $7.50 per million output tokens. Thinking tokens count toward output.",
+      "Take 10,000 reports a month, each with 10,000 fresh input tokens and 1,000 billed output tokens. In January, reading the reports costs $150 and writing the answers costs $75. Submit the same work through the asynchronous Batch API at $0.75 and $3.75 per million and the total falls to $112.50.",
+      "Cache hits also double, from $0.075 to $0.15 per million tokens on standard requests. Storage rises from $0.50 to $1 per million tokens per hour. The example excludes caching and tools. Check your intermediary’s own rates if you buy through a gateway."
+    ],
+    "sources": [
+      {
+        "label": "Google’s Gemini 3.8 Flash pricing",
+        "href": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash"
+      },
+      {
+        "label": "Google Batch API",
+        "href": "https://aistudio.google.com/docs/batch-api"
+      },
+      {
+        "label": "Gemini 3.8 Flash price history",
+        "href": "/model/google/gemini-3.8-flash/"
+      }
+    ]
+  },
+  {
     "kind": "weekly",
     "slug": "ai-model-releases-2026-12-21",
     "date": "2026-12-29",
@@ -627,20 +685,36 @@
     "kind": "standalone",
     "slug": "minicpm-o-55-realtime-api-tool-calls",
     "date": "2026-12-23",
-    "checked": "2026-12-23",
+    "checked": "2026-12-30",
     "author": "Thordur Arnason",
     "sameDayPriority": 2,
-    "title": "MiniCPM-o 5.5 adds live voice and video tool calls with an opt-in setting",
-    "summary": "To let a voice assistant check a warranty or book an appointment, enable tools before the conversation begins. We found no rate for this model on ModelBest’s global price list.",
+    "title": "MiniCPM-o 5.5 weights arrive with a real-time tool limit on a 32 GB Mac",
+    "summary": "The API can call tools during a conversation. In the local deployment guide’s 32 GB M5 Mac test, tool calls made speech fall behind.",
     "paragraphs": [
-      "OpenBMB announced the MiniCPM-o 5.5 API on 23 December. Its global service accepts audio alone or audio with video frames. A caller can keep talking while the application handles a tool request.",
-      "For a support agent that reads a device label and checks a warranty, choose audio with frames and enable function calling when the session starts. ModelBest calls this setting fc_duplex. The default conversation mode cannot call tools, and changing either choice requires a new connection.",
-      "ModelBest’s public global price list did not show a MiniCPM-o 5.5 rate when we checked on 23 December. For a pilot, log session length, frames sent, speech returned and external lookups. Divide the actual bill by cases resolved. OpenBMB announced API access. We could not verify a downloadable 5.5 checkpoint."
+      "OpenBMB announced its MiniCPM-o 5.5 API on 23 December. A support agent can read a product label on camera and check a warranty while the caller keeps talking. Enable fc_duplex when the session starts. Changing the tool setting requires a new connection.",
+      "Update, 30 December. OpenBMB released downloadable weights under Apache 2.0 on 29 December. The Q4_K_M language model file alone occupies 21.17 GB. Vision, audio and speech files add to the download. Allow extra memory for the running session.",
+      "On a 32 GB M5 Mac, the deployment guide reports about 1.25 seconds of processing per second of conversation with tools enabled. It recommends one instance with tool calls disabled. Test the warranty lookup before budgeting for that machine. ModelBest’s global price list still shows no 5.5 rate for a hosted fallback."
     ],
     "sources": [
       {
-        "label": "OpenBMB release announcement",
+        "label": "OpenBMB release history",
         "href": "https://github.com/OpenBMB/MiniCPM-o"
+      },
+      {
+        "label": "Model weights and license",
+        "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+      },
+      {
+        "label": "GGUF files",
+        "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf/tree/main"
+      },
+      {
+        "label": "M5 deployment guide",
+        "href": "https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/3fefd1a011d5807fef61d2b26e163910be9c6ef9/deployment/llama.cpp-omni/minicpmo_5_5_llamacpp_omni.md"
+      },
+      {
+        "label": "Compare local and hosted costs",
+        "href": "/infrastructure/"
       },
       {
         "label": "ModelBest realtime protocol",

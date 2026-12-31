@@ -30,8 +30,18 @@ for (const note of notes) {
     note.slug,
   )
 }
+const features = JSON.parse(
+  await readFile(new URL('../src/content/features.json', import.meta.url)),
+)
+for (const feature of features) {
+  const path = 'features/' + feature.slug + '/'
+  const html = await readFile(new URL(path + 'index.html', dist), 'utf8')
+  assert.ok(html.includes('rel="canonical" href="https://marginaltoken.com/' + path + '"'), feature.slug)
+}
 console.log(
-  'Reader pages, legacy routes and all ' +
+  'Reader pages, legacy routes, all ' +
     notes.length +
-    ' note pages have matching canonical URLs.',
+    ' note pages and ' +
+    features.length +
+    ' feature page(s) have matching canonical URLs.',
 )

@@ -75,6 +75,44 @@
     Georgia,
     serif;
 }
+.front-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: 1.5rem 0 1.6rem;
+  border-bottom: 1px solid var(--ink);
+}
+.front-feature .reader-meta {
+  color: var(--claret);
+}
+.front-feature h2 {
+  font-size: clamp(2.1rem, 3.7vw, 3.05rem);
+  line-height: 1.03;
+  margin: 0.6rem 0 0.85rem;
+  text-wrap: balance;
+}
+.front-feature h2 a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: inherit;
+}
+.front-feature .reader-deck {
+  font-size: 1.1rem;
+}
+.front-feature .reader-action {
+  display: inline-block;
+  margin-top: 1.1rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.65rem 1rem;
+  text-decoration: none;
+}
+.front-feature-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .cover-grid {
   display: grid;
   grid-template-columns: 1.7fr 1fr;
@@ -287,6 +325,14 @@
   .cover-grid,
   .story-grid {
     grid-template-columns: 1fr;
+  }
+  .front-feature {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    padding: 0.9rem 0 1.3rem;
+  }
+  .front-feature-art {
+    order: -1;
   }
   .cover-grid {
     padding-top: 1.25rem;

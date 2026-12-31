@@ -2,6 +2,8 @@ import { frontPageStories, marketNotes, marketNotePath, noteKindLabel } from '..
 import { tasks } from '../lib/field-guide'
 import { examples, featuredExample, meteredTotal } from '../lib/worked-examples'
 import { longDate } from '../lib/format'
+import { currentFeature } from '../lib/features'
+import FeaturedStory from '../components/FeaturedStory'
 import type { FeedData } from '../lib/types'
 
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
@@ -11,6 +13,7 @@ export default function FrontPage({ data, feedError }: { data?: FeedData; feedEr
   const weekly = marketNotes.find(
     (n) => n.kind === 'weekly' && n.date <= new Date().toISOString().slice(0, 10),
   )
+  const feature = currentFeature()
   const sample = examples[featuredExample]
   const total = meteredTotal(
     sample.meters,
@@ -22,6 +25,7 @@ export default function FrontPage({ data, feedError }: { data?: FeedData; feedEr
         <p>A field guide to AI models, how to access them and what they cost to use.</p>
         <a href="/understand/">Start here →</a>
       </div>
+      {feature && <FeaturedStory feature={feature} />}
       <div className="cover-grid">
         {lead && (
           <article className="reader-lead">

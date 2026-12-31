@@ -199,6 +199,10 @@ Reviewed editorial notes live in `site/src/content/market-notes.json`. Each has 
 
 Use `kind: "standalone"` for notes about specialist models without a comparable ledger entry. These retain the article, sources and editorial RSS entry while omitting model-card and calculator links; publication does not create a price row or model-specific feed.
 
+## Features
+
+A feature is a self-contained page in `site/public/features/<slug>/`, with its own pictures, data and `share.png` beside it. Vite copies the folder as it is, so the page needs no route or component. Its record in `site/src/content/features.json` gives it a place at the top of the homepage until the `until` date. After that the block goes away by itself and the page keeps its address.
+
 ## Decision tools
 
 `python3 collector/decisions.py` publishes `data/decisions.json` independently of the core price tape. Repository metadata is cached for 24 hours and checked against the exact model repository ID. Weight files, gated access, source dates, and license IDs are disclosed. Known permissive licenses are distinguished from custom and unknown terms; this is not an assessment of full open source AI. First-party billing plans currently cover Anthropic, OpenAI, and conservatively parsed Google text-token rows. Missing and ambiguous rates are omitted. A changed source format retains dated last-good records; records older than seven days are excluded by the frontend even if publication stops.

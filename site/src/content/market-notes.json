@@ -1,6 +1,78 @@
 [
   {
     "kind": "standalone",
+    "slug": "grok-5-beta-access-long-context-prices",
+    "date": "2027-01-01",
+    "checked": "2027-01-01",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 3,
+    "title": "Grok 5 Beta doubles token rates for the entire request at 256,000 prompt tokens",
+    "summary": "Only selected enterprise teams can use the API. An extra 20,000 input tokens can take a request from $0.28 to $0.60.",
+    "paragraphs": [
+      "SpaceX announced Grok 5 Beta on 31 December. Approved teams can call grok-5-beta through the global Responses API. The model accepts text and images and has a 576,000-token window shared between input and output.",
+      "During the beta, a million fresh input tokens cost $1, a million cached input tokens cost $0.10 and a million output tokens cost $3. Once the prompt reaches 256,000 tokens, those rates rise to $2, $0.20 and $6 for the entire request. Both sets of prices include a 50% beta discount.",
+      "Consider a contract review with 250,000 fresh input tokens and 10,000 billed output tokens. The request costs $0.28. Attach a 20,000-token appendix and the same answer costs $0.60, including $0.54 for the prompt and $0.06 for output. Across 1,000 reviews that appendix adds $320 before tool fees.",
+      "Check the distribution of prompt lengths before budgeting. A monthly average can hide how often an attachment takes a request into the higher tier."
+    ],
+    "sources": [
+      {
+        "label": "31 December announcement",
+        "href": "https://spacexsi.com/news/grok-5"
+      },
+      {
+        "label": "Grok 5 Beta access and threshold",
+        "href": "https://docs.x.ai/developers/grok-5-beta"
+      },
+      {
+        "label": "API list and beta prices",
+        "href": "https://docs.x.ai/developers/pricing"
+      },
+      {
+        "label": "Grok 4.7 price card",
+        "href": "/model/x-ai/grok-4.7/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
+    "slug": "ling-33-flash-mxfp4-gpu-costs",
+    "date": "2027-01-01",
+    "checked": "2027-01-01",
+    "author": "Thordur Arnason",
+    "sameDayPriority": 2,
+    "title": "Ling 3.3 Flash MXFP4 cuts the H200 example from eight GPUs to four",
+    "summary": "The smaller package saves about 257 GB of downloads. Whether it saves money in production depends on how much work four GPUs finish.",
+    "paragraphs": [
+      "Inclusion AI uploaded the MXFP4 version of Ling 3.3 Flash on 30 December and updated its serving instructions on 31 December. The package compresses the model’s routed experts. Both model cards list the MIT license.",
+      "We added up the 53 weight files in each release. The original totals 566.7 GB and MXFP4 totals 309.9 GB. A running server also needs memory for the software, active requests and cached context.",
+      "For a one-million-token context window, Inclusion AI’s SGLang examples use eight H200 GPUs for the original and four for MXFP4. At an assumed $3 per GPU-hour, a two-hour trial costs $48 versus $24. These are example configurations and rental assumptions.",
+      "Test both versions against the same documents and deadline. If the eight-GPU server finishes 800 acceptable reviews in two hours, the four-GPU server needs 400 to match its six cents per review. Count retries and rejected results when you measure throughput."
+    ],
+    "sources": [
+      {
+        "label": "Original serving guide",
+        "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+      },
+      {
+        "label": "Original weight files",
+        "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash/tree/main"
+      },
+      {
+        "label": "MXFP4 serving guide",
+        "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash-mxfp4"
+      },
+      {
+        "label": "MXFP4 weight files",
+        "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash-mxfp4/tree/main"
+      },
+      {
+        "label": "Rent vs Run",
+        "href": "/infrastructure/"
+      }
+    ]
+  },
+  {
+    "kind": "standalone",
     "slug": "qwen-audio-4-transcription-silence-live-pricing",
     "date": "2026-12-31",
     "checked": "2026-12-31",
@@ -915,16 +987,18 @@
     "kind": "standalone",
     "slug": "kimi-k32-flash-api-pricing-access",
     "date": "2026-12-22",
-    "checked": "2026-12-29",
+    "checked": "2027-01-01",
     "author": "Thordur Arnason",
     "sameDayPriority": 2,
-    "title": "Kimi K3.2 Flash now has pay-as-you-go API access",
-    "summary": "Moonshot documents flat rates across the full one-million-token context window. Vercel and OpenRouter offer separate routes.",
+    "title": "Kimi K3.2 Flash prices on Moonshot and Amazon Bedrock",
+    "summary": "The same uncached workload costs $4.20 direct, $5.04 on Bedrock Global and $5.54 with US routing. Cache terms also differ.",
     "paragraphs": [
       "Moonshot began rolling out Kimi K3.2 Flash in its own products on 22 December. At launch, the pricing page directed developers to sales. As of 29 December, Moonshot’s guide explains how to use kimi-k3.2-flash with a funded API account. It accepts text, images and video.",
       "The direct API charges $0.30 per million uncached input tokens, $0.006 for cached reads and $1.20 for output across the full context window. Cache writes cost $0.30 per million tokens for five minutes or $0.60 for an hour.",
-      "Ten million fresh input tokens and one million output tokens cost $4.20. If eight million input tokens instead hit an existing cache, the bill falls to about $1.85 before any writes. Check how much of the prompt actually gets reused.",
-      "Vercel announced AI Gateway access on 25 December. The linked OpenRouter quote is another hosted option. Check which service bills your account before applying Moonshot’s cache rates. We could not verify a downloadable Flash checkpoint on 29 December."
+      "Ten million fresh input tokens and one million output tokens cost $4.20 direct. If eight million input tokens hit an existing cache, the bill falls to about $1.85 before any writes.",
+      "Amazon added Kimi K3.2 Flash to Bedrock on 30 December. At Standard rates, Global cross-region inference costs $0.36 per million input tokens and $1.44 per million output tokens. The same uncached workload costs $5.04. Choose US cross-region inference to keep routing within US regions and the rates rise to $0.396 and $1.584, or $5.54 for that workload.",
+      "Check which inference profile your application calls. The global.moonshotai.kimi-k3.2-flash profile charges $0.54 per million tokens for a 30-minute cache write and $0.0072 for a read. The us.moonshotai.kimi-k3.2-flash profile charges $0.594 and $0.00792 respectively.",
+      "Vercel announced AI Gateway access on 25 December. OpenRouter also quotes its own rates. As of 1 January, we could verify hosted access only. Moonshot’s public model catalog on Hugging Face had no K3.2 Flash checkpoint."
     ],
     "sources": [
       {
@@ -938,6 +1012,14 @@
       {
         "label": "Moonshot token and cache prices",
         "href": "https://platform.kimi.ai/docs/pricing/chat"
+      },
+      {
+        "label": "AWS launch on 30 December",
+        "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/"
+      },
+      {
+        "label": "Bedrock pricing and routing profiles",
+        "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html"
       },
       {
         "label": "Vercel AI Gateway release",
